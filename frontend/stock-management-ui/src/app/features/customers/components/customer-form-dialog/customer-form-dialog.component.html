@@ -1,0 +1,74 @@
+<p-dialog
+  [header]="title | translate"
+  [closable]="true"
+  [closeOnEscape]="true"
+  [dismissableMask]="true"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [visible]="visible()"
+  [style]="{ width: 'min(48rem, 96vw)' }"
+  [contentStyle]="{ overflow: 'auto', 'max-height': '75vh' }"
+  (visibleChange)="handleVisibleChange($event)"
+  (onHide)="handleHide()"
+>
+  <div class="partner-form__back-row">
+    <app-back-button mode="close" (back)="close()" />
+  </div>
+
+  <form class="partner-form" [formGroup]="form">
+    <div class="partner-form__grid">
+      <label class="partner-form__field">
+        <span>{{ 'common.table.name' | translate }} *</span>
+        <input pInputText formControlName="name" [placeholder]="'customers.form.placeholders.name' | translate" />
+        @if (form.controls.name.invalid && form.controls.name.touched) {
+          <small>{{ 'customers.validation.name' | translate }}</small>
+        }
+      </label>
+
+      <label class="partner-form__field">
+        <span>{{ 'customers.fields.contactPerson' | translate }}</span>
+        <input pInputText formControlName="contactPerson" />
+      </label>
+
+      <label class="partner-form__field">
+        <span>{{ 'customers.fields.phone' | translate }}</span>
+        <input pInputText formControlName="phone" />
+      </label>
+
+      <label class="partner-form__field">
+        <span>{{ 'customers.fields.email' | translate }}</span>
+        <input pInputText formControlName="email" />
+        @if (form.controls.email.invalid && form.controls.email.touched) {
+          <small>{{ 'customers.validation.email' | translate }}</small>
+        }
+      </label>
+
+      <label class="partner-form__field">
+        <span>{{ 'customers.fields.taxNumber' | translate }}</span>
+        <input pInputText formControlName="taxNumber" />
+      </label>
+
+      <label class="partner-form__field partner-form__field--toggle">
+        <span>{{ 'customers.fields.activeCustomer' | translate }}</span>
+        <p-toggleswitch formControlName="isActive" />
+      </label>
+
+      <label class="partner-form__field partner-form__field--span-2">
+        <span>{{ 'customers.fields.address' | translate }}</span>
+        <textarea pTextarea formControlName="address" rows="3"></textarea>
+      </label>
+
+      <label class="partner-form__field partner-form__field--span-2">
+        <span>{{ 'customers.fields.notes' | translate }}</span>
+        <textarea pTextarea formControlName="notes" rows="4"></textarea>
+      </label>
+    </div>
+  </form>
+
+  <ng-template pTemplate="footer">
+    <div class="partner-form__footer">
+      <p-button [label]="'customers.actions.save' | translate" icon="pi pi-check" [loading]="saving()" (onClick)="save()" />
+    </div>
+  </ng-template>
+</p-dialog>

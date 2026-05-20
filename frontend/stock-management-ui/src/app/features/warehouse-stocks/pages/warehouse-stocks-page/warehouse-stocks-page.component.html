@@ -1,0 +1,210 @@
+<p-toast position="top-right" />
+
+<section class="sm-page-shell">
+  <header class="sm-page-header">
+    <div class="sm-page-heading">
+      <app-back-button [fallbackRoute]="['/dashboard']" />
+      <div>
+        <span class="sm-badge">{{ 'criticalStocks.badge' | translate }}</span>
+        <h2 class="sm-page-title">{{ 'criticalStocks.title' | translate }}</h2>
+        <p class="sm-page-subtitle">{{ 'criticalStocks.subtitle' | translate }}</p>
+      </div>
+    </div>
+
+    <div class="critical-stocks-page__header-actions">
+      <p-button
+        [label]="'common.buttons.refresh' | translate"
+        icon="pi pi-refresh"
+        severity="secondary"
+        [outlined]="true"
+        [loading]="isLoading()"
+        (onClick)="loadData()"
+      />
+    </div>
+  </header>
+
+  @if (isWarehouseAccessBlocked()) {
+    <app-warehouse-access-alert />
+  } @else {
+  <section class="sm-card-grid">
+    <article class="sm-stat-card">
+      <span class="sm-stat-label">{{ 'criticalStocks.stats.records' | translate }}</span>
+      <strong class="sm-stat-value">{{ criticalStocksView().length }}</strong>
+    </article>
+    <article class="sm-stat-card">
+      <span class="sm-stat-label">{{ 'criticalStocks.stats.products' | translate }}</span>
+      <strong class="sm-stat-value">{{ impactedProductsCount() }}</strong>
+    </article>
+    <article class="sm-stat-card">
+      <span class="sm-stat-label">{{ 'criticalStocks.stats.warehouses' | translate }}</span>
+      <strong class="sm-stat-value">{{ impactedWarehousesCount() }}</strong>
+    </article>
+    <article class="sm-stat-card">
+      <span class="sm-stat-label">{{ 'criticalStocks.stats.categories' | translate }}</span>
+      <strong class="sm-stat-value">{{ categories().length }}</strong>
+    </article>
+  </section>
+
+  <article class="critical-stocks-table-card">
+    <p-table
+      #criticalStocksTable
+      [value]="criticalStocksView()"
+      [loading]="isLoading()"
+      [paginator]="true"
+      [rows]="10"
+      [rowsPerPageOptions]="[10, 20, 50]"
+      [globalFilterFields]="['productName', 'sku', 'categoryName', 'warehouseName', 'warehouseCode']"
+      dataKey="id"
+      sortField="quantityOnHand"
+      [sortOrder]="1"
+      responsiveLayout="scroll"
+      [currentPageReportTemplate]="pageReportTemplate()"
+      [showCurrentPageReport]="true"
+    >
+      <ng-template pTemplate="caption">
+        <div class="critical-stocks-table__toolbar">
+          <div class="critical-stocks-table__toolbar-copy">
+            <div>
+              <h3>{{ 'criticalStocks.table.title' | translate }}</h3>
+              <p>
+                {{
+                  'criticalStocks.table.summary'
+                    | translate:{ count: criticalStocksView().length, products: impactedProductsCount() }
+                }}
+              </p>
+            </div>
+
+            <p-iconfield iconPosition="left" class="critical-stocks-table__search">
+              <p-inputicon styleClass="pi pi-search" />
+              <input
+                pInputText
+                type="text"
+                [ngModel]="searchTerm()"
+                [placeholder]="'criticalStocks.filters.searchPlaceholder' | translate"
+                (input)="applyGlobalFilter(criticalStocksTable, $event)"
+              />
+            </p-iconfield>
+          </div>
+
+          <div class="critical-stocks-table__filters">
+            <p-select
+              [options]="categoryOptions()"
+              [ngModel]="categoryFilter()"
+              (ngModelChange)="categoryFilter.set($event)"
+              optionLabel="label"
+              optionValue="value"
+              [placeholder]="'products.filters.categoryPlaceholder' | translate"
+              appendTo="body"
+            />
+
+            <p-select
+              [options]="warehouseOptions()"
+              [ngModel]="warehouseFilter()"
+              (ngModelChange)="warehouseFilter.set($event)"
+              optionLabel="label"
+              optionValue="value"
+              [placeholder]="'criticalStocks.filters.warehousePlaceholder' | translate"
+              appendTo="body"
+            />
+
+            <p-button
+              [label]="'common.buttons.clear' | translate"
+              icon="pi pi-filter-slash"
+              severity="secondary"
+              [outlined]="true"
+              (onClick)="clearFilters(criticalStocksTable)"
+            />
+          </div>
+        </div>
+      </ng-template>
+
+      <ng-template pTemplate="header">
+        <tr>
+          <th pSortableColumn="productName">{{ 'common.table.name' | translate }} <p-sortIcon field="productName" /></th>
+          <th pSortableColumn="sku">SKU <p-sortIcon field="sku" /></th>
+          <th pSortableColumn="categoryName">{{ 'common.table.category' | translate }} <p-sortIcon field="categoryName" /></th>
+          <th pSortableColumn="warehouseName">{{ 'criticalStocks.columns.warehouse' | translate }} <p-sortIcon field="warehouseName" /></th>
+          <th pSortableColumn="quantityOnHand">{{ 'criticalStocks.columns.currentQuantity' | translate }} <p-sortIcon field="quantityOnHand" /></th>
+          <th pSortableColumn="criticalThreshold">{{ 'common.table.threshold' | translate }} <p-sortIcon field="criticalThreshold" /></th>
+          <th>{{ 'common.table.status' | translate }}</th>
+          <th>{{ 'common.table.actions' | translate }}</th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-stock>
+        <tr>
+          <td>
+            <div class="critical-stocks-table__primary-cell">
+              <strong>{{ stock.productName }}</strong>
+              <small>{{ stock.availableQuantity | number:'1.0-0' }} {{ 'criticalStocks.columns.availableSuffix' | translate }}</small>
+            </div>
+          </td>
+          <td>{{ stock.sku }}</td>
+          <td>{{ stock.categoryName || ('products.fallbacks.uncategorized' | translate) }}</td>
+          <td>
+            <div class="critical-stocks-table__warehouse-cell">
+              <strong>{{ stock.warehouseName }}</strong>
+              <small>{{ stock.warehouseCode || ('common.values.notSet' | translate) }}</small>
+            </div>
+          </td>
+          <td>{{ stock.quantityOnHand | number:'1.0-0' }}</td>
+          <td>{{ stock.criticalThreshold ?? 0 | number:'1.0-0' }}</td>
+          <td>
+            <p-tag severity="danger" [value]="'products.status.critical' | translate" />
+          </td>
+          <td>
+            <div class="critical-stocks-table__actions">
+              @if (canCreatePurchaseRequests()) {
+                <p-button
+                  icon="pi pi-shopping-cart"
+                  [label]="'products.actions.createPurchaseRequest' | translate"
+                  size="small"
+                  severity="contrast"
+                  [outlined]="true"
+                  (onClick)="openPurchaseRequest(stock)"
+                />
+              }
+              @if (canPerformDirectTransfers()) {
+                <p-button
+                  icon="pi pi-send"
+                  [label]="'products.actions.createTransferRequest' | translate"
+                  size="small"
+                  severity="help"
+                  [outlined]="true"
+                  (onClick)="openTransferRequest(stock)"
+                />
+              }
+              <p-button
+                icon="pi pi-eye"
+                [label]="'criticalStocks.actions.viewProductDetails' | translate"
+                size="small"
+                severity="secondary"
+                [text]="true"
+                (onClick)="openProductDetails(stock)"
+              />
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="8">
+            <div class="critical-stocks-table__empty">
+              <i class="pi pi-shield"></i>
+              <span>{{ 'criticalStocks.table.empty' | translate }}</span>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </article>
+  }
+</section>
+
+<app-product-details-dialog
+  [visible]="detailsProduct() !== null"
+  [product]="detailsProduct()"
+  [warehouseStocks]="allWarehouseStocks()"
+  (closed)="closeDetails()"
+/>

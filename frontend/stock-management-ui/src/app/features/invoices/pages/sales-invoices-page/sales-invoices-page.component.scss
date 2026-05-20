@@ -1,0 +1,73 @@
+.invoice-table-card {
+  background: var(--surface-card);
+  border: 1px solid var(--surface-border);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.invoice-table__toolbar,
+.invoice-table__toolbar-copy {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.invoice-table__toolbar {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.invoice-table__toolbar-copy {
+  flex: 1;
+}
+
+.invoice-table__toolbar h3 {
+  margin: 0;
+}
+
+.invoice-table__toolbar p {
+  margin: 0.25rem 0 0;
+  color: var(--text-color-secondary);
+}
+
+.invoice-table__search input {
+  min-width: min(22rem, 72vw);
+}
+
+.invoice-table__empty {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  padding: 2rem;
+  color: var(--text-color-secondary);
+}
+
+.invoice-table__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.invoice-table__product-summary {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 12rem;
+  max-width: 18rem;
+}
+
+.invoice-table__product-summary strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.invoice-table__product-summary small {
+  color: var(--text-color-secondary);
+}
+
+@media (max-width: 900px) {
+  .invoice-table__toolbar,
+  .invoice-table__toolbar-copy {
+    flex-direction: column;
+  }
+}

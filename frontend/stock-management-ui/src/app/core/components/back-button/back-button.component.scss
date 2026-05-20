@@ -1,0 +1,32 @@
+:host {
+  display: inline-flex;
+  flex: 0 0 auto;
+}
+
+:host ::ng-deep .sm-back-button {
+  width: 2.7rem;
+  height: 2.7rem;
+  border: 1px solid color-mix(in srgb, var(--sm-primary) 34%, var(--sm-border));
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--sm-surface-strong) 84%, var(--sm-primary-soft) 16%);
+  color: var(--sm-primary-strong);
+  box-shadow: 0 8px 18px rgba(20, 31, 50, 0.1);
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+:host ::ng-deep .sm-back-button:hover,
+:host ::ng-deep .sm-back-button:focus-visible {
+  border-color: var(--sm-primary);
+  background: color-mix(in srgb, var(--sm-primary) 12%, white);
+  color: var(--sm-primary);
+  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.18);
+  transform: translateX(-1px);
+}
+
+:host ::ng-deep .sm-back-button .p-button-icon {
+  font-size: 0.95rem;
+}

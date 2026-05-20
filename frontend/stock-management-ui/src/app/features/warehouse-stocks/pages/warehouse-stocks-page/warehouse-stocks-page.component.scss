@@ -1,0 +1,114 @@
+.critical-stocks-page__header-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.critical-stocks-table-card {
+  border: 1px solid var(--sm-border);
+  border-radius: var(--sm-radius-xl);
+  background: var(--sm-surface);
+  box-shadow: var(--sm-shadow);
+  overflow: hidden;
+}
+
+.critical-stocks-table__toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.critical-stocks-table__toolbar-copy {
+  display: grid;
+  gap: 0.75rem;
+  flex: 1 1 32rem;
+}
+
+.critical-stocks-table__toolbar-copy h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.critical-stocks-table__toolbar-copy p {
+  margin: 0.3rem 0 0;
+  color: var(--sm-text-muted);
+}
+
+.critical-stocks-table__search {
+  min-width: min(32rem, 100%);
+}
+
+:host ::ng-deep .critical-stocks-table__search .p-inputtext {
+  width: 100%;
+}
+
+.critical-stocks-table__filters {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+:host ::ng-deep .critical-stocks-table__filters .p-select {
+  min-width: 13rem;
+}
+
+.critical-stocks-table__primary-cell,
+.critical-stocks-table__warehouse-cell {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.critical-stocks-table__primary-cell small,
+.critical-stocks-table__warehouse-cell small {
+  color: var(--sm-text-muted);
+}
+
+.critical-stocks-table__actions {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  min-width: 18rem;
+}
+
+.critical-stocks-table__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 10rem;
+  color: var(--sm-text-muted);
+}
+
+:host ::ng-deep .p-datatable-thead > tr > th {
+  white-space: nowrap;
+}
+
+:host ::ng-deep .p-datatable-tbody > tr > td {
+  vertical-align: top;
+}
+
+@media (max-width: 960px) {
+  .critical-stocks-table__toolbar {
+    align-items: stretch;
+  }
+
+  .critical-stocks-table__toolbar-copy {
+    flex-basis: 100%;
+  }
+
+  .critical-stocks-table__search {
+    min-width: 100%;
+  }
+
+  :host ::ng-deep .critical-stocks-table__filters .p-select {
+    min-width: 100%;
+  }
+
+  .critical-stocks-table__actions {
+    min-width: 0;
+  }
+}

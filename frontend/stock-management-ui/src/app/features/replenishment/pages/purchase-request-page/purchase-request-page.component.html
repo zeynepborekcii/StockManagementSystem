@@ -1,0 +1,170 @@
+<p-toast position="top-right" />
+
+<section class="sm-page-shell">
+  <header class="sm-page-header">
+    <div class="sm-page-heading">
+      <app-back-button [fallbackRoute]="['/replenishment']" />
+      <div>
+        <span class="sm-badge">{{ 'replenishment.purchase.badge' | translate }}</span>
+        <h2 class="sm-page-title">{{ 'replenishment.purchase.title' | translate }}</h2>
+        <p class="sm-page-subtitle">{{ 'replenishment.purchase.subtitle' | translate }}</p>
+      </div>
+    </div>
+
+    <div class="purchase-request-page__header-actions">
+      <p-button
+        [label]="'common.buttons.refresh' | translate"
+        icon="pi pi-refresh"
+        severity="secondary"
+        [outlined]="true"
+        [loading]="isLoading()"
+        (onClick)="loadData()"
+      />
+    </div>
+  </header>
+
+  @if (isWarehouseAccessBlocked()) {
+    <app-warehouse-access-alert />
+  } @else {
+  <section class="sm-card-grid">
+    <article class="sm-stat-card">
+      <span class="sm-stat-label">{{ 'replenishment.purchase.context.product' | translate }}</span>
+      <strong class="sm-stat-value">{{ selectedProduct()?.name || ('common.values.notSet' | translate) }}</strong>
+    </article>
+    <article class="sm-stat-card">
+      <span class="sm-stat-label">{{ 'replenishment.purchase.context.targetWarehouse' | translate }}</span>
+      <strong class="sm-stat-value">{{ selectedWarehouse()?.name || ('common.values.notSet' | translate) }}</strong>
+    </article>
+    <article class="sm-stat-card">
+      <span class="sm-stat-label">{{ 'replenishment.purchase.context.currentStock' | translate }}</span>
+      <strong class="sm-stat-value">{{ resolvedQuantityOnHand() ?? 0 | number:'1.0-0' }}</strong>
+    </article>
+    <article class="sm-stat-card">
+      <span class="sm-stat-label">{{ 'replenishment.purchase.context.criticalThreshold' | translate }}</span>
+      <strong class="sm-stat-value">{{ resolvedCriticalThreshold() ?? 0 | number:'1.0-0' }}</strong>
+    </article>
+  </section>
+
+  <section class="purchase-request-grid">
+    <p-card styleClass="purchase-request-panel">
+      <ng-template pTemplate="header">
+        <div class="purchase-request-panel__header">
+          <div>
+            <h3>{{ 'replenishment.purchase.panels.formTitle' | translate }}</h3>
+            <p>{{ 'replenishment.purchase.panels.formSubtitle' | translate }}</p>
+          </div>
+        </div>
+      </ng-template>
+
+      <form class="purchase-request-form" [formGroup]="form">
+        <div class="purchase-request-form__notice purchase-request-form__field--span-2">
+          <i class="pi pi-info-circle"></i>
+          <p>{{ 'replenishment.purchase.approvalNotice' | translate }}</p>
+        </div>
+
+        <label class="purchase-request-form__field">
+          <span>{{ 'replenishment.purchase.fields.product' | translate }} *</span>
+          <p-select
+            formControlName="productId"
+            [options]="productOptions()"
+            optionLabel="label"
+            optionValue="value"
+            [placeholder]="'replenishment.purchase.placeholders.product' | translate"
+            appendTo="body"
+          />
+          @if (form.controls.productId.invalid && form.controls.productId.touched) {
+            <small class="purchase-request-form__error">{{ 'replenishment.purchase.validation.product' | translate }}</small>
+          }
+        </label>
+
+        <label class="purchase-request-form__field">
+          <span>{{ 'replenishment.purchase.fields.targetWarehouse' | translate }} *</span>
+          <p-select
+            formControlName="targetWarehouseId"
+            [options]="warehouseOptions()"
+            optionLabel="label"
+            optionValue="value"
+            [placeholder]="'replenishment.purchase.placeholders.targetWarehouse' | translate"
+            appendTo="body"
+          />
+          @if (form.controls.targetWarehouseId.invalid && form.controls.targetWarehouseId.touched) {
+            <small class="purchase-request-form__error">{{ 'replenishment.purchase.validation.targetWarehouse' | translate }}</small>
+          }
+        </label>
+
+        <label class="purchase-request-form__field">
+          <span>{{ 'replenishment.purchase.fields.requestedQuantity' | translate }} *</span>
+          <p-inputnumber
+            formControlName="requestedQuantity"
+            mode="decimal"
+            [min]="0.01"
+            [minFractionDigits]="0"
+            [maxFractionDigits]="2"
+          />
+          @if (form.controls.requestedQuantity.invalid && form.controls.requestedQuantity.touched) {
+            <small class="purchase-request-form__error">{{ 'replenishment.purchase.validation.requestedQuantity' | translate }}</small>
+          }
+        </label>
+
+        <label class="purchase-request-form__field purchase-request-form__field--span-2">
+          <span>{{ 'replenishment.purchase.fields.note' | translate }}</span>
+          <textarea
+            pTextarea
+            formControlName="note"
+            rows="4"
+            [placeholder]="'replenishment.purchase.placeholders.note' | translate"
+          ></textarea>
+        </label>
+      </form>
+
+      <div class="purchase-request-form__footer">
+        <p-button
+          [label]="'replenishment.purchase.actions.submit' | translate"
+          icon="pi pi-check"
+          [loading]="isSaving()"
+          [disabled]="isLoading() || form.invalid"
+          (onClick)="submit()"
+        />
+      </div>
+    </p-card>
+
+    <p-card styleClass="purchase-request-panel">
+      <ng-template pTemplate="header">
+        <div class="purchase-request-panel__header">
+          <div>
+            <h3>{{ 'replenishment.purchase.panels.contextTitle' | translate }}</h3>
+            <p>{{ 'replenishment.purchase.panels.contextSubtitle' | translate }}</p>
+          </div>
+        </div>
+      </ng-template>
+
+      <dl class="purchase-request-context">
+        <div>
+          <dt>{{ 'replenishment.purchase.context.product' | translate }}</dt>
+          <dd>{{ selectedProduct()?.name || ('common.values.notSet' | translate) }}</dd>
+        </div>
+        <div>
+          <dt>SKU</dt>
+          <dd>{{ selectedProduct()?.sku || ('common.values.notSet' | translate) }}</dd>
+        </div>
+        <div>
+          <dt>{{ 'replenishment.purchase.context.targetWarehouse' | translate }}</dt>
+          <dd>{{ selectedWarehouse()?.name || ('common.values.notSet' | translate) }}</dd>
+        </div>
+        <div>
+          <dt>{{ 'replenishment.purchase.context.availableStock' | translate }}</dt>
+          <dd>{{ resolvedAvailableQuantity() ?? 0 | number:'1.0-0' }}</dd>
+        </div>
+        <div>
+          <dt>{{ 'replenishment.purchase.context.currentStock' | translate }}</dt>
+          <dd>{{ resolvedQuantityOnHand() ?? 0 | number:'1.0-0' }}</dd>
+        </div>
+        <div>
+          <dt>{{ 'replenishment.purchase.context.criticalThreshold' | translate }}</dt>
+          <dd>{{ resolvedCriticalThreshold() ?? 0 | number:'1.0-0' }}</dd>
+        </div>
+      </dl>
+    </p-card>
+  </section>
+  }
+</section>

@@ -1,0 +1,108 @@
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 1.15rem;
+}
+
+.dashboard-panel {
+  border-radius: var(--sm-radius-xl);
+  overflow: hidden;
+  box-shadow: var(--sm-shadow-soft);
+}
+
+:host ::ng-deep .dashboard-panel .p-card-body {
+  gap: 1.1rem;
+}
+
+.dashboard-panel__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.2rem 1.2rem 0;
+}
+
+.dashboard-panel__header h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.dashboard-panel__header p {
+  margin: 0.4rem 0 0;
+  color: var(--sm-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.dashboard-table__primary-cell {
+  display: grid;
+  gap: 0.28rem;
+}
+
+.dashboard-table__primary-cell strong {
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.dashboard-table__primary-cell small {
+  color: var(--sm-text-muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.dashboard-table__empty {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 8rem;
+  border: 1px dashed var(--sm-border);
+  border-radius: var(--sm-radius-md);
+  background: var(--sm-surface-muted);
+  color: var(--sm-text-muted);
+  font-weight: 700;
+}
+
+.dashboard-notifications__row {
+  cursor: pointer;
+}
+
+.dashboard-notifications__row:hover {
+  background: color-mix(in srgb, var(--sm-primary) 5%, white);
+}
+
+.dashboard-notifications__row--unread {
+  background: color-mix(in srgb, var(--sm-primary) 7%, white);
+}
+
+:host ::ng-deep .dashboard-table .p-datatable-tbody > tr > td {
+  vertical-align: top;
+  padding: 0.9rem 1rem;
+}
+
+:host ::ng-deep .dashboard-table .p-datatable-thead > tr > th {
+  white-space: nowrap;
+  padding: 0.85rem 1rem;
+}
+
+:host ::ng-deep .dashboard-table .p-tag {
+  max-width: 12rem;
+  white-space: normal;
+}
+
+:host ::ng-deep .dashboard-table td:nth-child(4) {
+  font-weight: 800;
+  color: var(--sm-text);
+}
+
+@media (max-width: 900px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-panel__header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

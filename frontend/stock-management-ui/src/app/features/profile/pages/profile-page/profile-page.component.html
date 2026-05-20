@@ -1,0 +1,195 @@
+<p-toast position="top-right" />
+
+<section class="sm-page-shell">
+  <header class="sm-page-header">
+    <div class="sm-page-heading">
+      <app-back-button [fallbackRoute]="['/dashboard']" />
+      <div>
+        <span class="sm-badge">{{ 'profile.badge' | translate }}</span>
+        <h2 class="sm-page-title">{{ 'profile.title' | translate }}</h2>
+        <p class="sm-page-subtitle">{{ 'profile.subtitle' | translate }}</p>
+      </div>
+    </div>
+
+    <div class="profile-page__header-actions">
+      <p-button
+        [label]="'common.buttons.refresh' | translate"
+        icon="pi pi-refresh"
+        severity="secondary"
+        [outlined]="true"
+        [loading]="isLoading()"
+        (onClick)="loadProfile()"
+      />
+    </div>
+  </header>
+
+  @if (profile(); as currentProfile) {
+    <section class="profile-layout">
+      <article class="profile-summary-card">
+        <div class="profile-summary-card__eyebrow">
+          <span>{{ 'profile.summary.eyebrow' | translate }}</span>
+          <p-tag
+            [severity]="currentProfile.isActive ? 'success' : 'secondary'"
+            [value]="currentProfile.isActive ? ('common.status.active' | translate) : ('common.status.inactive' | translate)"
+          />
+        </div>
+
+        <div class="profile-summary-card__identity">
+          @if (avatarDisplayUrl(); as avatarUrl) {
+            <img class="profile-summary-card__avatar-image" [src]="avatarUrl" [alt]="fullName()" />
+          } @else {
+            <span class="profile-summary-card__avatar">{{ avatarInitials() }}</span>
+          }
+
+          <div>
+            <h3>{{ fullName() }}</h3>
+            <p>{{ currentProfile.email }}</p>
+          </div>
+        </div>
+
+        <div class="profile-summary-card__roles">
+          <span>{{ 'profile.summary.roles' | translate }}</span>
+          <div class="profile-summary-card__role-list">
+            @for (role of currentProfile.roles; track role) {
+              <p-tag [value]="('roles.' + role) | translate" [severity]="getRoleSeverity(role)" />
+            }
+          </div>
+        </div>
+      </article>
+
+      <div class="profile-content">
+        <article class="profile-panel">
+          <div class="profile-panel__heading">
+            <h3>{{ 'profile.account.title' | translate }}</h3>
+            <p>{{ 'profile.account.subtitle' | translate }}</p>
+          </div>
+
+          <form class="profile-form" [formGroup]="profileForm">
+            <div class="profile-avatar-upload">
+              <div class="profile-avatar-upload__preview">
+                @if (avatarDisplayUrl(); as avatarUrl) {
+                  <img class="profile-summary-card__avatar-image" [src]="avatarUrl" [alt]="fullName()" />
+                } @else {
+                  <span class="profile-summary-card__avatar">{{ avatarInitials() }}</span>
+                }
+              </div>
+
+              <div class="profile-avatar-upload__content">
+                <div>
+                  <h4>{{ 'profile.avatar.title' | translate }}</h4>
+                  <p>{{ 'profile.avatar.subtitle' | translate }}</p>
+                </div>
+
+                <input #avatarInput type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden (change)="onAvatarFileSelected($event)" />
+
+                <div class="profile-avatar-upload__actions">
+                  <p-button
+                    [label]="'profile.avatar.selectFile' | translate"
+                    icon="pi pi-upload"
+                    severity="secondary"
+                    [outlined]="true"
+                    [loading]="isUploadingAvatar()"
+                    (onClick)="avatarInput.click()"
+                  />
+                  @if (selectedAvatarFileName(); as fileName) {
+                    <small>{{ fileName }}</small>
+                  }
+                </div>
+              </div>
+            </div>
+
+            <label class="profile-form__field">
+              <span>{{ 'users.fields.firstName' | translate }}</span>
+              <input pInputText formControlName="firstName" [placeholder]="'users.form.placeholders.firstName' | translate" />
+            </label>
+
+            <label class="profile-form__field">
+              <span>{{ 'users.fields.lastName' | translate }}</span>
+              <input pInputText formControlName="lastName" [placeholder]="'users.form.placeholders.lastName' | translate" />
+            </label>
+
+            <label class="profile-form__field">
+              <span>{{ 'profile.fields.email' | translate }} *</span>
+              <input pInputText type="email" formControlName="email" [placeholder]="'users.form.placeholders.email' | translate" />
+              @if (profileForm.controls.email.invalid && profileForm.controls.email.touched) {
+                <small class="profile-form__error">{{ 'users.validation.email' | translate }}</small>
+              }
+            </label>
+
+            <label class="profile-form__field">
+              <span>{{ 'profile.fields.avatarUrl' | translate }}</span>
+              <input
+                pInputText
+                formControlName="avatarUrl"
+                [placeholder]="'profile.placeholders.avatarUrl' | translate"
+                (input)="onAvatarUrlInput()"
+              />
+              <small class="profile-form__hint">{{ 'profile.hints.avatarUrl' | translate }}</small>
+            </label>
+
+            <div class="profile-details profile-details--readonly">
+              <div class="profile-details__item">
+                <dt>{{ 'profile.fields.primaryRole' | translate }}</dt>
+                <dd>{{ ('roles.' + primaryRole()) | translate }}</dd>
+              </div>
+              <div class="profile-details__item">
+                <dt>{{ 'profile.fields.status' | translate }}</dt>
+                <dd>{{ currentProfile.isActive ? ('common.status.active' | translate) : ('common.status.inactive' | translate) }}</dd>
+              </div>
+            </div>
+          </form>
+
+          <div class="profile-panel__footer">
+            <p-button [label]="'profile.actions.saveProfile' | translate" icon="pi pi-check" [loading]="isSavingProfile()" (onClick)="saveProfile()" />
+          </div>
+        </article>
+
+        <article class="profile-panel profile-panel--muted">
+          <div class="profile-panel__heading">
+            <h3>{{ 'profile.password.title' | translate }}</h3>
+            <p>{{ 'profile.password.subtitle' | translate }}</p>
+          </div>
+
+          <form class="profile-password-form" [formGroup]="passwordForm">
+            <label class="profile-password-form__field">
+              <span>{{ 'profile.password.currentPassword' | translate }}</span>
+              <p-password formControlName="currentPassword" [feedback]="false" [toggleMask]="true" />
+              @if (passwordForm.controls.currentPassword.invalid && passwordForm.controls.currentPassword.touched) {
+                <small class="profile-form__error">{{ 'profile.validation.currentPassword' | translate }}</small>
+              }
+            </label>
+
+            <label class="profile-password-form__field">
+              <span>{{ 'profile.password.newPassword' | translate }}</span>
+              <p-password formControlName="newPassword" [toggleMask]="true" />
+              @if (passwordForm.controls.newPassword.invalid && passwordForm.controls.newPassword.touched) {
+                <small class="profile-form__error">{{ 'profile.validation.newPassword' | translate }}</small>
+              }
+            </label>
+
+            <label class="profile-password-form__field">
+              <span>{{ 'profile.password.confirmPassword' | translate }}</span>
+              <p-password formControlName="confirmPassword" [feedback]="false" [toggleMask]="true" />
+              @if (passwordForm.controls.confirmPassword.touched && shouldShowPasswordMismatch()) {
+                <small class="profile-form__error">{{ 'profile.validation.passwordMismatch' | translate }}</small>
+              } @else if (passwordForm.controls.confirmPassword.invalid && passwordForm.controls.confirmPassword.touched) {
+                <small class="profile-form__error">
+                  {{ 'profile.validation.confirmPassword' | translate }}
+                </small>
+              }
+            </label>
+          </form>
+
+          <div class="profile-panel__footer">
+            <p-button [label]="'profile.password.submit' | translate" icon="pi pi-key" [loading]="isSavingPassword()" (onClick)="changePassword()" />
+          </div>
+        </article>
+      </div>
+    </section>
+  } @else {
+    <article class="profile-empty">
+      <i class="pi pi-user"></i>
+      <span>{{ 'profile.messages.empty' | translate }}</span>
+    </article>
+  }
+</section>

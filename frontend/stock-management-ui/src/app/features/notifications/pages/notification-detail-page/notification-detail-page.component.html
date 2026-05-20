@@ -1,0 +1,63 @@
+<section class="sm-page-shell">
+  <header class="sm-page-header">
+    <div class="sm-page-heading">
+      <app-back-button [fallbackRoute]="['/notifications']" />
+      <div>
+        <span class="sm-badge">{{ 'notifications.detail.badge' | translate }}</span>
+        <h2 class="sm-page-title">{{ 'notifications.detail.title' | translate }}</h2>
+        <p class="sm-page-subtitle">{{ 'notifications.detail.subtitle' | translate }}</p>
+      </div>
+    </div>
+  </header>
+
+  @if (notification(); as currentNotification) {
+    <article class="notification-detail-card">
+      <div class="notification-detail-card__topline">
+        <div class="notification-detail-card__headline">
+          <h3>{{ currentNotification.displayTitle }}</h3>
+          <p>{{ currentNotification.createdOnUtc | localizedDate:'full' }}</p>
+        </div>
+
+        <div class="notification-detail-card__tags">
+          <p-tag [severity]="getTypeSeverity(currentNotification)" [value]="getTypeLabel(currentNotification)" />
+          <p-tag
+            [severity]="currentNotification.isRead ? 'secondary' : 'info'"
+            [value]="currentNotification.isRead ? ('notifications.state.read' | translate) : ('notifications.state.unread' | translate)"
+          />
+        </div>
+      </div>
+
+      <dl class="notification-detail-card__meta">
+        <div>
+          <dt>{{ 'notifications.columns.type' | translate }}</dt>
+          <dd>{{ getTypeLabel(currentNotification) }}</dd>
+        </div>
+        <div>
+          <dt>{{ 'notifications.columns.createdDate' | translate }}</dt>
+          <dd>{{ currentNotification.createdOnUtc | localizedDate:'medium' }}</dd>
+        </div>
+        <div>
+          <dt>{{ 'notifications.columns.state' | translate }}</dt>
+          <dd>{{ currentNotification.isRead ? ('notifications.state.read' | translate) : ('notifications.state.unread' | translate) }}</dd>
+        </div>
+      </dl>
+
+      <section class="notification-detail-card__section">
+        <h4>{{ 'notifications.detail.fields.message' | translate }}</h4>
+        <div class="notification-detail-card__content-block">
+          <p>{{ currentNotification.displayMessage }}</p>
+        </div>
+      </section>
+    </article>
+  } @else if (isLoading()) {
+    <article class="notification-detail-empty">
+      <i class="pi pi-spin pi-spinner"></i>
+      <span>{{ 'notifications.detail.messages.loading' | translate }}</span>
+    </article>
+  } @else {
+    <article class="notification-detail-empty">
+      <i class="pi pi-bell-slash"></i>
+      <span>{{ 'notifications.detail.messages.notFound' | translate }}</span>
+    </article>
+  }
+</section>

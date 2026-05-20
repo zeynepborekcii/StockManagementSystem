@@ -1,0 +1,1367 @@
+{
+  "common": {
+    "buttons": {
+      "logout": "Logout",
+      "refresh": "Refresh",
+      "back": "Back",
+      "clear": "Clear",
+      "cancel": "Cancel",
+      "close": "Close",
+      "markAsRead": "Mark as Read"
+    },
+    "actions": {
+      "details": "Details",
+      "edit": "Edit",
+      "delete": "Delete",
+      "purchase": "Purchase",
+      "transfer": "Transfer",
+      "select": "Select"
+    },
+    "table": {
+      "name": "Name",
+      "product": "Product",
+      "warehouse": "Warehouse",
+      "category": "Category",
+      "unitPrice": "Unit Price",
+      "threshold": "Threshold",
+      "lowestQuantity": "Lowest Qty",
+      "status": "Status",
+      "actions": "Actions",
+      "pageReport": "Showing {first} to {last} of {totalRecords} products"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive",
+      "read": "Read",
+      "unread": "Unread"
+    },
+    "messages": {
+      "tryAgain": "Please try again."
+    },
+    "primeng": {
+      "emptyMessage": "No results found.",
+      "emptyFilterMessage": "No matching results found.",
+      "searchMessage": "{0} results are available.",
+      "selectionMessage": "{0} items selected.",
+      "emptySearchMessage": "No results found.",
+      "emptySelectionMessage": "No item selected."
+    },
+    "apiErrors": {
+      "validationError": "One or more validation errors occurred.",
+      "invalidRoles": "One or more selected roles are invalid.",
+      "duplicateUserEmail": "A user with the same email already exists.",
+      "cannotDeactivateSelf": "You cannot deactivate your own account.",
+      "cannotDeleteSelf": "You cannot delete your own account.",
+      "userNotFound": "User was not found.",
+      "userDeleteBlocked": "This user cannot be deleted because related records exist.",
+      "duplicateWarehouseName": "A warehouse with the same name already exists.",
+      "duplicateWarehouseCode": "A warehouse with the same code already exists.",
+      "warehouseNotFound": "Warehouse was not found.",
+      "duplicateCustomerName": "A customer with the same name already exists.",
+      "customerNotFound": "Customer was not found.",
+      "duplicateSupplierName": "A supplier with the same name already exists.",
+      "supplierNotFound": "Supplier was not found.",
+      "invalidSelectedWarehouses": "One or more selected warehouses are invalid.",
+      "duplicateCategoryName": "A category with the same name already exists.",
+      "duplicateProductSku": "A product with the same SKU already exists.",
+      "duplicateProductBarcode": "A product with the same barcode already exists.",
+      "productNotFound": "Product was not found.",
+      "productImageRequired": "Product image file is required.",
+      "productImageTooLarge": "Product image must be 5 MB or smaller.",
+      "productImageInvalidType": "Only JPG, PNG, or WEBP product images are allowed.",
+      "productImageUrlInvalid": "Image URL must start with http:// or https://.",
+      "warehouseStockMissing": "Warehouse stock does not exist for the selected product and warehouse.",
+      "insufficientWarehouseStock": "Insufficient stock for this warehouse.",
+      "superAdminWarehouseAssignmentBlocked": "Warehouse assignments cannot be managed for Super Admin accounts.",
+      "noWarehouseAssignment": "No warehouse assignment was found for your account. Please contact a Super Admin.",
+      "adminUserWarehouseRequired": "Admin and User accounts must be assigned to at least one active warehouse.",
+      "superAdminPurchaseCreateBlocked": "SuperAdmin should approve purchase requests or use direct transfer instead.",
+      "warehouseAccessDenied": "You do not have access to the selected warehouse.",
+      "sourceWarehouseAccessDenied": "You do not have access to the source warehouse.",
+      "targetWarehouseAccessDenied": "You do not have access to the target warehouse.",
+      "inactiveWarehouse": "The selected warehouse is inactive.",
+      "inactiveSourceWarehouse": "The source warehouse is inactive.",
+      "inactiveTargetWarehouse": "The target warehouse is inactive.",
+      "passwordTooShort": "Password must be at least 6 characters.",
+      "passwordRequiresNonAlphanumeric": "Password must include at least one special character.",
+      "passwordRequiresDigit": "Password must include at least one number.",
+      "passwordRequiresLower": "Password must include at least one lowercase letter.",
+      "passwordRequiresUpper": "Password must include at least one uppercase letter.",
+      "passwordRequiresUniqueChars": "Password must include at least 1 unique character.",
+      "incorrectPassword": "Current password is incorrect.",
+      "emailRequired": "Email is required.",
+      "resetPasswordRequired": "Email, token and new password are required.",
+      "resetPasswordInvalidToken": "Password reset token is invalid or expired.",
+      "avatarRequired": "Please choose an avatar image.",
+      "avatarInvalidType": "Only JPG, PNG, WEBP, or GIF images are allowed.",
+      "avatarTooLarge": "Avatar image must be 5 MB or smaller."
+    },
+    "values": {
+      "notSet": "Not set",
+      "guestUser": "Guest User"
+    }
+  },
+  "featurePlaceholder": {
+    "title": "Structure ready",
+    "description": "This feature route, standalone page, and layout wiring are ready. We can now add list, form, service, and PrimeNG table components without restructuring the app."
+  },
+  "warehouseAccess": {
+    "title": "Warehouse assignment required",
+    "message": "This account does not have an assigned warehouse yet. Warehouse-based data and operations are blocked until a Super Admin assigns at least one warehouse."
+  },
+  "roles": {
+    "SuperAdmin": "Super Admin",
+    "Admin": "Admin",
+    "User": "User"
+  },
+  "login": {
+    "badge": "Secure access",
+    "title": "Sign in to the stock management workspace.",
+    "subtitle": "Use an account created inside the system. Public registration is intentionally disabled.",
+    "form": {
+      "email": "Email",
+      "emailPlaceholder": "admin@example.com",
+      "password": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "forgotPassword": "Forgot password?",
+      "submit": "Sign In"
+    },
+    "validation": {
+      "email": "A valid email address is required.",
+      "password": "Password is required."
+    },
+    "messages": {
+      "invalidCredentials": "Email or password is incorrect.",
+      "inactiveAccount": "This account is inactive. Please contact a SuperAdmin.",
+      "loginFailed": "Login could not be completed. Please try again."
+    }
+  },
+  "forgotPassword": {
+    "badge": "Password help",
+    "title": "Reset your password.",
+    "subtitle": "Enter your account email. If it exists, we will send a secure reset link.",
+    "form": {
+      "email": "Email",
+      "emailPlaceholder": "user@example.com",
+      "submit": "Send Reset Link"
+    },
+    "validation": {
+      "email": "A valid email address is required."
+    },
+    "messages": {
+      "success": "If the account exists and email configuration is valid, a reset link will be sent."
+    },
+    "actions": {
+      "backToLogin": "Back to login"
+    }
+  },
+  "resetPassword": {
+    "badge": "New password",
+    "title": "Create a new password.",
+    "subtitle": "Choose a strong password that follows the system password rules.",
+    "form": {
+      "newPassword": "New password",
+      "newPasswordPlaceholder": "Enter your new password",
+      "confirmPassword": "Confirm password",
+      "confirmPasswordPlaceholder": "Re-enter your new password",
+      "submit": "Reset Password"
+    },
+    "validation": {
+      "password": "New password is required.",
+      "confirmPassword": "Please confirm your password.",
+      "passwordMismatch": "Passwords do not match."
+    },
+    "messages": {
+      "success": "Your password has been reset. Redirecting to login...",
+      "invalidLink": "This password reset link is missing required information."
+    },
+    "actions": {
+      "backToLogin": "Back to login"
+    }
+  },
+  "topbar": {
+    "eyebrow": "Operations Workspace",
+    "title": "Stock Management System",
+    "notifications": "Notifications",
+    "notificationsPanel": {
+      "subtitle": "Recent updates and alerts",
+      "viewAll": "View All",
+      "empty": "No recent notifications."
+    },
+    "navigation": {
+      "toggle": "Open navigation"
+    },
+    "userMenu": {
+      "toggle": "Open user menu"
+    },
+    "language": {
+      "label": "Language switcher",
+      "tr": "TR",
+      "en": "EN"
+    }
+  },
+  "sidebar": {
+    "brand": {
+      "eyebrow": "Stock Management",
+      "title": "Control Center"
+    },
+    "aria": {
+      "mainNavigation": "Main navigation"
+    },
+    "menu": {
+      "dashboard": "Dashboard",
+      "users": "Users",
+      "warehouses": "Warehouses",
+      "customers": "Customers",
+      "suppliers": "Suppliers",
+      "categories": "Categories",
+      "products": "Products",
+      "warehouseStocks": "Critical Stocks",
+      "stockMovements": "Stock Movements",
+      "invoices": "Invoices",
+      "salesInvoices": "Sales Invoices",
+      "purchaseInvoices": "Purchase Invoices",
+      "replenishment": "Replenishment",
+      "notifications": "Notifications",
+      "profile": "Profile"
+    }
+  },
+  "dashboard": {
+    "badge": "Dashboard",
+    "title": "Operations overview",
+    "subtitle": "Track live operational totals, recent warehouse activity, and the latest notifications from the backend summary feed.",
+    "stats": {
+      "products": "Products",
+      "warehouses": "Warehouses",
+      "criticalStocks": "Critical Stocks",
+      "recentNotifications": "Recent Notifications"
+    },
+    "actions": {
+      "viewAllMovements": "View All Movements",
+      "viewAllNotifications": "View All Notifications"
+    },
+    "columns": {
+      "product": "Product",
+      "warehouse": "Warehouse",
+      "type": "Type",
+      "quantity": "Quantity",
+      "date": "Date"
+    },
+    "movementTypes": {
+      "inbound": "Inbound",
+      "outbound": "Outbound",
+      "transferIn": "Transfer In",
+      "transferOut": "Transfer Out",
+      "adjustmentIncrease": "Adjustment Increase",
+      "adjustmentDecrease": "Adjustment Decrease",
+      "returnFromSupplier": "Return From Supplier",
+      "returnToSupplier": "Return To Supplier"
+    },
+    "messages": {
+      "loadError": "Dashboard summary could not be loaded."
+    },
+    "panels": {
+      "stockMovements": {
+        "title": "Recent stock movements",
+        "description": "Latest warehouse movements from the backend summary feed.",
+        "empty": "No recent stock movements were found."
+      },
+      "notifications": {
+        "title": "Recent notifications",
+        "description": "Latest notifications from the shared notification flow.",
+        "empty": "No recent notifications were found."
+      }
+    }
+  },
+  "customers": {
+    "badge": "Customers",
+    "title": "Customer management",
+    "subtitle": "Maintain customer master data with contacts, tax details, notes, and active/passive status.",
+    "actions": {
+      "create": "Create Customer",
+      "save": "Save Customer",
+      "activate": "Activate Customer",
+      "deactivate": "Deactivate Customer"
+    },
+    "stats": {
+      "total": "Total customers",
+      "active": "Active customers",
+      "passive": "Passive customers",
+      "filtered": "Filtered customers"
+    },
+    "filters": {
+      "searchPlaceholder": "Search customers",
+      "allStatuses": "All statuses"
+    },
+    "table": {
+      "title": "Customer list",
+      "summary": "Showing {{count}} of {{total}} customers",
+      "pageReport": "Showing {first} to {last} of {totalRecords} customers",
+      "empty": "No customers were found for the current filters."
+    },
+    "fields": {
+      "contactPerson": "Contact Person",
+      "phone": "Phone",
+      "email": "Email",
+      "taxNumber": "Tax Number",
+      "address": "Address",
+      "notes": "Notes",
+      "activeCustomer": "Active Customer"
+    },
+    "messages": {
+      "loadError": "Customers could not be loaded.",
+      "saveError": "Customer could not be saved.",
+      "statusUpdateError": "Customer status could not be updated.",
+      "createdTitle": "Customer created",
+      "updatedTitle": "Customer updated",
+      "activatedTitle": "Customer activated",
+      "deactivatedTitle": "Customer deactivated",
+      "savedDetail": "{{name}} has been saved successfully.",
+      "statusUpdatedDetail": "{{name}} status was updated successfully."
+    },
+    "form": {
+      "createTitle": "Create Customer",
+      "editTitle": "Edit Customer",
+      "placeholders": {
+        "name": "Company name"
+      }
+    },
+    "validation": {
+      "name": "Name is required.",
+      "email": "Enter a valid email address."
+    }
+  },
+  "suppliers": {
+    "badge": "Suppliers",
+    "title": "Supplier management",
+    "subtitle": "Maintain supplier master data with contacts, tax details, notes, and active/passive status.",
+    "actions": {
+      "create": "Create Supplier",
+      "save": "Save Supplier",
+      "activate": "Activate Supplier",
+      "deactivate": "Deactivate Supplier"
+    },
+    "stats": {
+      "total": "Total suppliers",
+      "active": "Active suppliers",
+      "passive": "Passive suppliers",
+      "filtered": "Filtered suppliers"
+    },
+    "filters": {
+      "searchPlaceholder": "Search suppliers",
+      "allStatuses": "All statuses"
+    },
+    "table": {
+      "title": "Supplier list",
+      "summary": "Showing {{count}} of {{total}} suppliers",
+      "pageReport": "Showing {first} to {last} of {totalRecords} suppliers",
+      "empty": "No suppliers were found for the current filters."
+    },
+    "fields": {
+      "contactPerson": "Contact Person",
+      "phone": "Phone",
+      "email": "Email",
+      "taxNumber": "Tax Number",
+      "address": "Address",
+      "notes": "Notes",
+      "activeSupplier": "Active Supplier"
+    },
+    "messages": {
+      "loadError": "Suppliers could not be loaded.",
+      "saveError": "Supplier could not be saved.",
+      "statusUpdateError": "Supplier status could not be updated.",
+      "createdTitle": "Supplier created",
+      "updatedTitle": "Supplier updated",
+      "activatedTitle": "Supplier activated",
+      "deactivatedTitle": "Supplier deactivated",
+      "savedDetail": "{{name}} has been saved successfully.",
+      "statusUpdatedDetail": "{{name}} status was updated successfully."
+    },
+    "form": {
+      "createTitle": "Create Supplier",
+      "editTitle": "Edit Supplier",
+      "placeholders": {
+        "name": "Company name"
+      }
+    },
+    "validation": {
+      "name": "Name is required.",
+      "email": "Enter a valid email address."
+    }
+  },
+  "categories": {
+    "badge": "Categories",
+    "title": "Category management",
+    "subtitle": "Organize product groups, control which categories stay active, and maintain clean category data for the inventory flow.",
+    "actions": {
+      "create": "Create Category",
+      "save": "Save Category",
+      "activate": "Activate Category",
+      "deactivate": "Deactivate Category"
+    },
+    "stats": {
+      "totalCategories": "Total categories",
+      "activeCategories": "Active categories",
+      "passiveCategories": "Passive categories",
+      "filteredCategories": "Filtered categories"
+    },
+    "filters": {
+      "searchPlaceholder": "Search by name or description",
+      "allStatuses": "All statuses",
+      "statusPlaceholder": "Filter by status"
+    },
+    "table": {
+      "title": "Category list",
+      "summary": "Showing {{count}} of {{total}} categories",
+      "pageReport": "Showing {first} to {last} of {totalRecords} categories",
+      "empty": "No categories were found for the current filters."
+    },
+    "fields": {
+      "activeCategory": "Active Category",
+      "vatRate": "VAT Rate",
+      "description": "Description"
+    },
+    "detailsDialog": {
+      "title": "Category Details"
+    },
+    "fallbacks": {
+      "noDescription": "No description provided."
+    },
+    "messages": {
+      "loadError": "Categories could not be loaded.",
+      "saveError": "Category could not be saved.",
+      "deleteError": "Category could not be deleted.",
+      "statusUpdateError": "Category status could not be updated.",
+      "createdTitle": "Category created",
+      "updatedTitle": "Category updated",
+      "deletedTitle": "Category deleted",
+      "activatedTitle": "Category activated",
+      "deactivatedTitle": "Category deactivated",
+      "savedDetail": "{{name}} has been saved successfully.",
+      "deletedDetail": "{{name}} has been removed.",
+      "statusUpdatedDetail": "{{name}} status was updated successfully."
+    },
+    "deleteDialog": {
+      "header": "Delete Category",
+      "message": "Delete {{name}}? This action cannot be undone."
+    },
+    "form": {
+      "createTitle": "Create Category",
+      "editTitle": "Edit Category",
+      "sections": {
+        "core": "Category information",
+        "coreHint": "Keep the category name clear so product grouping stays consistent."
+      },
+      "placeholders": {
+        "name": "Electronics",
+        "description": "Optional category description"
+      }
+    },
+    "validation": {
+      "name": "Name is required.",
+      "description": "Description cannot exceed 1000 characters.",
+      "vatRate": "VAT rate must be between 0 and 100."
+    }
+  },
+  "warehouses": {
+    "badge": "Warehouses",
+    "title": "Warehouse management",
+    "subtitle": "Manage warehouse master data, keep operational locations organized, and control which warehouses remain active in the system.",
+    "actions": {
+      "create": "Create Warehouse",
+      "save": "Save Warehouse",
+      "activate": "Activate Warehouse",
+      "deactivate": "Deactivate Warehouse"
+    },
+    "stats": {
+      "totalWarehouses": "Total warehouses",
+      "activeWarehouses": "Active warehouses",
+      "passiveWarehouses": "Passive warehouses",
+      "filteredWarehouses": "Filtered warehouses"
+    },
+    "filters": {
+      "searchPlaceholder": "Search by name, code, address, or description",
+      "allStatuses": "All statuses",
+      "statusPlaceholder": "Filter by status"
+    },
+    "table": {
+      "title": "Warehouse list",
+      "summary": "Showing {{count}} of {{total}} warehouses",
+      "pageReport": "Showing {first} to {last} of {totalRecords} warehouses",
+      "empty": "No warehouses were found for the current filters."
+    },
+    "fields": {
+      "code": "Code",
+      "address": "Address",
+      "description": "Description",
+      "activeWarehouse": "Active Warehouse"
+    },
+    "fallbacks": {
+      "noAddress": "No address provided.",
+      "noDescription": "No description provided."
+    },
+    "messages": {
+      "loadError": "Warehouses could not be loaded.",
+      "saveError": "Warehouse could not be saved.",
+      "deleteError": "Warehouse could not be deleted.",
+      "statusUpdateError": "Warehouse status could not be updated.",
+      "createdTitle": "Warehouse created",
+      "updatedTitle": "Warehouse updated",
+      "deletedTitle": "Warehouse deleted",
+      "activatedTitle": "Warehouse activated",
+      "deactivatedTitle": "Warehouse deactivated",
+      "savedDetail": "{{name}} has been saved successfully.",
+      "deletedDetail": "{{name}} has been removed.",
+      "statusUpdatedDetail": "{{name}} status was updated successfully."
+    },
+    "deleteDialog": {
+      "header": "Delete Warehouse",
+      "message": "Delete {{name}}? This action cannot be undone."
+    },
+    "form": {
+      "createTitle": "Create Warehouse",
+      "editTitle": "Edit Warehouse",
+      "sections": {
+        "core": "Warehouse information",
+        "coreHint": "Use a clear warehouse name and code so operational routing stays easy to understand."
+      },
+      "placeholders": {
+        "name": "Main Warehouse",
+        "code": "WH-001",
+        "address": "Optional warehouse address",
+        "description": "Optional warehouse description"
+      }
+    },
+    "validation": {
+      "name": "Name is required.",
+      "code": "Code is required.",
+      "duplicateName": "Another warehouse already uses this name.",
+      "duplicateCode": "Another warehouse already uses this code.",
+      "address": "Address cannot exceed 500 characters.",
+      "description": "Description cannot exceed 500 characters."
+    }
+  },
+  "users": {
+    "badge": "Users",
+    "title": "User administration",
+    "subtitle": "Review internal accounts, track assigned roles, and create new users according to the current administrator permissions.",
+    "actions": {
+      "openCreate": "Create User",
+      "create": "Create User",
+      "activate": "Activate User",
+      "deactivate": "Deactivate User",
+      "manageWarehouses": "Manage Warehouses"
+    },
+    "stats": {
+      "totalUsers": "Total users",
+      "activeUsers": "Active users",
+      "adminUsers": "Admin access",
+      "standardUsers": "Standard users"
+    },
+    "filters": {
+      "searchPlaceholder": "Search by full name, email, or role",
+      "allRoles": "All roles",
+      "allStatuses": "All statuses",
+      "rolePlaceholder": "Filter by role",
+      "statusPlaceholder": "Filter by status"
+    },
+    "table": {
+      "title": "Internal users",
+      "summary": "Showing {{count}} of {{total}} users",
+      "pageReport": "Showing {first} to {last} of {totalRecords} users",
+      "empty": "No users were found for the current filters.",
+      "multipleWarehouses": "{{count}} warehouses assigned"
+    },
+    "fields": {
+      "fullName": "Full Name",
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "email": "Email",
+      "role": "Role",
+      "rolePlural": "Role(s)",
+      "password": "Password",
+      "assignedWarehouses": "Assigned Warehouses"
+    },
+    "fallbacks": {
+      "noName": "No name provided",
+      "noWarehouseAssignments": "No warehouse assigned"
+    },
+    "messages": {
+      "loadError": "Users could not be loaded.",
+      "createError": "User could not be created.",
+      "deleteError": "User could not be deleted.",
+      "createdTitle": "User created",
+      "createdDetail": "{{name}} has been created successfully.",
+      "deletedTitle": "User deleted",
+      "deletedDetail": "{{name}} has been removed.",
+      "statusUpdateError": "User status could not be updated.",
+      "activatedTitle": "User activated",
+      "deactivatedTitle": "User deactivated",
+      "statusUpdatedDetail": "{{name}} status was updated successfully.",
+      "warehousesUpdateError": "Warehouse assignments could not be updated.",
+      "warehousesUpdatedTitle": "Warehouse assignments updated",
+      "warehousesUpdatedDetail": "{{name}} warehouse assignments were updated successfully."
+    },
+    "deleteDialog": {
+      "header": "Delete User",
+      "message": "Delete {{name}}? This action cannot be undone."
+    },
+    "form": {
+      "createTitle": "Create User",
+      "sections": {
+        "core": "Account information",
+        "coreHint": "Only Super Admin can create new Admin and User accounts.",
+        "assignmentHint": "Warehouse assignments apply to both Admin and User accounts."
+      },
+      "placeholders": {
+        "firstName": "Jane",
+        "lastName": "Doe",
+        "email": "jane.doe@example.com",
+        "role": "Select a role",
+        "password": "Enter a temporary password",
+        "warehouses": "Select assigned warehouses"
+      }
+    },
+    "assignmentDialog": {
+      "title": "Manage Warehouse Assignments",
+      "placeholder": "Select assigned warehouses",
+      "hint": "Only Super Admin can update warehouse mappings.",
+      "save": "Save Assignments"
+    },
+    "validation": {
+      "email": "A valid email address is required.",
+      "role": "Role is required.",
+      "password": "Password is required."
+    },
+    "detailsDialog": {
+      "title": "User Details"
+    }
+  },
+  "stockMovements": {
+    "badge": "Stock Movements",
+    "title": "Movement history",
+    "subtitle": "Track warehouse stock history, filter movement records, and apply direct stock-in or stock-out operations using the current backend flow.",
+    "actions": {
+      "stockIn": "Stock In",
+      "stockOut": "Stock Out"
+    },
+    "stats": {
+      "totalMovements": "Total movements",
+      "inboundMovements": "Inbound",
+      "outboundMovements": "Outbound",
+      "filteredMovements": "Filtered movements"
+    },
+    "filters": {
+      "searchPlaceholder": "Search by product, warehouse, description, or user",
+      "allProducts": "All products",
+      "allWarehouses": "All warehouses",
+      "allMovementTypes": "All movement types",
+      "productPlaceholder": "Filter by product",
+      "warehousePlaceholder": "Filter by warehouse",
+      "movementTypePlaceholder": "Filter by movement type"
+    },
+    "columns": {
+      "movementType": "Movement Type",
+      "relatedParty": "Customer / Supplier",
+      "quantity": "Quantity",
+      "description": "Description",
+      "createdBy": "Created By",
+      "timestamp": "Timestamp"
+    },
+    "relatedParty": {
+      "customer": "Customer",
+      "supplier": "Supplier",
+      "none": "No customer/supplier"
+    },
+    "table": {
+      "title": "Movement timeline",
+      "summary": "Showing {{count}} of {{total}} movements",
+      "pageReport": "Showing {first} to {last} of {totalRecords} movements",
+      "empty": "No stock movements were found for the current filters."
+    },
+    "fallbacks": {
+      "noDescription": "No description provided.",
+      "system": "System"
+    },
+    "messages": {
+      "loadError": "Stock movements could not be loaded.",
+      "saveError": "Stock operation could not be completed.",
+      "stockInSuccessTitle": "Stock-in completed",
+      "stockOutSuccessTitle": "Stock-out completed",
+      "operationSuccessDetail": "The stock movement has been recorded successfully."
+    },
+    "dialog": {
+      "stockInTitle": "Stock In",
+      "stockOutTitle": "Stock Out",
+      "sectionTitle": "Movement operation",
+      "sectionHint": "Select the warehouse and party, then add one or more product lines.",
+      "lines": {
+        "title": "Operation lines",
+        "hint": "Add every product included in this stock operation.",
+        "add": "Add line"
+      },
+      "fields": {
+        "operationType": "Operation Type",
+        "customer": "Customer",
+        "supplier": "Supplier"
+      },
+      "operationTypes": {
+        "other": "Other",
+        "purchase": "Purchase",
+        "sales": "Sales"
+      },
+      "placeholders": {
+        "operationType": "Select operation type",
+        "product": "Select product",
+        "warehouse": "Select warehouse",
+        "customer": "Select customer",
+        "supplier": "Select supplier",
+        "description": "Optional movement description"
+      }
+    },
+    "validation": {
+      "product": "Product is required.",
+      "warehouse": "Warehouse is required.",
+      "customer": "Customer is required for sales stock-out.",
+      "supplier": "Supplier is required for purchase stock-in.",
+      "quantity": "Quantity must be greater than zero.",
+      "description": "Description cannot exceed 500 characters."
+    }
+  },
+  "invoices": {
+    "sales": {
+      "badge": "Sales invoices",
+      "title": "Sales invoices",
+      "subtitle": "Review invoices generated automatically from sales stock-out operations.",
+      "tableTitle": "Sales invoice list",
+      "empty": "No sales invoices were found."
+    },
+    "purchase": {
+      "badge": "Purchase invoices",
+      "title": "Purchase invoices",
+      "subtitle": "Review invoices generated automatically from purchase stock-in operations.",
+      "tableTitle": "Purchase invoice list",
+      "empty": "No purchase invoices were found."
+    },
+    "stats": {
+      "total": "Total invoices",
+      "lines": "Invoice lines",
+      "vat": "VAT total",
+      "grandTotal": "Grand total"
+    },
+    "filters": {
+      "searchPlaceholder": "Search invoices"
+    },
+    "table": {
+      "summary": "Showing {{count}} of {{total}} invoices",
+      "pageReport": "Showing {first} to {last} of {totalRecords} invoices",
+      "productSummaryMore": "{{product}} + {{count}} more lines"
+    },
+    "fields": {
+      "invoiceNumber": "Invoice No",
+      "customer": "Customer",
+      "supplier": "Supplier",
+      "productSummary": "Product Summary",
+      "date": "Date",
+      "lineCount": "Line Count",
+      "subtotal": "Subtotal",
+      "vatTotal": "VAT",
+      "grandTotal": "Grand Total",
+      "createdBy": "Created By",
+      "quantity": "Quantity",
+      "unitPrice": "Unit Price",
+      "vatRate": "VAT Rate",
+      "vatAmount": "VAT Amount",
+      "lineTotal": "Line Total",
+      "notes": "Notes"
+    },
+    "actions": {
+      "viewDetail": "View invoice detail",
+      "downloadPdf": "Download as PDF"
+    },
+    "detail": {
+      "title": "Invoice Detail",
+      "invoice": "Invoice",
+      "documentTitle": "Invoice",
+      "documentSubtitle": "Generated stock movement document",
+      "salesType": "Sales invoice",
+      "purchaseType": "Purchase invoice",
+      "billedTo": "Billed to",
+      "receivedFrom": "Received from",
+      "footerNote": "Amounts are calculated from invoice lines and include category-based VAT rates.",
+      "noNotes": "No notes were recorded."
+    },
+    "messages": {
+      "loadSalesError": "Sales invoices could not be loaded.",
+      "loadPurchaseError": "Purchase invoices could not be loaded.",
+      "loadDetailError": "Invoice detail could not be loaded.",
+      "downloadPdfError": "Invoice PDF could not be downloaded."
+    }
+  },
+  "profile": {
+    "badge": "Profile",
+    "title": "My account",
+    "subtitle": "Review and update your account details, avatar, and password from the same workspace.",
+    "summary": {
+      "eyebrow": "Profile summary",
+      "roles": "Assigned roles"
+    },
+    "actions": {
+      "saveProfile": "Save Profile"
+    },
+    "avatar": {
+      "title": "Profile photo",
+      "subtitle": "Keep the existing Avatar URL or upload an image from your computer.",
+      "selectFile": "Choose Image"
+    },
+    "account": {
+      "title": "Account information",
+      "subtitle": "Update the profile information used across the admin workspace."
+    },
+    "fields": {
+      "fullName": "Full Name",
+      "email": "Email",
+      "avatarUrl": "Avatar URL",
+      "primaryRole": "Primary Role",
+      "status": "Status"
+    },
+    "placeholders": {
+      "avatarUrl": "https://example.com/avatar.jpg"
+    },
+    "hints": {
+      "avatarUrl": "Paste a public image URL to show your avatar in the topbar and profile page."
+    },
+    "password": {
+      "title": "Change password",
+      "subtitle": "Keep your account secure by setting a fresh password.",
+      "currentPassword": "Current Password",
+      "newPassword": "New Password",
+      "confirmPassword": "Confirm Password",
+      "submit": "Update Password"
+    },
+    "validation": {
+      "currentPassword": "Current password is required.",
+      "newPassword": "New password must be at least 6 characters.",
+      "confirmPassword": "Please confirm the new password.",
+      "passwordMismatch": "The new password and confirmation must match."
+    },
+    "messages": {
+      "loadError": "Profile information could not be loaded.",
+      "profileUpdatedTitle": "Profile updated",
+      "profileUpdatedDetail": "Your profile information has been saved.",
+      "profileUpdateError": "Profile could not be updated.",
+      "avatarUploadedTitle": "Profile photo updated",
+      "avatarUploadedDetail": "Your avatar has been uploaded successfully.",
+      "avatarUploadError": "Profile photo could not be uploaded.",
+      "avatarInvalidType": "Please select a JPG, PNG, WEBP, or GIF image.",
+      "passwordUpdatedTitle": "Password updated",
+      "passwordUpdatedDetail": "Your password has been changed successfully.",
+      "passwordUpdateError": "Password could not be updated.",
+      "empty": "Profile information is not available."
+    }
+  },
+  "products": {
+    "badge": "Products",
+    "title": "Product catalog",
+    "subtitle": "Manage product master data, watch stock pressure across warehouses, and jump straight into replenishment actions when items fall into critical status.",
+    "actions": {
+      "create": "Create Product",
+      "save": "Save Product",
+      "createPurchaseRequest": "Create Purchase Request",
+      "createTransferRequest": "Direct Transfer"
+    },
+    "stats": {
+      "totalProducts": "Total products",
+      "activeProducts": "Active products",
+      "criticalProducts": "Critical products",
+      "availableCategories": "Available categories"
+    },
+    "filters": {
+      "allCategories": "All categories",
+      "searchPlaceholder": "Search by name, SKU, category, brand, or barcode",
+      "categoryPlaceholder": "Filter by category"
+    },
+    "views": {
+      "table": "Table View",
+      "grid": "Card View"
+    },
+    "status": {
+      "critical": "Critical Stock"
+    },
+    "table": {
+      "title": "Inventory overview",
+      "summary": "Showing {{count}} of {{total}} products",
+      "stock": "Available Stock",
+      "onHandSuffix": "on hand",
+      "stockBreakdownMore": "+{{count}} more warehouse(s)",
+      "warehouseCount": "{{count}} warehouse(s)",
+      "criticalWarehouseCount": "{{count}} warehouse(s) at threshold",
+      "empty": "No products found for the current filters."
+    },
+    "fallbacks": {
+      "noBrand": "No brand",
+      "uncategorized": "Uncategorized",
+      "noDescription": "No description provided.",
+      "noNote": "No note provided."
+    },
+    "messages": {
+      "loadError": "Products could not be loaded.",
+      "saveError": "Product could not be saved.",
+      "deleteError": "Product could not be deleted.",
+      "imageUploadError": "Product image could not be uploaded.",
+      "createdTitle": "Product created",
+      "updatedTitle": "Product updated",
+      "deletedTitle": "Product deleted",
+      "savedDetail": "{{name}} has been saved successfully.",
+      "deletedDetail": "{{name}} has been removed."
+    },
+    "deleteDialog": {
+      "header": "Delete Product",
+      "message": "Delete {{name}}? This action cannot be undone."
+    },
+    "detailsDialog": {
+      "title": "Product Details",
+      "criticalLevel": "Critical Level",
+      "warehouses": "Warehouses",
+      "totalOnHand": "Total On Hand",
+      "stockBreakdownTitle": "Warehouse Stock Breakdown",
+      "stockBreakdownSubtitle": "See how much stock is available in each warehouse.",
+      "availableStock": "Available",
+      "onHandStock": "On Hand",
+      "reservedStock": "Reserved",
+      "lastCountedOn": "Last Counted",
+      "stockBreakdownEmpty": "No warehouse stock breakdown is available for this product yet."
+    },
+    "form": {
+      "createTitle": "Create Product",
+      "editTitle": "Edit Product",
+      "sectionBadges": {
+        "required": "Required",
+        "optional": "Optional"
+      },
+      "sections": {
+        "core": "Required product information",
+        "coreHint": "These fields are required to save the product.",
+        "optional": "Optional product details",
+        "optionalHint": "Leave any of these blank and they will be stored as null."
+      },
+      "fieldHints": {
+        "category": "Choose from the active categories.",
+        "sku": "Use a short code that stays unique across products.",
+        "criticalStockLevel": "Values below this level are tracked as critical stock.",
+        "unitPrice": "Enter the product's current unit price.",
+        "isActive": "Inactive products are excluded from new operations."
+      },
+      "placeholders": {
+        "name": "Wireless Scanner",
+        "category": "Select category",
+        "barcode": "Optional barcode",
+        "brand": "Optional brand",
+        "color": "Optional color",
+        "size": "Optional size",
+        "dimension": "Optional dimension",
+        "imageUrl": "https://example.com/product-image.jpg",
+        "description": "Optional description",
+        "note": "Optional note"
+      }
+    },
+    "image": {
+      "title": "Product Image",
+      "hint": "Upload an image from your computer or store an external HTTP/HTTPS image URL.",
+      "uploadFromFile": "Upload from File",
+      "imageUrl": "Image URL",
+      "preview": "Image Preview",
+      "noPreview": "No image preview",
+      "fileHelp": "JPG, PNG, or WEBP. Maximum {{size}} MB.",
+      "source": "Image Source",
+      "sources": {
+        "Uploaded": "Uploaded",
+        "External": "External URL"
+      }
+    },
+    "fields": {
+      "criticalStockLevel": "Critical Stock Level",
+      "vatRate": "VAT Rate",
+      "categoryVatRate": "Category VAT Rate",
+      "activeProduct": "Active Product",
+      "barcode": "Barcode",
+      "brand": "Brand",
+      "color": "Color",
+      "size": "Size",
+      "dimension": "Dimension",
+      "imageUrl": "Image URL",
+      "description": "Description",
+      "note": "Note"
+    },
+    "validation": {
+      "name": "Name is required.",
+      "category": "Category is required.",
+      "sku": "SKU is required.",
+      "criticalStockLevel": "Critical stock level is required.",
+      "unitPrice": "Unit price is required.",
+      "imageUrl": "Image URL must start with http:// or https://.",
+      "invalidImageFile": "Invalid image file."
+    }
+  },
+  "criticalStocks": {
+    "badge": "Critical Stocks",
+    "title": "Warehouse critical stock",
+    "subtitle": "Monitor warehouse-level stock pressure, review the affected products, and jump into replenishment actions with product and warehouse context attached.",
+    "stats": {
+      "records": "Critical records",
+      "products": "Impacted products",
+      "warehouses": "Impacted warehouses",
+      "categories": "Tracked categories"
+    },
+    "filters": {
+      "searchPlaceholder": "Search by product, SKU, category, warehouse, or code",
+      "allWarehouses": "All warehouses",
+      "warehousePlaceholder": "Filter by warehouse"
+    },
+    "columns": {
+      "warehouse": "Warehouse",
+      "currentQuantity": "Current Quantity",
+      "availableSuffix": "available"
+    },
+    "actions": {
+      "viewProductDetails": "View Product Details"
+    },
+    "table": {
+      "title": "Critical stock records",
+      "summary": "{{count}} critical records across {{products}} products",
+      "pageReport": "Showing {first} to {last} of {totalRecords} critical records",
+      "empty": "No critical warehouse stock records were found for the current filters."
+    },
+    "messages": {
+      "loadError": "Critical stock records could not be loaded.",
+      "productMissingTitle": "Product unavailable",
+      "productMissingDetail": "The related product details could not be found."
+    }
+  },
+  "replenishment": {
+    "overview": {
+      "badge": "Replenishment",
+      "title": "Purchase requests",
+      "subtitle": "Track warehouse purchase requests, review approval status, and let SuperAdmins approve or reject pending requests.",
+      "approvalHelp": {
+        "title": "Approval is not stock receipt",
+        "description": "Approved means the purchase request was accepted. Stock has not increased yet. Stock-in must be performed when the goods are received."
+      },
+        "actions": {
+          "createPurchase": "New Purchase Request",
+          "createTransfer": "Direct Transfer",
+          "approve": "Approve",
+          "reject": "Reject",
+          "stockIn": "Stock-In"
+        },
+      "stats": {
+        "totalRequests": "Total requests",
+        "purchaseRequests": "Purchase requests",
+        "approvedRequests": "Decided requests",
+        "pendingRequests": "Pending approval"
+      },
+      "filters": {
+        "searchPlaceholder": "Search by product, SKU, warehouse, supplier, requester, or note",
+        "allTypes": "All request types",
+        "allStatuses": "All statuses",
+        "typePlaceholder": "Filter by type",
+        "statusPlaceholder": "Filter by status"
+      },
+      "table": {
+        "title": "Request overview",
+        "summary": "Showing {{count}} of {{total}} replenishment requests",
+        "empty": "No replenishment requests were found for the current filters."
+      },
+      "columns": {
+        "type": "Type",
+        "product": "Product",
+        "route": "Route",
+        "quantity": "Quantity",
+        "status": "Status",
+        "requestedBy": "Requested By",
+        "requestedOn": "Requested On"
+      },
+      "types": {
+        "purchase": "Purchase",
+        "transfer": "Transfer"
+      },
+        "status": {
+          "pending": "Pending Approval",
+          "approved": "Approved",
+          "rejected": "Rejected",
+          "completed": "Completed",
+          "delivered": "Delivered"
+        },
+        "statusHelp": {
+          "pending": "Waiting for SuperAdmin decision",
+          "approved": "Accepted, stock not updated yet",
+          "rejected": "Not accepted",
+          "delivered": "Goods received with stock-in",
+          "completed": "Completed"
+        },
+        "messages": {
+          "loadError": "Replenishment requests could not be loaded.",
+          "approveError": "Request approval could not be completed.",
+          "approveSuccessTitle": "Request approved",
+          "approveSuccessDetail": "The request has been approved. Stock has not increased yet. Stock-in must be performed when the goods are received.",
+          "rejectError": "Request rejection could not be completed.",
+          "rejectSuccessTitle": "Request rejected",
+          "rejectSuccessDetail": "The request status was updated successfully."
+        }
+      },
+    "purchase": {
+      "badge": "Purchase Request",
+      "title": "Create purchase request",
+      "subtitle": "Create a warehouse-targeted purchase request with product context, live stock visibility, and backend submission.",
+      "approvalNotice": "Approval only accepts the purchase request. Stock will increase later, after the goods arrive and a normal stock-in operation is performed.",
+      "actions": {
+        "submit": "Submit Purchase Request"
+      },
+      "fields": {
+        "product": "Product",
+        "targetWarehouse": "Target Warehouse",
+        "requestedQuantity": "Requested Quantity",
+        "supplier": "Supplier",
+        "note": "Note"
+      },
+      "placeholders": {
+        "product": "Select product",
+        "targetWarehouse": "Select target warehouse",
+        "supplier": "Enter supplier ID (GUID)",
+        "note": "Optional purchase note"
+      },
+      "validation": {
+        "product": "Product is required.",
+        "targetWarehouse": "Target warehouse is required.",
+        "requestedQuantity": "Requested quantity must be greater than zero.",
+        "supplier": "A valid supplier ID is required."
+      },
+      "context": {
+        "product": "Product",
+        "targetWarehouse": "Target Warehouse",
+        "availableStock": "Available Stock",
+        "currentStock": "Current Stock",
+        "criticalThreshold": "Critical Threshold"
+      },
+      "panels": {
+        "formTitle": "Purchase request form",
+        "formSubtitle": "Fill in the request details and send them to the replenishment backend.",
+        "contextTitle": "Selected context",
+        "contextSubtitle": "Product and warehouse information available for this request."
+      },
+      "supplierLookup": {
+        "title": "Supplier lookup not integrated yet",
+        "description": "No supplier lookup endpoint is currently available in the backend. The page keeps the supplier field active so a known supplier ID can still be submitted safely.",
+        "missing": "Use a valid supplier ID until a supplier lookup endpoint is added."
+      },
+      "messages": {
+        "loadError": "Purchase request data could not be loaded.",
+        "createError": "Purchase request could not be created.",
+        "createSuccessTitle": "Purchase request created",
+        "createSuccessDetail": "The purchase request was submitted successfully."
+      }
+    },
+    "transfer": {
+      "badge": "Direct Transfer",
+      "title": "Direct stock transfer",
+      "subtitle": "Move stock immediately between warehouses with product context, live stock visibility, and source-warehouse guidance.",
+      "actions": {
+        "submit": "Complete Transfer"
+      },
+      "fields": {
+        "product": "Product",
+        "targetWarehouse": "Target Warehouse",
+        "sourceWarehouse": "Source Warehouse",
+        "requestedQuantity": "Transfer Quantity",
+        "note": "Note"
+      },
+      "placeholders": {
+        "product": "Select product",
+        "targetWarehouse": "Select target warehouse",
+        "sourceWarehouse": "Select source warehouse",
+        "note": "Optional transfer note"
+      },
+      "validation": {
+        "product": "Product is required.",
+        "targetWarehouse": "Target warehouse is required.",
+        "sourceWarehouse": "Source warehouse is required.",
+        "requestedQuantity": "Requested quantity must be greater than zero."
+      },
+      "hints": {
+        "sourceWarehouse": "Only warehouses with available stock for the selected product are listed."
+      },
+      "context": {
+        "product": "Product",
+        "targetWarehouse": "Target Warehouse",
+        "sourceWarehouse": "Source Warehouse",
+        "availableStock": "Available Stock",
+        "availableStockSuffix": "available",
+        "currentTargetStock": "Current Target Stock",
+        "currentSourceStock": "Current Source Stock",
+        "criticalThreshold": "Critical Threshold"
+      },
+      "panels": {
+        "formTitle": "Direct transfer form",
+        "formSubtitle": "Fill in the transfer details and move stock immediately.",
+        "contextTitle": "Selected context",
+        "contextSubtitle": "Current target and source warehouse context for the selected product.",
+        "sourceOptionsTitle": "Suggested source warehouses",
+        "sourceOptionsSubtitle": "Warehouses that currently have available stock for this product.",
+        "sourceOptionsEmpty": "No valid source warehouse was found for the selected product and target warehouse."
+      },
+      "messages": {
+        "loadError": "Transfer data could not be loaded.",
+        "createError": "Transfer could not be completed.",
+        "createSuccessTitle": "Transfer completed",
+        "createSuccessDetail": "Stock was transferred successfully.",
+        "invalidWarehousesTitle": "Invalid warehouse selection",
+        "invalidWarehousesDetail": "Source and target warehouses must be different.",
+        "invalidSourceWarehouseTitle": "Source warehouse required",
+        "invalidSourceWarehouseDetail": "Select a valid active source warehouse that has stock for the selected product.",
+        "insufficientSourceStockTitle": "Insufficient source stock",
+        "insufficientSourceStockDetail": "The selected source warehouse does not have enough available stock for this transfer quantity.",
+        "sourceReady": "Ready for the current quantity",
+        "sourceInsufficient": "Insufficient available stock for the current quantity"
+      }
+    }
+  },
+  "notifications": {
+    "badge": "Notifications",
+    "title": "In-app notifications",
+    "subtitle": "Track stock alerts and operational updates, mark items as read, and jump directly into the related workflow when a notification includes a redirect.",
+    "views": {
+      "table": "Table View",
+      "grid": "Card View"
+    },
+    "stats": {
+      "total": "Total notifications",
+      "unread": "Unread",
+      "read": "Read"
+    },
+    "filters": {
+      "searchPlaceholder": "Search by title, message, or type"
+    },
+    "columns": {
+      "title": "Title",
+      "message": "Message",
+      "type": "Type",
+      "createdDate": "Created",
+      "state": "State"
+    },
+    "state": {
+      "read": "Read",
+      "unread": "Unread"
+    },
+    "types": {
+      "general": "General",
+      "criticalStockAlert": "Critical Stock Alert",
+      "criticalStockResolved": "Critical Stock Resolved",
+      "replenishmentRequest": "Replenishment Request",
+      "stockMovement": "Stock Movement",
+      "initialStockAdded": "Initial Stock Added",
+      "stockIn": "Stock-In",
+      "stockOut": "Stock-Out",
+      "purchaseDelivered": "Purchase Delivered",
+      "system": "System"
+    },
+    "content": {
+      "general": {
+        "title": "Notification",
+        "message": "A new notification is available."
+      },
+      "lowStock": {
+        "title": "Critical Stock Alert",
+        "message": "{{productName}} is at critical stock in {{warehouseName}}."
+      },
+      "lowStockReached": {
+        "title": "Critical Stock Alert",
+        "message": "{{productName}} reached critical stock in {{warehouseName}}."
+      },
+      "lowStockResolved": {
+        "title": "Critical Stock Resolved",
+        "message": "{{productName}} is no longer at critical stock in {{warehouseName}}."
+      },
+      "initialStockAdded": {
+        "title": "Initial Stock Added",
+        "message": "{{productName}} received initial stock in {{warehouseName}}."
+      },
+      "stockIn": {
+        "title": "Stock Added",
+        "message": "{{productName}} stock was increased in {{warehouseName}}."
+      },
+      "stockOut": {
+        "title": "Stock Removed",
+        "message": "{{productName}} stock was reduced in {{warehouseName}}."
+      },
+      "replenishmentRequest": {
+        "title": "Replenishment Request Update",
+        "message": "A replenishment request was created for {{productName}} for {{warehouseName}}."
+      },
+      "transferRequestCreated": {
+        "title": "Transfer Request Created",
+        "message": "A transfer request for {{productName}} to {{warehouseName}} is waiting for Super Admin approval."
+      },
+      "purchaseRequestCreated": {
+        "title": "Purchase Request Created",
+        "message": "A purchase request for {{productName}} to {{warehouseName}} is waiting for Super Admin approval."
+      },
+      "transferRequestApproved": {
+        "title": "Transfer Request Approved",
+        "message": "The transfer request for {{productName}} to {{warehouseName}} was approved and transfer processing has started."
+      },
+      "purchaseRequestApproved": {
+        "title": "Purchase Request Approved",
+        "message": "Your purchase request for {{productName}} to {{warehouseName}} was approved. Stock has not been updated yet. Stock-in will happen when the goods are received."
+      },
+      "transferRequestCompleted": {
+        "title": "Transfer Request Completed",
+        "message": "The approved transfer request for {{productName}} to {{warehouseName}} was completed and stock moved automatically."
+      },
+      "directTransferCompleted": {
+        "title": "Transfer Completed",
+        "message": "A SuperAdmin completed an inter-warehouse stock transfer for {{productName}} to {{warehouseName}}."
+      },
+      "stockMovement": {
+        "title": "Stock Movement Update",
+        "message": "A stock movement was recorded for {{productName}} in {{warehouseName}}."
+      },
+      "purchaseDelivered": {
+        "title": "Purchase Delivery Recorded",
+        "message": "An approved purchase request for {{productName}} in {{warehouseName}} was marked as delivered after stock-in."
+      },
+      "system": {
+        "title": "System Notification",
+        "message": "There is a new system notification."
+      }
+    },
+    "actions": {
+      "markAsRead": "Mark as Read",
+      "open": "Open"
+    },
+    "detail": {
+      "badge": "Notification Detail",
+      "title": "Notification detail",
+      "subtitle": "Review the notification content and status details.",
+      "actions": {
+        "back": "Back"
+      },
+      "fields": {
+        "message": "Message"
+      },
+      "messages": {
+        "loading": "Notification details are loading.",
+        "notFound": "The requested notification could not be found."
+      }
+    },
+    "table": {
+      "title": "Notification feed",
+      "summary": "{{count}} unread out of {{total}} notifications",
+      "pageReport": "Showing {first} to {last} of {totalRecords} notifications",
+      "empty": "No notifications were found."
+    },
+    "messages": {
+      "redirectUnavailableTitle": "Redirect unavailable",
+      "redirectUnavailableDetail": "The target page for this notification could not be opened."
+    }
+  }
+}

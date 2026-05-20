@@ -1,0 +1,58 @@
+<p-dialog
+  [header]="'users.detailsDialog.title' | translate"
+  [modal]="true"
+  [closable]="true"
+  [closeOnEscape]="true"
+  [dismissableMask]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [visible]="visible()"
+  [style]="{ width: 'min(32rem, 94vw)' }"
+  (visibleChange)="handleVisibleChange($event)"
+  (onHide)="handleHide()"
+>
+  <div class="sm-dialog-back-row">
+    <app-back-button mode="close" (back)="close()" />
+  </div>
+
+  @if (user(); as currentUser) {
+    <div class="user-details">
+      <div class="user-details__header">
+        <strong>{{ fullName() }}</strong>
+        <small>{{ currentUser.email }}</small>
+      </div>
+
+      <div class="user-details__section">
+        <span>{{ 'users.fields.role' | translate }}</span>
+        <div class="user-details__tags">
+          @for (role of currentUser.roles; track role) {
+            <p-tag [value]="('roles.' + role) | translate" severity="info" />
+          }
+        </div>
+      </div>
+
+      <div class="user-details__section">
+        <span>{{ 'common.table.status' | translate }}</span>
+        <p-tag
+          [severity]="currentUser.isActive ? 'success' : 'secondary'"
+          [value]="currentUser.isActive ? ('common.status.active' | translate) : ('common.status.inactive' | translate)"
+        />
+      </div>
+
+      <div class="user-details__section">
+        <span>{{ 'users.fields.assignedWarehouses' | translate }}</span>
+        <div class="user-details__warehouses">
+          @for (warehouse of currentUser.assignedWarehouses; track warehouse.id) {
+            <div class="user-details__warehouse">
+              <strong>{{ warehouse.name }}</strong>
+              <small>{{ warehouse.code }}</small>
+            </div>
+          } @empty {
+            <small>{{ 'users.fallbacks.noWarehouseAssignments' | translate }}</small>
+          }
+        </div>
+      </div>
+    </div>
+  }
+
+</p-dialog>

@@ -1,0 +1,17 @@
+<section class="sm-page-shell">
+  <header class="sm-page-header">
+    <div class="sm-page-heading">
+      <app-back-button [fallbackRoute]="['/dashboard']" />
+      <div>
+        <span class="sm-badge">{{ badge() | translate }}</span>
+        <h2 class="sm-page-title">{{ title() | translate }}</h2>
+        <p class="sm-page-subtitle">{{ subtitle() | translate }}</p>
+      </div>
+    </div>
+  </header>
+
+  <article class="sm-placeholder-card">
+    <h3>{{ 'featurePlaceholder.title' | translate }}</h3>
+    <p>{{ 'featurePlaceholder.description' | translate }}</p>
+  </article>
+</section>

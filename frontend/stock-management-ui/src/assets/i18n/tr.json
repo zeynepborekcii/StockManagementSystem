@@ -1,0 +1,1367 @@
+{
+  "common": {
+    "buttons": {
+      "logout": "Çıkış Yap",
+      "refresh": "Yenile",
+      "back": "Geri",
+      "clear": "Temizle",
+      "cancel": "İptal",
+      "close": "Kapat",
+      "markAsRead": "Okundu Olarak İşaretle"
+    },
+    "actions": {
+      "details": "Detaylar",
+      "edit": "Düzenle",
+      "delete": "Sil",
+      "purchase": "Satın Al",
+      "transfer": "Transfer",
+      "select": "Seç"
+    },
+    "table": {
+      "name": "Ad",
+      "product": "Ürün",
+      "warehouse": "Depo",
+      "category": "Kategori",
+      "unitPrice": "Birim Fiyat",
+      "threshold": "Eşik",
+      "lowestQuantity": "En Düşük Miktar",
+      "status": "Durum",
+      "actions": "İşlemler",
+      "pageReport": "{first} - {last} / {totalRecords} ürün gösteriliyor"
+    },
+    "status": {
+      "active": "Aktif",
+      "inactive": "Pasif",
+      "read": "Okundu",
+      "unread": "Okunmadı"
+    },
+    "messages": {
+      "tryAgain": "Lütfen tekrar deneyin."
+    },
+    "primeng": {
+      "emptyMessage": "Sonuç bulunamadı.",
+      "emptyFilterMessage": "Aramanızla eşleşen sonuç bulunamadı.",
+      "searchMessage": "{0} sonuç bulundu.",
+      "selectionMessage": "{0} öğe seçildi.",
+      "emptySearchMessage": "Sonuç bulunamadı.",
+      "emptySelectionMessage": "Seçili öğe yok."
+    },
+    "apiErrors": {
+      "validationError": "Bir veya daha fazla doğrulama hatası oluştu.",
+      "invalidRoles": "Seçilen rollerden biri veya birkaçı geçersiz.",
+      "duplicateUserEmail": "Aynı e-posta adresine sahip bir kullanıcı zaten mevcut.",
+      "cannotDeactivateSelf": "Kendi hesabınızı pasife alamazsınız.",
+      "cannotDeleteSelf": "Kendi hesabınızı silemezsiniz.",
+      "userNotFound": "Kullanıcı bulunamadı.",
+      "userDeleteBlocked": "İlişkili kayıtlar bulunduğu için bu kullanıcı silinemiyor.",
+      "duplicateWarehouseName": "Aynı ada sahip bir depo zaten mevcut.",
+      "duplicateWarehouseCode": "Aynı koda sahip bir depo zaten mevcut.",
+      "warehouseNotFound": "Depo bulunamadı.",
+      "duplicateCustomerName": "Aynı ada sahip bir müşteri zaten mevcut.",
+      "customerNotFound": "Müşteri bulunamadı.",
+      "duplicateSupplierName": "Aynı ada sahip bir tedarikçi zaten mevcut.",
+      "supplierNotFound": "Tedarikçi bulunamadı.",
+      "invalidSelectedWarehouses": "Seçilen depolardan biri veya birkaçı geçersiz.",
+      "duplicateCategoryName": "Aynı ada sahip bir kategori zaten mevcut.",
+      "duplicateProductSku": "Aynı SKU değerine sahip bir ürün zaten mevcut.",
+      "duplicateProductBarcode": "Aynı barkoda sahip bir ürün zaten mevcut.",
+      "productNotFound": "Ürün bulunamadı.",
+      "productImageRequired": "Ürün görsel dosyası zorunludur.",
+      "productImageTooLarge": "Ürün görseli en fazla 5 MB olabilir.",
+      "productImageInvalidType": "Yalnızca JPG, PNG veya WEBP ürün görselleri yüklenebilir.",
+      "productImageUrlInvalid": "Görsel URL'si http:// veya https:// ile başlamalıdır.",
+      "warehouseStockMissing": "Seçilen ürün ve depo için stok kaydı bulunamadı.",
+      "insufficientWarehouseStock": "Bu depo için stok yetersiz.",
+      "superAdminWarehouseAssignmentBlocked": "Super Admin hesapları için depo ataması yönetilemez.",
+      "noWarehouseAssignment": "Hesabınız için herhangi bir depo ataması bulunamadı. Lütfen bir Super Admin ile iletişime geçin.",
+      "adminUserWarehouseRequired": "Admin ve User hesapları en az bir aktif depoya atanmalıdır.",
+      "superAdminPurchaseCreateBlocked": "SuperAdmin satın alma taleplerini onaylamalı veya doğrudan transfer kullanmalıdır.",
+      "warehouseAccessDenied": "Seçilen depoya erişim yetkiniz yok.",
+      "sourceWarehouseAccessDenied": "Kaynak depoya erişim yetkiniz yok.",
+      "targetWarehouseAccessDenied": "Hedef depoya erişim yetkiniz yok.",
+      "inactiveWarehouse": "Seçilen depo pasif durumda.",
+      "inactiveSourceWarehouse": "Kaynak depo pasif durumda.",
+      "inactiveTargetWarehouse": "Hedef depo pasif durumda.",
+      "passwordTooShort": "Şifre en az 6 karakter olmalıdır.",
+      "passwordRequiresNonAlphanumeric": "Şifre en az bir özel karakter içermelidir.",
+      "passwordRequiresDigit": "Şifre en az bir rakam içermelidir.",
+      "passwordRequiresLower": "Şifre en az bir küçük harf içermelidir.",
+      "passwordRequiresUpper": "Şifre en az bir büyük harf içermelidir.",
+      "passwordRequiresUniqueChars": "Şifre en az 1 farklı karakter içermelidir.",
+      "incorrectPassword": "Mevcut şifre yanlış.",
+      "emailRequired": "E-posta zorunludur.",
+      "resetPasswordRequired": "E-posta, token ve yeni şifre zorunludur.",
+      "resetPasswordInvalidToken": "Şifre sıfırlama bağlantısı geçersiz veya süresi dolmuş.",
+      "avatarRequired": "Lütfen bir profil görseli seçin.",
+      "avatarInvalidType": "Yalnızca JPG, PNG, WEBP veya GIF görseller yüklenebilir.",
+      "avatarTooLarge": "Profil görseli en fazla 5 MB olabilir."
+    },
+    "values": {
+      "notSet": "Belirtilmedi",
+      "guestUser": "Misafir Kullanıcı"
+    }
+  },
+  "featurePlaceholder": {
+    "title": "Yapı hazır",
+    "description": "Bu özellik rotası, standalone sayfa yapısı ve yerleşim bağlantıları hazır. Uygulama yapısını değiştirmeden artık liste, form, servis ve PrimeNG tablo bileşenleri ekleyebiliriz."
+  },
+  "warehouseAccess": {
+    "title": "Depo ataması gerekli",
+    "message": "Bu hesaba henüz bir depo atanmamış. En az bir depo bir Super Admin tarafından atanana kadar depo bazlı veriler ve işlemler engellenir."
+  },
+  "roles": {
+    "SuperAdmin": "Super Admin",
+    "Admin": "Yönetici",
+    "User": "Kullanıcı"
+  },
+  "login": {
+    "badge": "GÜVENLİ ERİŞİM",
+    "title": "Stok yönetimi çalışma alanına giriş yapın.",
+    "subtitle": "Sistem içinde oluşturulmuş bir hesap kullanın. Genel kayıt bilerek kapatılmıştır.",
+    "form": {
+      "email": "E-posta",
+      "emailPlaceholder": "admin@example.com",
+      "password": "Şifre",
+      "passwordPlaceholder": "Şifrenizi girin",
+      "forgotPassword": "Şifremi Unuttum?",
+      "submit": "Giriş Yap"
+    },
+    "validation": {
+      "email": "Geçerli bir e-posta adresi gereklidir.",
+      "password": "Şifre zorunludur."
+    },
+    "messages": {
+      "invalidCredentials": "E-posta veya şifre hatalı.",
+      "inactiveAccount": "Bu hesap pasif durumda. Lütfen bir SuperAdmin ile iletişime geçin.",
+      "loginFailed": "Giriş tamamlanamadı. Lütfen tekrar deneyin."
+    }
+  },
+  "forgotPassword": {
+    "badge": "ŞİFRE YARDIMI",
+    "title": "Şifrenizi sıfırlayın.",
+    "subtitle": "Hesap e-postanızı girin. Hesap varsa güvenli sıfırlama bağlantısı gönderilir.",
+    "form": {
+      "email": "E-posta",
+      "emailPlaceholder": "kullanici@example.com",
+      "submit": "Sıfırlama Bağlantısı Gönder"
+    },
+    "validation": {
+      "email": "Geçerli bir e-posta adresi gereklidir."
+    },
+    "messages": {
+      "success": "Hesap varsa ve e-posta ayarları geçerliyse sıfırlama bağlantısı gönderilecektir."
+    },
+    "actions": {
+      "backToLogin": "Giriş ekranına dön"
+    }
+  },
+  "resetPassword": {
+    "badge": "YENİ ŞİFRE",
+    "title": "Yeni şifrenizi oluşturun.",
+    "subtitle": "Sistem şifre kurallarına uygun güçlü bir şifre seçin.",
+    "form": {
+      "newPassword": "Yeni şifre",
+      "newPasswordPlaceholder": "Yeni şifrenizi girin",
+      "confirmPassword": "Şifreyi onayla",
+      "confirmPasswordPlaceholder": "Yeni şifrenizi tekrar girin",
+      "submit": "Şifreyi Sıfırla"
+    },
+    "validation": {
+      "password": "Yeni şifre zorunludur.",
+      "confirmPassword": "Şifre onayı zorunludur.",
+      "passwordMismatch": "Şifreler eşleşmiyor."
+    },
+    "messages": {
+      "success": "Şifreniz sıfırlandı. Giriş ekranına yönlendiriliyorsunuz...",
+      "invalidLink": "Bu şifre sıfırlama bağlantısında gerekli bilgiler eksik."
+    },
+    "actions": {
+      "backToLogin": "Giriş ekranına dön"
+    }
+  },
+  "topbar": {
+    "eyebrow": "Operasyon Çalışma Alanı",
+    "title": "Stok Yönetim Sistemi",
+    "notifications": "Bildirimler",
+    "notificationsPanel": {
+      "subtitle": "Son güncellemeler ve uyarılar",
+      "viewAll": "Tümünü Gör",
+      "empty": "Son bildirim bulunmuyor."
+    },
+    "navigation": {
+      "toggle": "Gezinmeyi aç"
+    },
+    "userMenu": {
+      "toggle": "Kullanıcı menüsünü aç"
+    },
+    "language": {
+      "label": "Dil seçici",
+      "tr": "TR",
+      "en": "EN"
+    }
+  },
+  "sidebar": {
+    "brand": {
+      "eyebrow": "Stok Yönetimi",
+      "title": "Kontrol Merkezi"
+    },
+    "aria": {
+      "mainNavigation": "Ana gezinme"
+    },
+    "menu": {
+      "dashboard": "Anasayfa",
+      "users": "Kullanıcılar",
+      "warehouses": "Depolar",
+      "customers": "Müşteriler",
+      "suppliers": "Tedarikçiler",
+      "categories": "Kategoriler",
+      "products": "Ürünler",
+      "warehouseStocks": "Kritik Stoklar",
+      "stockMovements": "Stok Hareketleri",
+      "invoices": "Faturalar",
+      "salesInvoices": "Satış Faturaları",
+      "purchaseInvoices": "Alış Faturaları",
+      "replenishment": "Tedarik",
+      "notifications": "Bildirimler",
+      "profile": "Profil"
+    }
+  },
+  "dashboard": {
+    "badge": "ANASAYFA",
+    "title": "Operasyon özeti",
+    "subtitle": "Backend özet akışından canlı operasyon metriklerini, son depo hareketlerini ve güncel bildirimleri izleyin.",
+    "stats": {
+      "products": "Ürünler",
+      "warehouses": "Depolar",
+      "criticalStocks": "Kritik Stoklar",
+      "recentNotifications": "Son Bildirimler"
+    },
+    "actions": {
+      "viewAllMovements": "Tüm Hareketleri Gör",
+      "viewAllNotifications": "Tüm Bildirimleri Gör"
+    },
+    "columns": {
+      "product": "Ürün",
+      "warehouse": "Depo",
+      "type": "Tür",
+      "quantity": "Miktar",
+      "date": "Tarih"
+    },
+    "movementTypes": {
+      "inbound": "Giriş",
+      "outbound": "Çıkış",
+      "transferIn": "Transfer Girişi",
+      "transferOut": "Transfer Çıkışı",
+      "adjustmentIncrease": "Artış Düzeltmesi",
+      "adjustmentDecrease": "Azalış Düzeltmesi",
+      "returnFromSupplier": "Tedarikçiden İade",
+      "returnToSupplier": "Tedarikçiye İade"
+    },
+    "messages": {
+      "loadError": "Panel özeti yüklenemedi."
+    },
+    "panels": {
+      "stockMovements": {
+        "title": "Son stok hareketleri",
+        "description": "Backend özet akışından gelen son depo hareketleri.",
+        "empty": "Son stok hareketi bulunamadı."
+      },
+      "notifications": {
+        "title": "Son bildirimler",
+        "description": "Paylaşılan bildirim akışından gelen son bildirimler.",
+        "empty": "Son bildirim bulunamadı."
+      }
+    }
+  },
+  "customers": {
+    "badge": "Müşteriler",
+    "title": "Müşteri yönetimi",
+    "subtitle": "Müşteri ana verilerini iletişim, vergi, not ve aktif/pasif bilgileriyle yönetin.",
+    "actions": {
+      "create": "Müşteri Oluştur",
+      "save": "Müşteriyi Kaydet",
+      "activate": "Müşteriyi Aktifleştir",
+      "deactivate": "Müşteriyi Pasifleştir"
+    },
+    "stats": {
+      "total": "Toplam müşteri",
+      "active": "Aktif müşteri",
+      "passive": "Pasif müşteri",
+      "filtered": "Filtrelenen müşteri"
+    },
+    "filters": {
+      "searchPlaceholder": "Müşteri ara",
+      "allStatuses": "Tüm durumlar"
+    },
+    "table": {
+      "title": "Müşteri listesi",
+      "summary": "{{total}} müşteriden {{count}} tanesi gösteriliyor",
+      "pageReport": "{first} - {last} / {totalRecords} müşteri gösteriliyor",
+      "empty": "Geçerli filtrelere uygun müşteri bulunamadı."
+    },
+    "fields": {
+      "contactPerson": "Yetkili Kişi",
+      "phone": "Telefon",
+      "email": "E-posta",
+      "taxNumber": "Vergi Numarası",
+      "address": "Adres",
+      "notes": "Notlar",
+      "activeCustomer": "Aktif Müşteri"
+    },
+    "messages": {
+      "loadError": "Müşteriler yüklenemedi.",
+      "saveError": "Müşteri kaydedilemedi.",
+      "statusUpdateError": "Müşteri durumu güncellenemedi.",
+      "createdTitle": "Müşteri oluşturuldu",
+      "updatedTitle": "Müşteri güncellendi",
+      "activatedTitle": "Müşteri aktifleştirildi",
+      "deactivatedTitle": "Müşteri pasifleştirildi",
+      "savedDetail": "{{name}} başarıyla kaydedildi.",
+      "statusUpdatedDetail": "{{name}} durumu başarıyla güncellendi."
+    },
+    "form": {
+      "createTitle": "Müşteri Oluştur",
+      "editTitle": "Müşteri Düzenle",
+      "placeholders": {
+        "name": "Firma adı"
+      }
+    },
+    "validation": {
+      "name": "Ad zorunludur.",
+      "email": "Geçerli bir e-posta adresi girin."
+    }
+  },
+  "suppliers": {
+    "badge": "Tedarikçiler",
+    "title": "Tedarikçi yönetimi",
+    "subtitle": "Tedarikçi ana verilerini iletişim, vergi, not ve aktif/pasif bilgileriyle yönetin.",
+    "actions": {
+      "create": "Tedarikçi Oluştur",
+      "save": "Tedarikçiyi Kaydet",
+      "activate": "Tedarikçiyi Aktifleştir",
+      "deactivate": "Tedarikçiyi Pasifleştir"
+    },
+    "stats": {
+      "total": "Toplam tedarikçi",
+      "active": "Aktif tedarikçi",
+      "passive": "Pasif tedarikçi",
+      "filtered": "Filtrelenen tedarikçi"
+    },
+    "filters": {
+      "searchPlaceholder": "Tedarikçi ara",
+      "allStatuses": "Tüm durumlar"
+    },
+    "table": {
+      "title": "Tedarikçi listesi",
+      "summary": "{{total}} tedarikçiden {{count}} tanesi gösteriliyor",
+      "pageReport": "{first} - {last} / {totalRecords} tedarikçi gösteriliyor",
+      "empty": "Geçerli filtrelere uygun tedarikçi bulunamadı."
+    },
+    "fields": {
+      "contactPerson": "Yetkili Kişi",
+      "phone": "Telefon",
+      "email": "E-posta",
+      "taxNumber": "Vergi Numarası",
+      "address": "Adres",
+      "notes": "Notlar",
+      "activeSupplier": "Aktif Tedarikçi"
+    },
+    "messages": {
+      "loadError": "Tedarikçiler yüklenemedi.",
+      "saveError": "Tedarikçi kaydedilemedi.",
+      "statusUpdateError": "Tedarikçi durumu güncellenemedi.",
+      "createdTitle": "Tedarikçi oluşturuldu",
+      "updatedTitle": "Tedarikçi güncellendi",
+      "activatedTitle": "Tedarikçi aktifleştirildi",
+      "deactivatedTitle": "Tedarikçi pasifleştirildi",
+      "savedDetail": "{{name}} başarıyla kaydedildi.",
+      "statusUpdatedDetail": "{{name}} durumu başarıyla güncellendi."
+    },
+    "form": {
+      "createTitle": "Tedarikçi Oluştur",
+      "editTitle": "Tedarikçi Düzenle",
+      "placeholders": {
+        "name": "Firma adı"
+      }
+    },
+    "validation": {
+      "name": "Ad zorunludur.",
+      "email": "Geçerli bir e-posta adresi girin."
+    }
+  },
+  "categories": {
+    "badge": "KATEGORİLER",
+    "title": "Kategori yönetimi",
+    "subtitle": "Ürün gruplarını düzenleyin, hangi kategorilerin aktif kalacağını kontrol edin ve envanter akışı için kategori verilerini temiz tutun.",
+    "actions": {
+      "create": "Kategori Oluştur",
+      "save": "Kategoriyi Kaydet",
+      "activate": "Kategoriyi Aktifleştir",
+      "deactivate": "Kategoriyi Pasife Al"
+    },
+    "stats": {
+      "totalCategories": "Toplam kategori",
+      "activeCategories": "Aktif kategori",
+      "passiveCategories": "Pasif kategori",
+      "filteredCategories": "Filtrelenen kategori"
+    },
+    "filters": {
+      "searchPlaceholder": "Ad veya açıklamaya göre ara",
+      "allStatuses": "Tüm durumlar",
+      "statusPlaceholder": "Duruma göre filtrele"
+    },
+    "table": {
+      "title": "Kategori listesi",
+      "summary": "{{total}} kategoriden {{count}} tanesi listeleniyor",
+      "pageReport": "{first} - {last} / {totalRecords} kategori gösteriliyor",
+      "empty": "Mevcut filtreler için kategori bulunamadı."
+    },
+    "fields": {
+      "activeCategory": "Aktif Kategori",
+      "vatRate": "KDV Oranı",
+      "description": "Açıklama"
+    },
+    "detailsDialog": {
+      "title": "Kategori Detayı"
+    },
+    "fallbacks": {
+      "noDescription": "Açıklama girilmedi."
+    },
+    "messages": {
+      "loadError": "Kategoriler yüklenemedi.",
+      "saveError": "Kategori kaydedilemedi.",
+      "deleteError": "Kategori silinemedi.",
+      "statusUpdateError": "Kategori durumu güncellenemedi.",
+      "createdTitle": "Kategori oluşturuldu",
+      "updatedTitle": "Kategori güncellendi",
+      "deletedTitle": "Kategori silindi",
+      "activatedTitle": "Kategori aktifleştirildi",
+      "deactivatedTitle": "Kategori pasife alındı",
+      "savedDetail": "{{name}} başarıyla kaydedildi.",
+      "deletedDetail": "{{name}} kaldırıldı.",
+      "statusUpdatedDetail": "{{name}} için kategori durumu güncellendi."
+    },
+    "deleteDialog": {
+      "header": "Kategoriyi Sil",
+      "message": "{{name}} silinsin mi? Bu islem geri alinamaz."
+    },
+    "form": {
+      "createTitle": "Kategori Oluştur",
+      "editTitle": "Kategoriyi Düzenle",
+      "sections": {
+        "core": "Kategori bilgileri",
+        "coreHint": "Ürün gruplamasının tutarlı kalması için kategori adını net tutun."
+      },
+      "placeholders": {
+        "name": "Elektronik",
+        "description": "İsteğe bağlı kategori açıklaması"
+      }
+    },
+    "validation": {
+      "name": "Ad zorunludur.",
+      "description": "Açıklama 1000 karakteri geçemez.",
+      "vatRate": "KDV oranı 0 ile 100 arasında olmalıdır."
+    }
+  },
+  "warehouses": {
+    "badge": "DEPOLAR",
+    "title": "Depo yönetimi",
+    "subtitle": "Depo ana verilerini yönetin, operasyon noktalarını düzenli tutun ve sistemde hangi depoların aktif kalacağını kontrol edin.",
+    "actions": {
+      "create": "Depo Oluştur",
+      "save": "Depoyu Kaydet",
+      "activate": "Depoyu Aktifleştir",
+      "deactivate": "Depoyu Pasife Al"
+    },
+    "stats": {
+      "totalWarehouses": "Toplam depo",
+      "activeWarehouses": "Aktif depo",
+      "passiveWarehouses": "Pasif depo",
+      "filteredWarehouses": "Filtrelenen depo"
+    },
+    "filters": {
+      "searchPlaceholder": "Ad, kod, adres veya açıklamaya göre ara",
+      "allStatuses": "Tüm durumlar",
+      "statusPlaceholder": "Duruma göre filtrele"
+    },
+    "table": {
+      "title": "Depo listesi",
+      "summary": "{{total}} depodan {{count}} tanesi listeleniyor",
+      "pageReport": "{first} - {last} / {totalRecords} depo gösteriliyor",
+      "empty": "Mevcut filtreler için depo bulunamadı."
+    },
+    "fields": {
+      "code": "Kod",
+      "address": "Adres",
+      "description": "Açıklama",
+      "activeWarehouse": "Aktif Depo"
+    },
+    "fallbacks": {
+      "noAddress": "Adres girilmedi.",
+      "noDescription": "Açıklama girilmedi."
+    },
+    "messages": {
+      "loadError": "Depolar yüklenemedi.",
+      "saveError": "Depo kaydedilemedi.",
+      "deleteError": "Depo silinemedi.",
+      "statusUpdateError": "Depo durumu güncellenemedi.",
+      "createdTitle": "Depo oluşturuldu",
+      "updatedTitle": "Depo güncellendi",
+      "deletedTitle": "Depo silindi",
+      "activatedTitle": "Depo aktifleştirildi",
+      "deactivatedTitle": "Depo pasife alındı",
+      "savedDetail": "{{name}} başarıyla kaydedildi.",
+      "deletedDetail": "{{name}} kaldırıldı.",
+      "statusUpdatedDetail": "{{name}} için depo durumu güncellendi."
+    },
+    "deleteDialog": {
+      "header": "Depoyu Sil",
+      "message": "{{name}} silinsin mi? Bu islem geri alinamaz."
+    },
+    "form": {
+      "createTitle": "Depo Oluştur",
+      "editTitle": "Depoyu Düzenle",
+      "sections": {
+        "core": "Depo bilgileri",
+        "coreHint": "Operasyon yönlendirmesinin kolay anlaşılması için net bir depo adı ve kodu kullanın."
+      },
+      "placeholders": {
+        "name": "Merkez Depo",
+        "code": "DPO-001",
+        "address": "İsteğe bağlı depo adresi",
+        "description": "İsteğe bağlı depo açıklaması"
+      }
+    },
+    "validation": {
+      "name": "Ad zorunludur.",
+      "code": "Kod zorunludur.",
+      "duplicateName": "Bu ada sahip başka bir depo zaten mevcut.",
+      "duplicateCode": "Bu koda sahip başka bir depo zaten mevcut.",
+      "address": "Adres 500 karakteri geçemez.",
+      "description": "Açıklama 500 karakteri geçemez."
+    }
+  },
+  "users": {
+    "badge": "KULLANICILAR",
+    "title": "Kullanıcı yönetimi",
+    "subtitle": "İç hesapları inceleyin, atanmış rolleri takip edin ve mevcut yönetici yetkilerine göre yeni kullanıcılar oluşturun.",
+    "actions": {
+      "openCreate": "Kullanıcı Oluştur",
+      "create": "Kullanıcı Oluştur",
+      "activate": "Kullanıcıyı Aktifleştir",
+      "deactivate": "Kullanıcıyı Pasife Al",
+      "manageWarehouses": "Depoları Yönet"
+    },
+    "stats": {
+      "totalUsers": "Toplam kullanıcı",
+      "activeUsers": "Aktif kullanıcı",
+      "adminUsers": "Yönetici erişimi",
+      "standardUsers": "Standart kullanıcı"
+    },
+    "filters": {
+      "searchPlaceholder": "Tam ad, e-posta veya role göre ara",
+      "allRoles": "Tüm roller",
+      "allStatuses": "Tüm durumlar",
+      "rolePlaceholder": "Role göre filtrele",
+      "statusPlaceholder": "Duruma göre filtrele"
+    },
+    "table": {
+      "title": "İç kullanıcılar",
+      "summary": "{{total}} kullanıcıdan {{count}} tanesi listeleniyor",
+      "pageReport": "{first} - {last} / {totalRecords} kullanıcı gösteriliyor",
+      "empty": "Mevcut filtreler için kullanıcı bulunamadı.",
+      "multipleWarehouses": "{{count}} depo atandı"
+    },
+    "fields": {
+      "fullName": "Ad Soyad",
+      "firstName": "Ad",
+      "lastName": "Soyad",
+      "email": "E-posta",
+      "role": "Rol",
+      "rolePlural": "Rol(ler)",
+      "password": "Şifre",
+      "assignedWarehouses": "Atanan Depolar"
+    },
+    "fallbacks": {
+      "noName": "Ad bilgisi girilmedi",
+      "noWarehouseAssignments": "Depo ataması yok"
+    },
+    "messages": {
+      "loadError": "Kullanıcılar yüklenemedi.",
+      "createError": "Kullanıcı oluşturulamadı.",
+      "deleteError": "Kullanıcı silinemedi.",
+      "createdTitle": "Kullanıcı oluşturuldu",
+      "createdDetail": "{{name}} başarıyla oluşturuldu.",
+      "deletedTitle": "Kullanıcı silindi",
+      "deletedDetail": "{{name}} kaldırıldı.",
+      "statusUpdateError": "Kullanıcı durumu güncellenemedi.",
+      "activatedTitle": "Kullanıcı aktifleştirildi",
+      "deactivatedTitle": "Kullanıcı pasife alındı",
+      "statusUpdatedDetail": "{{name}} için kullanıcı durumu güncellendi.",
+      "warehousesUpdateError": "Depo atamaları güncellenemedi.",
+      "warehousesUpdatedTitle": "Depo atamaları güncellendi",
+      "warehousesUpdatedDetail": "{{name}} için depo atamaları başarıyla güncellendi."
+    },
+    "deleteDialog": {
+      "header": "Kullanıcıyı Sil",
+      "message": "{{name}} silinsin mi? Bu işlem geri alınamaz."
+    },
+    "form": {
+      "createTitle": "Kullanıcı Oluştur",
+      "sections": {
+        "core": "Hesap bilgileri",
+        "coreHint": "Yeni Admin ve User hesaplarını yalnızca Super Admin oluşturabilir.",
+        "assignmentHint": "Depo atamaları hem Admin hem de User hesapları için geçerlidir."
+      },
+      "placeholders": {
+        "firstName": "Ayşe",
+        "lastName": "Yılmaz",
+        "email": "ayse.yilmaz@example.com",
+        "role": "Rol seçin",
+        "password": "Geçici şifre girin",
+        "warehouses": "Atanan depoları seçin"
+      }
+    },
+    "assignmentDialog": {
+      "title": "Depo Atamalarını Yönet",
+      "placeholder": "Atanan depoları seçin",
+      "hint": "Depo eşleştirmelerini yalnızca Super Admin güncelleyebilir.",
+      "save": "Atamaları Kaydet"
+    },
+    "validation": {
+      "email": "Geçerli bir e-posta adresi gereklidir.",
+      "role": "Rol zorunludur.",
+      "password": "Şifre zorunludur."
+    },
+    "detailsDialog": {
+      "title": "Kullanıcı Detayları"
+    }
+  },
+  "stockMovements": {
+    "badge": "STOK HAREKETLERİ",
+    "title": "Hareket geçmişi",
+    "subtitle": "Depo stok geçmişini takip edin, hareket kayıtlarını filtreleyin ve mevcut backend akışı ile doğrudan stok giriş veya çıkış işlemleri uygulayın.",
+    "actions": {
+      "stockIn": "Stok Girişi",
+      "stockOut": "Stok Çıkışı"
+    },
+    "stats": {
+      "totalMovements": "Toplam hareket",
+      "inboundMovements": "Giriş",
+      "outboundMovements": "Çıkış",
+      "filteredMovements": "Filtrelenen hareket"
+    },
+    "filters": {
+      "searchPlaceholder": "Ürün, depo, açıklama veya kullanıcıya göre ara",
+      "allProducts": "Tüm ürünler",
+      "allWarehouses": "Tüm depolar",
+      "allMovementTypes": "Tüm hareket türleri",
+      "productPlaceholder": "Ürüne göre filtrele",
+      "warehousePlaceholder": "Depoya göre filtrele",
+      "movementTypePlaceholder": "Hareket türüne göre filtrele"
+    },
+    "columns": {
+      "movementType": "Hareket Türü",
+      "relatedParty": "Müşteri / Tedarikçi",
+      "quantity": "Miktar",
+      "description": "Açıklama",
+      "createdBy": "Oluşturan",
+      "timestamp": "Zaman"
+    },
+    "relatedParty": {
+      "customer": "Müşteri",
+      "supplier": "Tedarikçi",
+      "none": "Müşteri/tedarikçi yok"
+    },
+    "table": {
+      "title": "Hareket zaman cizelgesi",
+      "summary": "{{total}} hareketten {{count}} tanesi listeleniyor",
+      "pageReport": "{first} - {last} / {totalRecords} hareket gösteriliyor",
+      "empty": "Mevcut filtreler için stok hareketi bulunamadı."
+    },
+    "fallbacks": {
+      "noDescription": "Açıklama girilmedi.",
+      "system": "Sistem"
+    },
+    "messages": {
+      "loadError": "Stok hareketleri yüklenemedi.",
+      "saveError": "Stok işlemi tamamlanamadı.",
+      "stockInSuccessTitle": "Stok girişi tamamlandı",
+      "stockOutSuccessTitle": "Stok çıkışı tamamlandı",
+      "operationSuccessDetail": "Stok hareketi başarıyla kaydedildi."
+    },
+    "dialog": {
+      "stockInTitle": "Stok Girişi",
+      "stockOutTitle": "Stok Çıkışı",
+      "sectionTitle": "Hareket işlemi",
+      "sectionHint": "Depo ve cari tarafı seçin, ardından bir veya daha fazla ürün kalemi ekleyin.",
+      "lines": {
+        "title": "İşlem kalemleri",
+        "hint": "Bu stok işlemine dahil olan tüm ürünleri ekleyin.",
+        "add": "Kalem ekle"
+      },
+      "fields": {
+        "operationType": "İşlem Türü",
+        "customer": "Müşteri",
+        "supplier": "Tedarikçi"
+      },
+      "operationTypes": {
+        "other": "Diğer",
+        "purchase": "Satın Alma",
+        "sales": "Satış"
+      },
+      "placeholders": {
+        "operationType": "İşlem türü seçin",
+        "product": "Ürün seçin",
+        "warehouse": "Depo seçin",
+        "customer": "Müşteri seçin",
+        "supplier": "Tedarikçi seçin",
+        "description": "İsteğe bağlı hareket açıklaması"
+      }
+    },
+    "validation": {
+      "product": "Ürün zorunludur.",
+      "warehouse": "Depo zorunludur.",
+      "customer": "Satış stok çıkışı için müşteri zorunludur.",
+      "supplier": "Satın alma stok girişi için tedarikçi zorunludur.",
+      "quantity": "Miktar sıfırdan büyük olmalıdır.",
+      "description": "Açıklama 500 karakteri geçemez."
+    }
+  },
+  "invoices": {
+    "sales": {
+      "badge": "Satış faturaları",
+      "title": "Satış faturaları",
+      "subtitle": "Satış stok çıkışı işlemlerinden otomatik oluşan faturaları inceleyin.",
+      "tableTitle": "Satış faturası listesi",
+      "empty": "Satış faturası bulunamadı."
+    },
+    "purchase": {
+      "badge": "Alış faturaları",
+      "title": "Alış faturaları",
+      "subtitle": "Satın alma stok girişi işlemlerinden otomatik oluşan faturaları inceleyin.",
+      "tableTitle": "Alış faturası listesi",
+      "empty": "Alış faturası bulunamadı."
+    },
+    "stats": {
+      "total": "Toplam fatura",
+      "lines": "Fatura kalemleri",
+      "vat": "KDV toplamı",
+      "grandTotal": "Genel toplam"
+    },
+    "filters": {
+      "searchPlaceholder": "Fatura ara"
+    },
+    "table": {
+      "summary": "{{total}} faturadan {{count}} tanesi gösteriliyor",
+      "pageReport": "{totalRecords} faturadan {first} - {last} arası gösteriliyor",
+      "productSummaryMore": "{{product}} + {{count}} kalem daha"
+    },
+    "fields": {
+      "invoiceNumber": "Fatura No",
+      "customer": "Müşteri",
+      "supplier": "Tedarikçi",
+      "productSummary": "Ürün Özeti",
+      "date": "Tarih",
+      "lineCount": "Kalem Sayısı",
+      "subtotal": "Ara Toplam",
+      "vatTotal": "KDV",
+      "grandTotal": "Genel Toplam",
+      "createdBy": "Oluşturan",
+      "quantity": "Miktar",
+      "unitPrice": "Birim Fiyat",
+      "vatRate": "KDV Oranı",
+      "vatAmount": "KDV Tutarı",
+      "lineTotal": "Satır Toplamı",
+      "notes": "Notlar"
+    },
+    "actions": {
+      "viewDetail": "Fatura detayını görüntüle",
+      "downloadPdf": "PDF olarak indir"
+    },
+    "detail": {
+      "title": "Fatura Detayı",
+      "invoice": "Fatura",
+      "documentTitle": "Fatura",
+      "documentSubtitle": "Stok hareketinden oluşturulan belge",
+      "salesType": "Satış faturası",
+      "purchaseType": "Alış faturası",
+      "billedTo": "Fatura edilen",
+      "receivedFrom": "Tedarik kaynağı",
+      "footerNote": "Tutarlar fatura kalemlerinden ve kategori bazlı KDV oranlarından hesaplanır.",
+      "noNotes": "Not kaydedilmedi."
+    },
+    "messages": {
+      "loadSalesError": "Satış faturaları yüklenemedi.",
+      "loadPurchaseError": "Alış faturaları yüklenemedi.",
+      "loadDetailError": "Fatura detayı yüklenemedi.",
+      "downloadPdfError": "Fatura PDF'i indirilemedi."
+    }
+  },
+  "profile": {
+    "badge": "PROFİL",
+    "title": "Hesabım",
+    "subtitle": "Hesap bilgilerinizi, avatarınızı ve parolanızı aynı sayfadan güncelleyin.",
+    "summary": {
+      "eyebrow": "Profil özeti",
+      "roles": "Atanmış roller"
+    },
+    "actions": {
+      "saveProfile": "Profili Kaydet"
+    },
+    "avatar": {
+      "title": "Profil fotoğrafı",
+      "subtitle": "Mevcut Avatar URL alanını kullanabilir veya bilgisayarınızdan görsel yükleyebilirsiniz.",
+      "selectFile": "Görsel Seç"
+    },
+    "account": {
+      "title": "Hesap bilgileri",
+      "subtitle": "Yönetim alanında kullanılan profil bilgilerinizi güncelleyin."
+    },
+    "fields": {
+      "fullName": "Ad Soyad",
+      "email": "E-posta",
+      "avatarUrl": "Avatar URL",
+      "primaryRole": "Birincil Rol",
+      "status": "Durum"
+    },
+    "placeholders": {
+      "avatarUrl": "https://ornek.com/avatar.jpg"
+    },
+    "hints": {
+      "avatarUrl": "Herkese açık bir görsel URL'si girerek avatarınızı profil ve üst çubukta gösterebilirsiniz."
+    },
+    "password": {
+      "title": "Şifre değiştir",
+      "subtitle": "Hesabınızı güvende tutmak için parolanızı güncelleyebilirsiniz.",
+      "currentPassword": "Mevcut Şifre",
+      "newPassword": "Yeni Şifre",
+      "confirmPassword": "Şifreyi Doğrula",
+      "submit": "Şifreyi Güncelle"
+    },
+    "validation": {
+      "currentPassword": "Mevcut şifre zorunludur.",
+      "newPassword": "Yeni şifre en az 6 karakter olmalıdır.",
+      "confirmPassword": "Yeni şifreyi doğrulayın.",
+      "passwordMismatch": "Yeni şifre ve doğrulama aynı olmalıdır."
+    },
+    "messages": {
+      "loadError": "Profil bilgileri yüklenemedi.",
+      "profileUpdatedTitle": "Profil güncellendi",
+      "profileUpdatedDetail": "Profil bilgileriniz kaydedildi.",
+      "profileUpdateError": "Profil güncellenemedi.",
+      "avatarUploadedTitle": "Profil fotoğrafı güncellendi",
+      "avatarUploadedDetail": "Avatar görseliniz başarıyla yüklendi.",
+      "avatarUploadError": "Profil fotoğrafı yüklenemedi.",
+      "avatarInvalidType": "Lütfen JPG, PNG, WEBP veya GIF formatında bir görsel seçin.",
+      "passwordUpdatedTitle": "Şifre güncellendi",
+      "passwordUpdatedDetail": "Şifreniz başarıyla değiştirildi.",
+      "passwordUpdateError": "Şifre güncellenemedi.",
+      "empty": "Profil bilgileri kullanılamıyor."
+    }
+  },
+  "products": {
+    "badge": "ÜRÜNLER",
+    "title": "Ürün kataloğu",
+    "subtitle": "Ürün ana verilerini yönetin, depolar arası stok baskısını izleyin ve ürünler kritik duruma düştüğünde tedarik adımlarına hızla geçin.",
+    "actions": {
+      "create": "Ürün Oluştur",
+      "save": "Ürünü Kaydet",
+      "createPurchaseRequest": "Satın Alma Talebi Oluştur",
+      "createTransferRequest": "Doğrudan Transfer"
+    },
+    "stats": {
+      "totalProducts": "Toplam ürün",
+      "activeProducts": "Aktif ürün",
+      "criticalProducts": "Kritik ürün",
+      "availableCategories": "Kullanılabilir kategori"
+    },
+    "filters": {
+      "allCategories": "Tüm kategoriler",
+      "searchPlaceholder": "Ad, SKU, kategori, marka veya barkoda göre ara",
+      "categoryPlaceholder": "Kategoriye göre filtrele"
+    },
+    "views": {
+      "table": "Tablo Görünümü",
+      "grid": "Kart Görünümü"
+    },
+    "status": {
+      "critical": "Kritik Stok"
+    },
+    "table": {
+      "title": "Stok görünümü",
+      "summary": "{{total}} üründen {{count}} tanesi listeleniyor",
+      "stock": "Kullanılabilir Stok",
+      "onHandSuffix": "elde",
+      "stockBreakdownMore": "+{{count}} depo daha",
+      "warehouseCount": "{{count}} depo",
+      "criticalWarehouseCount": "{{count}} depoda kritik eşik",
+      "empty": "Mevcut filtreler için ürün bulunamadı."
+    },
+    "fallbacks": {
+      "noBrand": "Marka yok",
+      "uncategorized": "Kategorisiz",
+      "noDescription": "Açıklama girilmedi.",
+      "noNote": "Not girilmedi."
+    },
+    "messages": {
+      "loadError": "Ürünler yüklenemedi.",
+      "saveError": "Ürün kaydedilemedi.",
+      "deleteError": "Ürün silinemedi.",
+      "imageUploadError": "Ürün görseli yüklenemedi.",
+      "createdTitle": "Ürün oluşturuldu",
+      "updatedTitle": "Ürün güncellendi",
+      "deletedTitle": "Ürün silindi",
+      "savedDetail": "{{name}} başarıyla kaydedildi.",
+      "deletedDetail": "{{name}} kaldirildi."
+    },
+    "deleteDialog": {
+      "header": "Ürünü Sil",
+      "message": "{{name}} silinsin mi? Bu islem geri alinamaz."
+    },
+    "detailsDialog": {
+      "title": "Ürün Detayları",
+      "criticalLevel": "Kritik Seviye",
+      "warehouses": "Depolar",
+      "totalOnHand": "Toplam Eldeki Stok",
+      "stockBreakdownTitle": "Depo Bazlı Stok Dağılımı",
+      "stockBreakdownSubtitle": "Her depoda ne kadar stok olduğunu hızlıca görün.",
+      "availableStock": "Kullanılabilir",
+      "onHandStock": "Eldeki",
+      "reservedStock": "Rezerve",
+      "lastCountedOn": "Son Sayım",
+      "stockBreakdownEmpty": "Bu ürün için henüz depo bazlı stok detayı bulunmuyor."
+    },
+    "form": {
+      "createTitle": "Ürün Oluştur",
+      "editTitle": "Ürünü Düzenle",
+      "sectionBadges": {
+        "required": "Zorunlu",
+        "optional": "Opsiyonel"
+      },
+      "sections": {
+        "core": "Zorunlu ürün bilgileri",
+        "coreHint": "Ürünü kaydetmek için bu alanlar gereklidir.",
+        "optional": "İsteğe bağlı ürün detayları",
+        "optionalHint": "Boş bırakılan alanlar kayıtta boş değer olarak tutulur."
+      },
+      "fieldHints": {
+        "category": "Aktif kategoriler arasından seçim yapın.",
+        "sku": "Stok kartında benzersiz olacak kısa bir kod kullanın.",
+        "criticalStockLevel": "Bu seviyenin altı kritik stok takibine dahil edilir.",
+        "unitPrice": "Ürünün güncel birim fiyatını girin.",
+        "isActive": "Pasif ürünler yeni işlemlerde kullanılamaz."
+      },
+      "placeholders": {
+        "name": "Kablosuz Tarayıcı",
+        "category": "Kategori seçin",
+        "barcode": "İsteğe bağlı barkod",
+        "brand": "İsteğe bağlı marka",
+        "color": "İsteğe bağlı renk",
+        "size": "İsteğe bağlı boyut",
+        "dimension": "İsteğe bağlı ölçü",
+        "imageUrl": "https://ornek.com/urun-gorseli.jpg",
+        "description": "İsteğe bağlı açıklama",
+        "note": "İsteğe bağlı not"
+      }
+    },
+    "image": {
+      "title": "Ürün Görseli",
+      "hint": "Bilgisayarınızdan görsel yükleyin veya harici HTTP/HTTPS görsel URL'si girin.",
+      "uploadFromFile": "Dosyadan Yükle",
+      "imageUrl": "Görsel URL'si",
+      "preview": "Görsel Önizleme",
+      "noPreview": "Görsel önizleme yok",
+      "fileHelp": "JPG, PNG veya WEBP. En fazla {{size}} MB.",
+      "source": "Görsel Kaynağı",
+      "sources": {
+        "Uploaded": "Yüklenen dosya",
+        "External": "Harici URL"
+      }
+    },
+    "fields": {
+      "criticalStockLevel": "Kritik Stok Seviyesi",
+      "vatRate": "KDV Oranı",
+      "categoryVatRate": "Kategori KDV Oranı",
+      "activeProduct": "Aktif Ürün",
+      "barcode": "Barkod",
+      "brand": "Marka",
+      "color": "Renk",
+      "size": "Boyut",
+      "dimension": "Ölçü",
+      "imageUrl": "Görsel URL",
+      "description": "Açıklama",
+      "note": "Not"
+    },
+    "validation": {
+      "name": "Ad zorunludur.",
+      "category": "Kategori zorunludur.",
+      "sku": "SKU zorunludur.",
+      "criticalStockLevel": "Kritik stok seviyesi zorunludur.",
+      "unitPrice": "Birim fiyat zorunludur.",
+      "imageUrl": "Görsel URL'si http:// veya https:// ile başlamalıdır.",
+      "invalidImageFile": "Geçersiz görsel dosyası."
+    }
+  },
+  "criticalStocks": {
+    "badge": "KRİTİK STOKLAR",
+    "title": "Depo bazlı kritik stok",
+    "subtitle": "Depo seviyesindeki stok baskısını izleyin, etkilenen ürünleri inceleyin ve ürün/depo bağlamı ile tedarik adımlarına geçin.",
+    "stats": {
+      "records": "Kritik kayıt",
+      "products": "Etkilenen ürün",
+      "warehouses": "Etkilenen depo",
+      "categories": "İzlenen kategori"
+    },
+    "filters": {
+      "searchPlaceholder": "Ürün, SKU, kategori, depo veya koda göre ara",
+      "allWarehouses": "Tüm depolar",
+      "warehousePlaceholder": "Depoya göre filtrele"
+    },
+    "columns": {
+      "warehouse": "Depo",
+      "currentQuantity": "Mevcut Miktar",
+      "availableSuffix": "kullanılabilir"
+    },
+    "actions": {
+      "viewProductDetails": "Ürün Detaylarını Gör"
+    },
+    "table": {
+      "title": "Kritik stok kayitlari",
+      "summary": "{{products}} üründe {{count}} kritik kayıt",
+      "pageReport": "{first} - {last} / {totalRecords} kritik kayıt gösteriliyor",
+      "empty": "Mevcut filtreler için kritik depo stok kaydı bulunamadı."
+    },
+    "messages": {
+      "loadError": "Kritik stok kayıtları yüklenemedi.",
+      "productMissingTitle": "Ürün kullanılamıyor",
+      "productMissingDetail": "İlgili ürün detayları bulunamadı."
+    }
+  },
+  "replenishment": {
+    "overview": {
+      "badge": "TEDARİK",
+      "title": "Satın alma talepleri",
+      "subtitle": "Depo satın alma taleplerini izleyin, onay durumlarını görün ve SuperAdmin onay/red işlemlerini yönetin.",
+      "approvalHelp": {
+        "title": "Onay stok teslimi değildir",
+        "description": "Onaylandı, satın alma talebinin kabul edildiği anlamına gelir. Stok henüz artmadı. Ürünler teslim alındığında stok girişi yapılmalıdır."
+      },
+        "actions": {
+          "createPurchase": "Yeni Satın Alma Talebi",
+          "createTransfer": "Doğrudan Transfer",
+          "approve": "Onayla",
+          "reject": "Reddet",
+          "stockIn": "Stok Girişi Yap"
+        },
+      "stats": {
+        "totalRequests": "Toplam talep",
+        "purchaseRequests": "Satın alma talebi",
+        "approvedRequests": "Karara bağlanan",
+        "pendingRequests": "Onay bekleyen"
+      },
+      "filters": {
+        "searchPlaceholder": "Ürün, SKU, depo, tedarikçi, talep sahibi veya nota göre ara",
+        "allTypes": "Tüm talep türleri",
+        "allStatuses": "Tüm durumlar",
+        "typePlaceholder": "Türe göre filtrele",
+        "statusPlaceholder": "Duruma göre filtrele"
+      },
+      "table": {
+        "title": "Talep görünümü",
+        "summary": "{{total}} talepten {{count}} tanesi listeleniyor",
+        "empty": "Mevcut filtreler için tedarik talebi bulunamadı."
+      },
+      "columns": {
+        "type": "Tür",
+        "product": "Ürün",
+        "route": "Akış",
+        "quantity": "Miktar",
+        "status": "Durum",
+        "requestedBy": "Talep Eden",
+        "requestedOn": "Talep Tarihi"
+      },
+      "types": {
+        "purchase": "Satın Alma",
+        "transfer": "Transfer"
+      },
+        "status": {
+          "pending": "Onay Bekliyor",
+          "approved": "Onaylandı",
+          "rejected": "Reddedildi",
+          "completed": "Tamamlandı",
+          "delivered": "Teslim Alındı"
+        },
+        "statusHelp": {
+          "pending": "SuperAdmin kararı bekleniyor",
+          "approved": "Kabul edildi, stok henüz güncellenmedi",
+          "rejected": "Kabul edilmedi",
+          "delivered": "Ürünler stok girişi ile teslim alındı",
+          "completed": "Tamamlandı"
+        },
+        "messages": {
+          "loadError": "Tedarik talepleri yüklenemedi.",
+          "approveError": "Talep onaylanamadı.",
+          "approveSuccessTitle": "Talep onaylandı",
+          "approveSuccessDetail": "Talep onaylandı. Stok henüz artmadı. Ürünler teslim alındığında stok girişi yapılmalıdır.",
+          "rejectError": "Talep reddedilemedi.",
+          "rejectSuccessTitle": "Talep reddedildi",
+          "rejectSuccessDetail": "Talep durumu başarıyla güncellendi."
+        }
+      },
+    "purchase": {
+      "badge": "SATIN ALMA TALEBİ",
+      "title": "Satın alma talebi oluştur",
+      "subtitle": "Ürün bağlamı, canlı stok görünümü ve backend gönderimi ile depo hedefli bir satın alma talebi oluşturun.",
+      "approvalNotice": "Onay yalnızca satın alma talebini kabul eder. Stok, ürünler teslim alındıktan sonra normal stok girişi yapıldığında artar.",
+      "actions": {
+        "submit": "Satın Alma Talebini Gönder"
+      },
+      "fields": {
+        "product": "Ürün",
+        "targetWarehouse": "Hedef Depo",
+        "requestedQuantity": "Talep Edilen Miktar",
+        "supplier": "Tedarikçi",
+        "note": "Not"
+      },
+      "placeholders": {
+        "product": "Ürün seçin",
+        "targetWarehouse": "Hedef depo seçin",
+        "supplier": "Tedarikçi ID girin (GUID)",
+        "note": "İsteğe bağlı satın alma notu"
+      },
+      "validation": {
+        "product": "Ürün zorunludur.",
+        "targetWarehouse": "Hedef depo zorunludur.",
+        "requestedQuantity": "Talep edilen miktar sıfırdan büyük olmalıdır.",
+        "supplier": "Geçerli bir tedarikçi ID gereklidir."
+      },
+      "context": {
+        "product": "Ürün",
+        "targetWarehouse": "Hedef Depo",
+        "availableStock": "Kullanılabilir Stok",
+        "currentStock": "Mevcut Stok",
+        "criticalThreshold": "Kritik Eşik"
+      },
+      "panels": {
+        "formTitle": "Satın alma talep formu",
+        "formSubtitle": "Talep detaylarını doldurun ve tedarik backend'ine gönderin.",
+        "contextTitle": "Seçili bağlam",
+        "contextSubtitle": "Bu talep için mevcut ürün ve depo bilgileri."
+      },
+      "supplierLookup": {
+        "title": "Tedarikçi arama entegrasyonu henüz yok",
+        "description": "Backend tarafında henüz bir tedarikçi arama endpoint'i bulunmuyor. Bu nedenle bilinen bir tedarikçi ID'si yine de güvenli şekilde gönderilebilsin diye alan aktif tutuldu.",
+        "missing": "Tedarikçi arama endpoint'i eklenene kadar geçerli bir tedarikçi ID kullanın."
+      },
+      "messages": {
+        "loadError": "Satın alma talebi verileri yüklenemedi.",
+        "createError": "Satın alma talebi oluşturulamadı.",
+        "createSuccessTitle": "Satın alma talebi oluşturuldu",
+        "createSuccessDetail": "Satın alma talebi başarıyla gönderildi."
+      }
+    },
+    "transfer": {
+      "badge": "DOĞRUDAN TRANSFER",
+      "title": "Doğrudan stok transferi",
+      "subtitle": "Ürün bağlamı, canlı stok görünümü ve kaynak depo yönlendirmesi ile depolar arasında stoğu anında taşıyın.",
+      "actions": {
+        "submit": "Transferi Tamamla"
+      },
+      "fields": {
+        "product": "Ürün",
+        "targetWarehouse": "Hedef Depo",
+        "sourceWarehouse": "Kaynak Depo",
+        "requestedQuantity": "Transfer Miktarı",
+        "note": "Not"
+      },
+      "placeholders": {
+        "product": "Ürün seçin",
+        "targetWarehouse": "Hedef depo seçin",
+        "sourceWarehouse": "Kaynak depo seçin",
+        "note": "İsteğe bağlı transfer notu"
+      },
+      "validation": {
+        "product": "Ürün zorunludur.",
+        "targetWarehouse": "Hedef depo zorunludur.",
+        "sourceWarehouse": "Kaynak depo zorunludur.",
+        "requestedQuantity": "Talep edilen miktar sıfırdan büyük olmalıdır."
+      },
+      "hints": {
+        "sourceWarehouse": "Sadece seçili ürün için kullanılabilir stoğu olan depolar listelenir."
+      },
+      "context": {
+        "product": "Ürün",
+        "targetWarehouse": "Hedef Depo",
+        "sourceWarehouse": "Kaynak Depo",
+        "availableStock": "Kullanılabilir Stok",
+        "availableStockSuffix": "kullanılabilir",
+        "currentTargetStock": "Mevcut Hedef Stok",
+        "currentSourceStock": "Mevcut Kaynak Stok",
+        "criticalThreshold": "Kritik Eşik"
+      },
+      "panels": {
+        "formTitle": "Doğrudan transfer formu",
+        "formSubtitle": "Transfer detaylarını doldurun ve stoğu anında taşıyın.",
+        "contextTitle": "Seçili bağlam",
+        "contextSubtitle": "Seçilen ürün için mevcut hedef ve kaynak depo bağlamı.",
+        "sourceOptionsTitle": "Önerilen kaynak depolar",
+        "sourceOptionsSubtitle": "Bu ürün için şu anda kullanılabilir stoğu olan depolar.",
+        "sourceOptionsEmpty": "Seçilen ürün ve hedef depo için geçerli kaynak depo bulunamadı."
+      },
+      "messages": {
+        "loadError": "Transfer verileri yüklenemedi.",
+        "createError": "Transfer tamamlanamadı.",
+        "createSuccessTitle": "Transfer tamamlandı",
+        "createSuccessDetail": "Stok başarıyla transfer edildi.",
+        "invalidWarehousesTitle": "Geçersiz depo seçimi",
+        "invalidWarehousesDetail": "Kaynak ve hedef depolar farklı olmalıdır.",
+        "invalidSourceWarehouseTitle": "Kaynak depo seçin",
+        "invalidSourceWarehouseDetail": "Seçilen ürün için stoğu olan geçerli ve aktif bir kaynak depo seçin.",
+        "insufficientSourceStockTitle": "Kaynak stok yetersiz",
+        "insufficientSourceStockDetail": "Seçilen kaynak depoda bu transfer miktarını karşılayacak yeterli kullanılabilir stok yok.",
+        "sourceReady": "Bu miktar için uygun",
+        "sourceInsufficient": "Bu miktar için kullanılabilir stok yetersiz"
+      }
+    }
+  },
+  "notifications": {
+    "badge": "BİLDİRİMLER",
+    "title": "Uygulama içi bildirimler",
+    "subtitle": "Stok uyarı ve operasyon güncellemelerini takip edin, bildirimleri okundu olarak işaretleyin ve yönlendirme varsa ilgili akışa doğrudan geçin.",
+    "views": {
+      "table": "Tablo Görünümü",
+      "grid": "Kart Görünümü"
+    },
+    "stats": {
+      "total": "Toplam bildirim",
+      "unread": "Okunmayan",
+      "read": "Okunan"
+    },
+    "filters": {
+      "searchPlaceholder": "Başlık, mesaj veya türe göre ara"
+    },
+    "columns": {
+      "title": "Başlık",
+      "message": "Mesaj",
+      "type": "Tür",
+      "createdDate": "Tarih",
+      "state": "Durum"
+    },
+    "state": {
+      "read": "Okundu",
+      "unread": "Okunmadı"
+    },
+    "types": {
+      "general": "Genel",
+      "criticalStockAlert": "Kritik Stok Uyarısı",
+      "criticalStockResolved": "Kritik Stok Düzeldi",
+      "replenishmentRequest": "Tedarik Talebi",
+      "stockMovement": "Stok Hareketi",
+      "initialStockAdded": "İlk Stok Eklendi",
+      "stockIn": "Stok Girişi",
+      "stockOut": "Stok Çıkışı",
+      "purchaseDelivered": "Satın Alma Teslimi",
+      "system": "Sistem"
+    },
+    "content": {
+      "general": {
+        "title": "Bildirim",
+        "message": "Yeni bir bildirim mevcut."
+      },
+      "lowStock": {
+        "title": "Kritik Stok Uyarısı",
+        "message": "{{productName}} ürünü {{warehouseName}} deposunda kritik stok seviyesinde."
+      },
+      "lowStockReached": {
+        "title": "Kritik Stok Uyarısı",
+        "message": "{{productName}} ürünü {{warehouseName}} deposunda kritik stok seviyesine düştü."
+      },
+      "lowStockResolved": {
+        "title": "Kritik Stok Düzeldi",
+        "message": "{{productName}} ürünü {{warehouseName}} deposunda artık kritik stok seviyesinde değil."
+      },
+      "initialStockAdded": {
+        "title": "İlk Stok Eklendi",
+        "message": "{{productName}} ürünü için {{warehouseName}} deposuna ilk stok eklendi."
+      },
+      "stockIn": {
+        "title": "Stok Eklendi",
+        "message": "{{productName}} ürünü için {{warehouseName}} deposunda stok artırıldı."
+      },
+      "stockOut": {
+        "title": "Stok Çıkışı Yapıldı",
+        "message": "{{productName}} ürünü için {{warehouseName}} deposunda stok azaltıldı."
+      },
+      "replenishmentRequest": {
+        "title": "Tedarik Talebi Güncellemesi",
+        "message": "{{productName}} için {{warehouseName}} hedefli yeni bir tedarik talebi oluşturuldu."
+      },
+      "transferRequestCreated": {
+        "title": "Transfer Talebi Oluşturuldu",
+        "message": "{{productName}} ürünü için {{warehouseName}} hedefine transfer talebi oluşturuldu ve Super Admin onayı bekliyor."
+      },
+      "purchaseRequestCreated": {
+        "title": "Satın Alma Talebi Oluşturuldu",
+        "message": "{{productName}} ürünü için {{warehouseName}} hedefine satın alma talebi oluşturuldu ve Super Admin onayı bekliyor."
+      },
+      "transferRequestApproved": {
+        "title": "Transfer Talebi Onaylandı",
+        "message": "{{productName}} ürünü için {{warehouseName}} hedefine oluşturulan transfer talebi onaylandı ve işlem başladı."
+      },
+      "purchaseRequestApproved": {
+        "title": "Satın Alma Talebi Onaylandı",
+        "message": "{{productName}} ürünü için {{warehouseName}} hedefine oluşturulan satın alma talebiniz onaylandı. Stok henüz güncellenmedi. Ürün teslim alındığında stok girişi yapılacaktır."
+      },
+      "transferRequestCompleted": {
+        "title": "Transfer Talebi Tamamlandı",
+        "message": "{{productName}} ürünü için {{warehouseName}} hedefine onaylanan transfer talebi tamamlandı ve stok otomatik taşındı."
+      },
+      "directTransferCompleted": {
+        "title": "Transfer Tamamlandı",
+        "message": "SuperAdmin, {{productName}} ürünü için {{warehouseName}} hedefine depolar arası stok transferini tamamladı."
+      },
+      "stockMovement": {
+        "title": "Stok Hareketi Güncellemesi",
+        "message": "{{productName}} için {{warehouseName}} deposunda yeni bir stok hareketi kaydedildi."
+      },
+      "purchaseDelivered": {
+        "title": "Satın Alma Teslimatı Kaydedildi",
+        "message": "{{productName}} ürünü için {{warehouseName}} deposundaki onaylı satın alma talebi stok girişi sonrası teslim alındı olarak işaretlendi."
+      },
+      "system": {
+        "title": "Sistem Bildirimi",
+        "message": "Yeni bir sistem bildirimi mevcut."
+      }
+    },
+    "actions": {
+      "markAsRead": "Okundu Olarak İşaretle",
+      "open": "Aç"
+    },
+    "detail": {
+      "badge": "BİLDİRİM DETAYI",
+      "title": "Bildirim detayı",
+      "subtitle": "Bildirim içeriğini ve durum bilgisini ayrıntılı olarak inceleyin.",
+      "actions": {
+        "back": "Geri Dön"
+      },
+      "fields": {
+        "message": "Mesaj"
+      },
+      "messages": {
+        "loading": "Bildirim detayı yükleniyor.",
+        "notFound": "İstenen bildirim bulunamadı."
+      }
+    },
+    "table": {
+      "title": "Bildirim akisi",
+      "summary": "{{total}} bildirimden {{count}} tanesi okunmamis",
+      "pageReport": "{first} - {last} / {totalRecords} bildirim gösteriliyor",
+      "empty": "Bildirim bulunamadı."
+    },
+    "messages": {
+      "redirectUnavailableTitle": "Yönlendirme açılamadı",
+      "redirectUnavailableDetail": "Bu bildirimin hedef sayfası açılamadı."
+    }
+  }
+}

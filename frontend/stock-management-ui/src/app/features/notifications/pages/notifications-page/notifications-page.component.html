@@ -1,0 +1,232 @@
+<section class="sm-page-shell">
+  <header class="sm-page-header">
+    <div class="sm-page-heading">
+      <app-back-button [fallbackRoute]="['/dashboard']" />
+      <div>
+        <span class="sm-badge">{{ 'notifications.badge' | translate }}</span>
+        <h2 class="sm-page-title">{{ 'notifications.title' | translate }}</h2>
+        <p class="sm-page-subtitle">{{ 'notifications.subtitle' | translate }}</p>
+      </div>
+    </div>
+
+    <div class="notifications-page__header-actions">
+      <p-button
+        [label]="'common.buttons.refresh' | translate"
+        icon="pi pi-refresh"
+        severity="secondary"
+        [outlined]="true"
+        [loading]="isLoading()"
+        (onClick)="refresh()"
+      />
+    </div>
+  </header>
+
+  <section class="sm-card-grid">
+    <article class="sm-stat-card">
+      <span class="sm-stat-label">{{ 'notifications.stats.total' | translate }}</span>
+      <strong class="sm-stat-value">{{ notifications().length }}</strong>
+    </article>
+    <article class="sm-stat-card">
+      <span class="sm-stat-label">{{ 'notifications.stats.unread' | translate }}</span>
+      <strong class="sm-stat-value">{{ unreadCount() }}</strong>
+    </article>
+    <article class="sm-stat-card">
+      <span class="sm-stat-label">{{ 'notifications.stats.read' | translate }}</span>
+      <strong class="sm-stat-value">{{ readCount() }}</strong>
+    </article>
+  </section>
+
+  <article class="notifications-table-card">
+    <div class="notifications-table__toolbar">
+      <div class="notifications-table__toolbar-copy">
+        <div>
+          <h3>{{ 'notifications.table.title' | translate }}</h3>
+          <p>{{ 'notifications.table.summary' | translate:{ count: unreadCount(), total: notifications().length } }}</p>
+        </div>
+
+        <p-iconfield iconPosition="left" class="notifications-table__search">
+          <p-inputicon styleClass="pi pi-search" />
+          <input
+            pInputText
+            type="text"
+            [ngModel]="searchTerm()"
+            [placeholder]="'notifications.filters.searchPlaceholder' | translate"
+            (input)="updateSearch($event)"
+          />
+        </p-iconfield>
+      </div>
+
+      <div class="notifications-table__toolbar-actions">
+        <div class="notifications-view-toggle">
+          <p-button
+            [label]="'notifications.views.table' | translate"
+            icon="pi pi-table"
+            [severity]="viewMode() === 'table' ? 'primary' : 'secondary'"
+            [outlined]="viewMode() !== 'table'"
+            (onClick)="viewMode.set('table')"
+          />
+          <p-button
+            [label]="'notifications.views.grid' | translate"
+            icon="pi pi-th-large"
+            [severity]="viewMode() === 'grid' ? 'primary' : 'secondary'"
+            [outlined]="viewMode() !== 'grid'"
+            (onClick)="viewMode.set('grid')"
+          />
+        </div>
+
+        <p-button
+          [label]="'common.buttons.clear' | translate"
+          icon="pi pi-filter-slash"
+          severity="secondary"
+          [outlined]="true"
+          (onClick)="clearFilters()"
+        />
+      </div>
+    </div>
+
+    @if (viewMode() === 'table') {
+      <p-table
+        [value]="filteredNotifications()"
+        [loading]="isLoading()"
+        [paginator]="true"
+        [rows]="10"
+        [rowsPerPageOptions]="[10, 20, 50]"
+        dataKey="id"
+        sortField="createdOnUtc"
+        [sortOrder]="-1"
+        responsiveLayout="scroll"
+        [currentPageReportTemplate]="pageReportTemplate()"
+        [showCurrentPageReport]="true"
+        [rowTrackBy]="trackByNotificationId"
+      >
+        <ng-template pTemplate="header">
+          <tr>
+            <th pSortableColumn="title">{{ 'notifications.columns.title' | translate }} <p-sortIcon field="title" /></th>
+            <th>{{ 'notifications.columns.message' | translate }}</th>
+            <th pSortableColumn="type">{{ 'notifications.columns.type' | translate }} <p-sortIcon field="type" /></th>
+            <th pSortableColumn="createdOnUtc">{{ 'notifications.columns.createdDate' | translate }} <p-sortIcon field="createdOnUtc" /></th>
+            <th>{{ 'notifications.columns.state' | translate }}</th>
+            <th>{{ 'common.table.actions' | translate }}</th>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-notification>
+          <tr
+            class="notifications-table__row notifications-table__row--clickable"
+            [class.notifications-table__row--unread]="!notification.isRead"
+            (click)="openNotification(notification)"
+          >
+            <td>
+              <div class="notifications-table__title-cell">
+                <strong>{{ notification.displayTitle }}</strong>
+                @if (!notification.isRead) {
+                  <span class="notifications-table__unread-dot"></span>
+                }
+              </div>
+            </td>
+            <td>
+              <div class="notifications-table__message-cell">
+                <p>{{ notification.displayMessage }}</p>
+              </div>
+            </td>
+            <td>
+              <p-tag [severity]="getTypeSeverity(notification)" [value]="getTypeLabel(notification)" />
+            </td>
+            <td>{{ notification.createdOnUtc | localizedDate:'medium' }}</td>
+            <td>
+              <p-tag
+                [severity]="notification.isRead ? 'secondary' : 'info'"
+                [value]="notification.isRead ? ('notifications.state.read' | translate) : ('notifications.state.unread' | translate)"
+              />
+            </td>
+            <td>
+              <div class="notifications-table__actions">
+                <p-button
+                  icon="pi pi-check"
+                  [label]="'notifications.actions.markAsRead' | translate"
+                  size="small"
+                  severity="secondary"
+                  [outlined]="true"
+                  [disabled]="notification.isRead"
+                  (onClick)="markAsRead(notification, $event)"
+                />
+                <p-button
+                  icon="pi pi-arrow-right"
+                  [label]="'notifications.actions.open' | translate"
+                  size="small"
+                  [text]="true"
+                  (onClick)="openNotification(notification, $event)"
+                />
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="6">
+              <div class="notifications-table__empty">
+                <i class="pi pi-bell"></i>
+                <span>{{ 'notifications.table.empty' | translate }}</span>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    } @else {
+      <div class="notifications-grid">
+        @for (notification of filteredNotifications(); track trackByNotificationId($index, notification)) {
+          <article
+            class="notifications-card"
+            [class.notifications-card--unread]="!notification.isRead"
+            (click)="openNotification(notification)"
+          >
+            <div class="notifications-card__head">
+              <div class="notifications-card__title">
+                <strong>{{ notification.displayTitle }}</strong>
+                @if (!notification.isRead) {
+                  <span class="notifications-table__unread-dot"></span>
+                }
+              </div>
+              <p-tag [severity]="getTypeSeverity(notification)" [value]="getTypeLabel(notification)" />
+            </div>
+
+            <p class="notifications-card__message">{{ notification.displayMessage }}</p>
+
+            <div class="notifications-card__meta">
+              <span>{{ notification.createdOnUtc | localizedDate:'medium' }}</span>
+              <p-tag
+                [severity]="notification.isRead ? 'secondary' : 'info'"
+                [value]="notification.isRead ? ('notifications.state.read' | translate) : ('notifications.state.unread' | translate)"
+              />
+            </div>
+
+            <div class="notifications-card__actions">
+              <p-button
+                icon="pi pi-check"
+                [label]="'notifications.actions.markAsRead' | translate"
+                size="small"
+                severity="secondary"
+                [outlined]="true"
+                [disabled]="notification.isRead"
+                (onClick)="markAsRead(notification, $event)"
+              />
+              <p-button
+                icon="pi pi-arrow-right"
+                [label]="'notifications.actions.open' | translate"
+                size="small"
+                [text]="true"
+                (onClick)="openNotification(notification, $event)"
+              />
+            </div>
+          </article>
+        } @empty {
+          <div class="notifications-table__empty notifications-table__empty--standalone">
+            <i class="pi pi-bell"></i>
+            <span>{{ 'notifications.table.empty' | translate }}</span>
+          </div>
+        }
+      </div>
+    }
+  </article>
+</section>

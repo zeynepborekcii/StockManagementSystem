@@ -1,0 +1,234 @@
+<p-toast position="top-right" />
+<p-confirmDialog />
+
+<section class="sm-page-shell">
+  <header class="sm-page-header">
+    <div class="sm-page-heading">
+      <app-back-button [fallbackRoute]="['/dashboard']" />
+      <div>
+        <span class="sm-badge">{{ 'users.badge' | translate }}</span>
+        <h2 class="sm-page-title">{{ 'users.title' | translate }}</h2>
+        <p class="sm-page-subtitle">{{ 'users.subtitle' | translate }}</p>
+      </div>
+    </div>
+
+    <div class="users-page__header-actions">
+      <p-button
+        [label]="'common.buttons.refresh' | translate"
+        icon="pi pi-refresh"
+        severity="secondary"
+        [outlined]="true"
+        [loading]="isLoading()"
+        (onClick)="loadData()"
+      />
+      <p-button [label]="'users.actions.openCreate' | translate" icon="pi pi-user-plus" (onClick)="openCreateDialog()" />
+    </div>
+  </header>
+
+  <section class="sm-card-grid">
+    <article class="sm-stat-card">
+      <span class="sm-stat-label">{{ 'users.stats.totalUsers' | translate }}</span>
+      <strong class="sm-stat-value">{{ users().length }}</strong>
+    </article>
+    <article class="sm-stat-card">
+      <span class="sm-stat-label">{{ 'users.stats.activeUsers' | translate }}</span>
+      <strong class="sm-stat-value">{{ activeUserCount() }}</strong>
+    </article>
+    <article class="sm-stat-card">
+      <span class="sm-stat-label">{{ 'users.stats.adminUsers' | translate }}</span>
+      <strong class="sm-stat-value">{{ adminUserCount() }}</strong>
+    </article>
+    <article class="sm-stat-card">
+      <span class="sm-stat-label">{{ 'users.stats.standardUsers' | translate }}</span>
+      <strong class="sm-stat-value">{{ standardUserCount() }}</strong>
+    </article>
+  </section>
+
+  <article class="users-table-card">
+    <p-table
+      #usersTable
+      [value]="usersView()"
+      [loading]="isLoading()"
+      [paginator]="true"
+      [rows]="10"
+      [rowsPerPageOptions]="[10, 20, 50]"
+      [globalFilterFields]="['fullName', 'email', 'roleSearch', 'warehouseSearch']"
+      dataKey="id"
+      sortField="fullName"
+      [sortOrder]="1"
+      responsiveLayout="scroll"
+      [currentPageReportTemplate]="pageReportTemplate()"
+      [showCurrentPageReport]="true"
+    >
+      <ng-template pTemplate="caption">
+        <div class="users-table__toolbar">
+          <div class="users-table__toolbar-copy">
+            <div>
+              <h3>{{ 'users.table.title' | translate }}</h3>
+              <p>{{ 'users.table.summary' | translate:{ count: filteredUserCount(), total: users().length } }}</p>
+            </div>
+
+            <p-iconfield iconPosition="left" class="users-table__search">
+              <p-inputicon styleClass="pi pi-search" />
+              <input
+                pInputText
+                type="text"
+                [ngModel]="searchTerm()"
+                [placeholder]="'users.filters.searchPlaceholder' | translate"
+                (input)="applyGlobalFilter(usersTable, $event)"
+              />
+            </p-iconfield>
+          </div>
+
+          <div class="users-table__filters">
+            <p-select
+              [options]="roleOptions()"
+              [ngModel]="roleFilter()"
+              (ngModelChange)="roleFilter.set($event)"
+              optionLabel="label"
+              optionValue="value"
+              [placeholder]="'users.filters.rolePlaceholder' | translate"
+              appendTo="body"
+            />
+
+            <p-select
+              [options]="statusOptions()"
+              [ngModel]="statusFilter()"
+              (ngModelChange)="statusFilter.set($event)"
+              optionLabel="label"
+              optionValue="value"
+              [placeholder]="'users.filters.statusPlaceholder' | translate"
+              appendTo="body"
+            />
+
+            <p-button
+              [label]="'common.buttons.clear' | translate"
+              icon="pi pi-filter-slash"
+              severity="secondary"
+              [outlined]="true"
+              (onClick)="clearFilters(usersTable)"
+            />
+          </div>
+        </div>
+      </ng-template>
+
+      <ng-template pTemplate="header">
+        <tr>
+          <th pSortableColumn="fullName">{{ 'users.fields.fullName' | translate }} <p-sortIcon field="fullName" /></th>
+          <th pSortableColumn="email">{{ 'users.fields.email' | translate }} <p-sortIcon field="email" /></th>
+          <th>{{ 'users.fields.rolePlural' | translate }}</th>
+          <th>{{ 'users.fields.assignedWarehouses' | translate }}</th>
+          <th pSortableColumn="isActive">{{ 'common.table.status' | translate }} <p-sortIcon field="isActive" /></th>
+          <th>{{ 'common.table.actions' | translate }}</th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-user>
+        <tr>
+          <td>
+            <div class="users-table__primary-cell">
+              <strong>{{ user.fullName }}</strong>
+              <small>{{ user.firstName || user.lastName ? user.email : ('users.fallbacks.noName' | translate) }}</small>
+            </div>
+          </td>
+          <td>{{ user.email }}</td>
+          <td>
+            <div class="users-table__roles">
+              @for (role of user.roles; track role) {
+                <p-tag [value]="('roles.' + role) | translate" [severity]="getRoleSeverity(role)" />
+              }
+            </div>
+          </td>
+          <td>
+            <div class="users-table__warehouse-cell">
+              <strong>{{ getWarehouseSummary(user) }}</strong>
+              @if (user.assignedWarehouses.length > 1) {
+                <small>{{ getWarehouseCodesSummary(user) }}</small>
+              }
+            </div>
+          </td>
+          <td>
+            <p-tag
+              [severity]="user.isActive ? 'success' : 'secondary'"
+              [value]="user.isActive ? ('common.status.active' | translate) : ('common.status.inactive' | translate)"
+            />
+          </td>
+          <td>
+            <div class="users-table__actions">
+              <p-button
+                icon="pi pi-eye"
+                severity="secondary"
+                [text]="true"
+                [pTooltip]="'common.actions.details' | translate"
+                tooltipPosition="top"
+                (onClick)="openDetails(user)"
+              />
+              <p-button
+                icon="pi pi-building"
+                severity="secondary"
+                [text]="true"
+                [disabled]="!canManageWarehouseAssignments(user)"
+                [pTooltip]="'users.actions.manageWarehouses' | translate"
+                tooltipPosition="top"
+                (onClick)="openWarehouseDialog(user)"
+              />
+              <p-button
+                [icon]="user.isActive ? 'pi pi-user-minus' : 'pi pi-user-plus'"
+                [severity]="user.isActive ? 'warn' : 'success'"
+                [text]="true"
+                [disabled]="!canToggleStatus(user)"
+                [pTooltip]="(user.isActive ? 'users.actions.deactivate' : 'users.actions.activate') | translate"
+                tooltipPosition="top"
+                (onClick)="toggleUserStatus(user)"
+              />
+              <p-button
+                icon="pi pi-trash"
+                severity="danger"
+                [text]="true"
+                [disabled]="!canDeleteUser(user)"
+                [pTooltip]="'common.actions.delete' | translate"
+                tooltipPosition="top"
+                (onClick)="confirmDelete(user)"
+              />
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="6">
+            <div class="users-table__empty">
+              <i class="pi pi-users"></i>
+              <span>{{ 'users.table.empty' | translate }}</span>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </article>
+</section>
+
+<app-user-form-dialog
+  [visible]="isFormVisible()"
+  [saving]="isSaving()"
+  [availableRoles]="availableCreateRoles()"
+  [availableWarehouses]="availableWarehouses()"
+  (closed)="closeFormDialog()"
+  (submitted)="createUser($event)"
+/>
+
+<app-user-warehouse-dialog
+  [visible]="isWarehouseDialogVisible()"
+  [saving]="isSaving()"
+  [user]="warehouseDialogUser()"
+  [availableWarehouses]="availableWarehouses()"
+  (closed)="closeWarehouseDialog()"
+  (submitted)="saveWarehouseAssignments($event)"
+/>
+
+<app-user-details-dialog
+  [visible]="detailsUser() !== null"
+  [user]="detailsUser()"
+  (closed)="closeDetails()"
+/>

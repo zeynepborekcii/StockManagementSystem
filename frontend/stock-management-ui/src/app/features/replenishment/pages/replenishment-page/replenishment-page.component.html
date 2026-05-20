@@ -1,0 +1,207 @@
+<p-toast position="top-right" />
+
+<section class="sm-page-shell">
+  <header class="sm-page-header">
+    <div class="sm-page-heading">
+      <app-back-button [fallbackRoute]="['/dashboard']" />
+      <div>
+        <span class="sm-badge">{{ 'replenishment.overview.badge' | translate }}</span>
+        <h2 class="sm-page-title">{{ 'replenishment.overview.title' | translate }}</h2>
+        <p class="sm-page-subtitle">{{ 'replenishment.overview.subtitle' | translate }}</p>
+      </div>
+    </div>
+
+    <div class="replenishment-page__header-actions">
+      <p-button
+        [label]="'common.buttons.refresh' | translate"
+        icon="pi pi-refresh"
+        severity="secondary"
+        [outlined]="true"
+        [loading]="isLoading()"
+        (onClick)="loadData()"
+      />
+      @if (canCreatePurchaseRequests()) {
+        <p-button [label]="'replenishment.overview.actions.createPurchase' | translate" icon="pi pi-shopping-cart" severity="contrast" [disabled]="isWarehouseAccessBlocked()" (onClick)="openCreatePurchase()" />
+      }
+      @if (isSuperAdmin()) {
+        <p-button [label]="'replenishment.overview.actions.createTransfer' | translate" icon="pi pi-send" severity="help" (onClick)="openCreateTransfer()" />
+      }
+    </div>
+  </header>
+
+  @if (isWarehouseAccessBlocked()) {
+    <app-warehouse-access-alert />
+  } @else {
+  <section class="replenishment-status-help" aria-live="polite">
+    <i class="pi pi-info-circle"></i>
+    <div>
+      <strong>{{ 'replenishment.overview.approvalHelp.title' | translate }}</strong>
+      <p>{{ 'replenishment.overview.approvalHelp.description' | translate }}</p>
+    </div>
+  </section>
+
+  <section class="sm-card-grid">
+    <article class="sm-stat-card">
+      <span class="sm-stat-label">{{ 'replenishment.overview.stats.totalRequests' | translate }}</span>
+      <strong class="sm-stat-value">{{ requests().length }}</strong>
+    </article>
+    <article class="sm-stat-card">
+      <span class="sm-stat-label">{{ 'replenishment.overview.stats.purchaseRequests' | translate }}</span>
+      <strong class="sm-stat-value">{{ purchaseCount() }}</strong>
+    </article>
+    <article class="sm-stat-card">
+      <span class="sm-stat-label">{{ 'replenishment.overview.stats.approvedRequests' | translate }}</span>
+      <strong class="sm-stat-value">{{ requests().length - pendingCount() }}</strong>
+    </article>
+    <article class="sm-stat-card">
+      <span class="sm-stat-label">{{ 'replenishment.overview.stats.pendingRequests' | translate }}</span>
+      <strong class="sm-stat-value">{{ pendingCount() }}</strong>
+    </article>
+  </section>
+
+  <article class="replenishment-table-card">
+    <div class="replenishment-table__toolbar">
+      <div class="replenishment-table__toolbar-copy">
+        <div>
+          <h3>{{ 'replenishment.overview.table.title' | translate }}</h3>
+          <p>{{ 'replenishment.overview.table.summary' | translate:{ count: filteredRequests().length, total: requests().length } }}</p>
+        </div>
+
+        <p-iconfield iconPosition="left" class="replenishment-table__search">
+          <p-inputicon styleClass="pi pi-search" />
+          <input
+            pInputText
+            type="text"
+            [ngModel]="searchTerm()"
+            [placeholder]="'replenishment.overview.filters.searchPlaceholder' | translate"
+            (ngModelChange)="searchTerm.set($event)"
+          />
+        </p-iconfield>
+      </div>
+
+      <div class="replenishment-table__filters">
+        <p-select
+          [options]="statusOptions()"
+          [ngModel]="statusFilter()"
+          (ngModelChange)="statusFilter.set($event)"
+          optionLabel="label"
+          optionValue="value"
+          [placeholder]="'replenishment.overview.filters.statusPlaceholder' | translate"
+          appendTo="body"
+        />
+
+        <p-button [label]="'common.buttons.clear' | translate" icon="pi pi-filter-slash" severity="secondary" [outlined]="true" (onClick)="clearFilters()" />
+      </div>
+    </div>
+
+    <p-table
+      [value]="filteredRequests()"
+      [loading]="isLoading()"
+      [paginator]="true"
+      [rows]="10"
+      [rowsPerPageOptions]="[10, 20, 50]"
+      responsiveLayout="scroll"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th>{{ 'replenishment.overview.columns.type' | translate }}</th>
+          <th>{{ 'replenishment.overview.columns.product' | translate }}</th>
+          <th>{{ 'replenishment.overview.columns.route' | translate }}</th>
+          <th>{{ 'replenishment.overview.columns.quantity' | translate }}</th>
+          <th>{{ 'replenishment.overview.columns.status' | translate }}</th>
+          <th>{{ 'replenishment.overview.columns.requestedBy' | translate }}</th>
+          <th>{{ 'replenishment.overview.columns.requestedOn' | translate }}</th>
+          @if (isSuperAdmin()) {
+            <th>{{ 'common.table.actions' | translate }}</th>
+          }
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-request>
+        <tr>
+          <td>
+            <p-tag [value]="getTypeLabel(request.type)" [severity]="getTypeSeverity(request.type)" />
+          </td>
+          <td>
+            <div class="replenishment-table__primary-cell">
+              <strong>{{ request.productName || ('common.values.notSet' | translate) }}</strong>
+              <small>{{ request.productSku || ('common.values.notSet' | translate) }}</small>
+            </div>
+          </td>
+          <td>
+            <div class="replenishment-table__route">
+              <strong>{{ request.targetWarehouseName || ('common.values.notSet' | translate) }}</strong>
+              <small>
+                @if (request.sourceWarehouseName) {
+                  {{ request.sourceWarehouseName }}
+                } @else if (request.supplierName) {
+                  {{ request.supplierName }}
+                } @else {
+                  {{ 'common.values.notSet' | translate }}
+                }
+              </small>
+            </div>
+          </td>
+          <td>{{ request.requestedQuantity | number:'1.0-0' }}</td>
+          <td>
+            <div class="replenishment-table__status">
+              <p-tag [value]="getStatusLabel(request.status)" [severity]="getStatusSeverity(request.status)" />
+              <small>{{ getStatusHelpLabel(request.status) }}</small>
+            </div>
+          </td>
+          <td>{{ request.requestedByEmail || ('common.values.notSet' | translate) }}</td>
+          <td>{{ request.requestedOnUtc | localizedDate:'short' }}</td>
+          @if (isSuperAdmin()) {
+            <td>
+              @if (canDecide(request)) {
+                <div class="replenishment-page__row-actions">
+                  <p-button
+                    [label]="'replenishment.overview.actions.approve' | translate"
+                    icon="pi pi-check"
+                    size="small"
+                    [loading]="isDecisionBusy() === request.id"
+                    (onClick)="approveRequest(request)"
+                  />
+                  <p-button
+                    [label]="'replenishment.overview.actions.reject' | translate"
+                    icon="pi pi-times"
+                    severity="danger"
+                    size="small"
+                    [outlined]="true"
+                    [disabled]="isDecisionBusy() === request.id"
+                    (onClick)="rejectRequest(request)"
+                  />
+                </div>
+              } @else if (canRecordStockIn(request)) {
+                <div class="replenishment-page__row-actions">
+                  <p-button
+                    [label]="'replenishment.overview.actions.stockIn' | translate"
+                    icon="pi pi-plus-circle"
+                    severity="success"
+                    size="small"
+                    [outlined]="true"
+                    (onClick)="openStockIn()"
+                  />
+                </div>
+              } @else {
+                <span>{{ 'common.values.notSet' | translate }}</span>
+              }
+            </td>
+          }
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td [attr.colspan]="isSuperAdmin() ? 8 : 7">
+            <div class="replenishment-table__empty">
+              <i class="pi pi-send"></i>
+              <span>{{ 'replenishment.overview.table.empty' | translate }}</span>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </article>
+  }
+</section>

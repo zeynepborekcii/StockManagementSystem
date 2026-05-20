@@ -1,0 +1,67 @@
+<p-dialog
+  [header]="title | translate"
+  [closable]="true"
+  [closeOnEscape]="true"
+  [dismissableMask]="true"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [visible]="visible()"
+  [style]="{ width: 'min(40rem, 96vw)' }"
+  [contentStyle]="{ overflow: 'auto', 'max-height': '75vh' }"
+  (visibleChange)="handleVisibleChange($event)"
+  (onHide)="handleHide()"
+>
+  <div class="sm-dialog-back-row">
+    <app-back-button mode="close" (back)="close()" />
+  </div>
+
+  <form class="category-form" [formGroup]="form">
+    <div class="category-form__section-heading">
+      <h3>{{ 'categories.form.sections.core' | translate }}</h3>
+      <p>{{ 'categories.form.sections.coreHint' | translate }}</p>
+    </div>
+
+    <div class="category-form__grid">
+      <label class="category-form__field">
+        <span>{{ 'common.table.name' | translate }} *</span>
+        <input pInputText formControlName="name" [placeholder]="'categories.form.placeholders.name' | translate" />
+        @if (form.controls.name.invalid && form.controls.name.touched) {
+          <small class="category-form__error">{{ 'categories.validation.name' | translate }}</small>
+        }
+      </label>
+
+      <label class="category-form__field category-form__field--toggle">
+        <span>{{ 'categories.fields.activeCategory' | translate }}</span>
+        <p-toggleswitch formControlName="isActive" />
+      </label>
+
+      <label class="category-form__field">
+        <span>{{ 'categories.fields.vatRate' | translate }} *</span>
+        <p-inputnumber formControlName="vatRate" suffix="%" [min]="0" [max]="100" mode="decimal" [minFractionDigits]="0" [maxFractionDigits]="2" />
+        @if (form.controls.vatRate.invalid && form.controls.vatRate.touched) {
+          <small class="category-form__error">{{ 'categories.validation.vatRate' | translate }}</small>
+        }
+      </label>
+
+      <label class="category-form__field category-form__field--span-2">
+        <span>{{ 'categories.fields.description' | translate }}</span>
+        <textarea
+          pTextarea
+          formControlName="description"
+          rows="5"
+          [placeholder]="'categories.form.placeholders.description' | translate"
+        ></textarea>
+        @if (form.controls.description.invalid && form.controls.description.touched) {
+          <small class="category-form__error">{{ 'categories.validation.description' | translate }}</small>
+        }
+      </label>
+    </div>
+  </form>
+
+  <ng-template pTemplate="footer">
+    <div class="category-form__footer">
+      <p-button [label]="'categories.actions.save' | translate" icon="pi pi-check" [loading]="saving()" (onClick)="save()" />
+    </div>
+  </ng-template>
+</p-dialog>

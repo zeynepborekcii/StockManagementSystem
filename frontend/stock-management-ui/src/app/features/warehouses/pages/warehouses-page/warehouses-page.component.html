@@ -1,0 +1,188 @@
+<p-toast position="top-right" />
+<p-confirmDialog />
+
+<section class="sm-page-shell">
+  <header class="sm-page-header">
+    <div class="sm-page-heading">
+      <app-back-button [fallbackRoute]="['/dashboard']" />
+      <div>
+        <span class="sm-badge">{{ 'warehouses.badge' | translate }}</span>
+        <h2 class="sm-page-title">{{ 'warehouses.title' | translate }}</h2>
+        <p class="sm-page-subtitle">{{ 'warehouses.subtitle' | translate }}</p>
+      </div>
+    </div>
+
+    <div class="warehouses-page__header-actions">
+      <p-button
+        [label]="'common.buttons.refresh' | translate"
+        icon="pi pi-refresh"
+        severity="secondary"
+        [outlined]="true"
+        [loading]="isLoading()"
+        (onClick)="loadData()"
+      />
+      <p-button [label]="'warehouses.actions.create' | translate" icon="pi pi-plus" (onClick)="openCreateDialog()" />
+    </div>
+  </header>
+
+  <section class="sm-card-grid">
+    <article class="sm-stat-card">
+      <span class="sm-stat-label">{{ 'warehouses.stats.totalWarehouses' | translate }}</span>
+      <strong class="sm-stat-value">{{ warehouses().length }}</strong>
+    </article>
+    <article class="sm-stat-card">
+      <span class="sm-stat-label">{{ 'warehouses.stats.activeWarehouses' | translate }}</span>
+      <strong class="sm-stat-value">{{ activeWarehouseCount() }}</strong>
+    </article>
+    <article class="sm-stat-card">
+      <span class="sm-stat-label">{{ 'warehouses.stats.passiveWarehouses' | translate }}</span>
+      <strong class="sm-stat-value">{{ passiveWarehouseCount() }}</strong>
+    </article>
+    <article class="sm-stat-card">
+      <span class="sm-stat-label">{{ 'warehouses.stats.filteredWarehouses' | translate }}</span>
+      <strong class="sm-stat-value">{{ filteredWarehouseCount() }}</strong>
+    </article>
+  </section>
+
+  <article class="warehouses-table-card">
+    <p-table
+      #warehousesTable
+      [value]="warehousesView()"
+      [loading]="isLoading()"
+      [paginator]="true"
+      [rows]="10"
+      [rowsPerPageOptions]="[10, 20, 50]"
+      [globalFilterFields]="['name', 'code', 'address', 'description']"
+      dataKey="id"
+      sortField="name"
+      [sortOrder]="1"
+      responsiveLayout="scroll"
+      [currentPageReportTemplate]="pageReportTemplate()"
+      [showCurrentPageReport]="true"
+    >
+      <ng-template pTemplate="caption">
+        <div class="warehouses-table__toolbar">
+          <div class="warehouses-table__toolbar-copy">
+            <div>
+              <h3>{{ 'warehouses.table.title' | translate }}</h3>
+              <p>{{ 'warehouses.table.summary' | translate:{ count: filteredWarehouseCount(), total: warehouses().length } }}</p>
+            </div>
+
+            <p-iconfield iconPosition="left" class="warehouses-table__search">
+              <p-inputicon styleClass="pi pi-search" />
+              <input
+                pInputText
+                type="text"
+                [ngModel]="searchTerm()"
+                [placeholder]="'warehouses.filters.searchPlaceholder' | translate"
+                (input)="applyGlobalFilter(warehousesTable, $event)"
+              />
+            </p-iconfield>
+          </div>
+
+          <div class="warehouses-table__filters">
+            <p-select
+              [options]="statusOptions()"
+              [ngModel]="statusFilter()"
+              (ngModelChange)="statusFilter.set($event)"
+              optionLabel="label"
+              optionValue="value"
+              [placeholder]="'warehouses.filters.statusPlaceholder' | translate"
+              appendTo="body"
+            />
+
+            <p-button
+              [label]="'common.buttons.clear' | translate"
+              icon="pi pi-filter-slash"
+              severity="secondary"
+              [outlined]="true"
+              (onClick)="clearFilters(warehousesTable)"
+            />
+          </div>
+        </div>
+      </ng-template>
+
+      <ng-template pTemplate="header">
+        <tr>
+          <th pSortableColumn="name">{{ 'common.table.name' | translate }} <p-sortIcon field="name" /></th>
+          <th pSortableColumn="code">{{ 'warehouses.fields.code' | translate }} <p-sortIcon field="code" /></th>
+          <th pSortableColumn="address">{{ 'warehouses.fields.address' | translate }} <p-sortIcon field="address" /></th>
+          <th pSortableColumn="isActive">{{ 'common.table.status' | translate }} <p-sortIcon field="isActive" /></th>
+          <th>{{ 'common.table.actions' | translate }}</th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-warehouse>
+        <tr>
+          <td>
+            <div class="warehouses-table__primary-cell">
+              <strong>{{ warehouse.name }}</strong>
+              <small>{{ warehouse.description || ('warehouses.fallbacks.noDescription' | translate) }}</small>
+            </div>
+          </td>
+          <td>{{ warehouse.code }}</td>
+          <td>
+            <div class="warehouses-table__address">
+              {{ warehouse.address || ('warehouses.fallbacks.noAddress' | translate) }}
+            </div>
+          </td>
+          <td>
+            <p-tag
+              [severity]="warehouse.isActive ? 'success' : 'secondary'"
+              [value]="warehouse.isActive ? ('common.status.active' | translate) : ('common.status.inactive' | translate)"
+            />
+          </td>
+          <td>
+            <div class="warehouses-table__actions">
+              <p-button
+                [icon]="warehouse.isActive ? 'pi pi-ban' : 'pi pi-check-circle'"
+                [severity]="warehouse.isActive ? 'warn' : 'success'"
+                [text]="true"
+                [pTooltip]="(warehouse.isActive ? 'warehouses.actions.deactivate' : 'warehouses.actions.activate') | translate"
+                tooltipPosition="top"
+                [loading]="isSaving()"
+                (onClick)="toggleWarehouseStatus(warehouse)"
+              />
+              <p-button
+                icon="pi pi-pencil"
+                severity="secondary"
+                [text]="true"
+                [pTooltip]="'common.actions.edit' | translate"
+                tooltipPosition="top"
+                (onClick)="openEditDialog(warehouse)"
+              />
+              <p-button
+                icon="pi pi-trash"
+                severity="danger"
+                [text]="true"
+                [pTooltip]="'common.actions.delete' | translate"
+                tooltipPosition="top"
+                (onClick)="confirmDelete(warehouse)"
+              />
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="5">
+            <div class="warehouses-table__empty">
+              <i class="pi pi-building"></i>
+              <span>{{ 'warehouses.table.empty' | translate }}</span>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </article>
+</section>
+
+<app-warehouse-form-dialog
+  [visible]="isFormVisible()"
+  [warehouse]="selectedWarehouse()"
+  [existingWarehouses]="warehouses()"
+  [saving]="isSaving()"
+  (closed)="closeFormDialog()"
+  (submitted)="saveWarehouse($event)"
+/>

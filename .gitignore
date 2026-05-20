@@ -1,0 +1,45 @@
+# Build outputs
+bin/
+obj/
+dist/
+out/
+out-tsc/
+Debug/
+Release/
+
+# Node / Angular
+node_modules/
+.angular/cache/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Logs and temporary build folders
+*.log
+tmp-*/
+tmp/
+
+# Runtime uploads
+StockManagement.API/wwwroot/uploads/
+
+# Local IDE/editor files
+.vs/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local environment files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Backups of nested repository metadata
+.git.frontend-backup/

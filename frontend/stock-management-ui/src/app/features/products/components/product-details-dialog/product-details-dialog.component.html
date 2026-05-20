@@ -1,0 +1,168 @@
+<p-dialog
+  [header]="'products.detailsDialog.title' | translate"
+  [closable]="true"
+  [closeOnEscape]="true"
+  [dismissableMask]="true"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [visible]="visible()"
+  [style]="{ width: 'min(48rem, 96vw)' }"
+  [contentStyle]="{ overflow: 'auto', 'max-height': '75vh' }"
+  (visibleChange)="handleVisibleChange($event)"
+  (onHide)="handleHide()"
+>
+  <div class="sm-dialog-back-row">
+    <app-back-button mode="close" (back)="close()" />
+  </div>
+
+  @if (product(); as currentProduct) {
+    <section class="product-details">
+      <div class="product-details__image">
+        @if (currentProduct.imageUrl) {
+          <img [src]="currentProduct.imageUrl" [alt]="currentProduct.name" />
+        } @else {
+          <div class="product-details__image-empty">
+            <i class="pi pi-image"></i>
+            <span>{{ 'products.image.noPreview' | translate }}</span>
+          </div>
+        }
+      </div>
+
+      <div class="product-details__header">
+        <div class="product-details__headline">
+          <h3>{{ currentProduct.name }}</h3>
+          <p>{{ currentProduct.categoryName || ('products.fallbacks.uncategorized' | translate) }} - {{ currentProduct.sku }}</p>
+        </div>
+
+        <p-tag
+          [severity]="currentProduct.isCritical ? 'danger' : (currentProduct.isActive ? 'success' : 'secondary')"
+          [value]="currentProduct.isCritical ? ('products.status.critical' | translate) : (currentProduct.isActive ? ('common.status.active' | translate) : ('common.status.inactive' | translate))"
+        />
+      </div>
+
+      <dl class="product-details__grid">
+        <div class="product-details__card product-details__card--highlight">
+          <dt>{{ 'common.table.unitPrice' | translate }}</dt>
+          <dd>{{ currentProduct.unitPrice | currency:currencyCode:'symbol':'1.2-2':currencyLocale() }}</dd>
+        </div>
+        <div class="product-details__card">
+          <dt>{{ 'products.fields.categoryVatRate' | translate }}</dt>
+          <dd>{{ currentProduct.vatRate | number:'1.0-2':currencyLocale() }}%</dd>
+        </div>
+        <div class="product-details__card">
+          <dt>{{ 'products.detailsDialog.criticalLevel' | translate }}</dt>
+          <dd>{{ currentProduct.criticalStockLevel | number:'1.0-0':currencyLocale() }}</dd>
+        </div>
+        <div class="product-details__card">
+          <dt>{{ 'products.detailsDialog.warehouses' | translate }}</dt>
+          <dd>{{ currentProduct.warehouseCount }}</dd>
+        </div>
+        <div class="product-details__card">
+          <dt>{{ 'common.table.lowestQuantity' | translate }}</dt>
+          <dd>{{ currentProduct.lowestWarehouseQuantity ?? 0 | number:'1.0-0':currencyLocale() }}</dd>
+        </div>
+        <div class="product-details__card">
+          <dt>{{ 'products.table.stock' | translate }}</dt>
+          <dd>{{ currentProduct.totalAvailableQuantity | number:'1.0-0':currencyLocale() }}</dd>
+        </div>
+        <div class="product-details__card">
+          <dt>{{ 'products.detailsDialog.totalOnHand' | translate }}</dt>
+          <dd>{{ currentProduct.totalQuantityOnHand | number:'1.0-0':currencyLocale() }}</dd>
+        </div>
+        <div class="product-details__card">
+          <dt>{{ 'products.fields.barcode' | translate }}</dt>
+          <dd>{{ getDisplayValue(currentProduct.barcode) }}</dd>
+        </div>
+        <div class="product-details__card">
+          <dt>{{ 'products.fields.brand' | translate }}</dt>
+          <dd>{{ getDisplayValue(currentProduct.brand) }}</dd>
+        </div>
+        <div class="product-details__card">
+          <dt>{{ 'products.fields.color' | translate }}</dt>
+          <dd>{{ getDisplayValue(currentProduct.color) }}</dd>
+        </div>
+        <div class="product-details__card">
+          <dt>{{ 'products.fields.size' | translate }}</dt>
+          <dd>{{ getDisplayValue(currentProduct.size) }}</dd>
+        </div>
+        <div class="product-details__card">
+          <dt>{{ 'products.fields.dimension' | translate }}</dt>
+          <dd>{{ getDisplayValue(currentProduct.dimension) }}</dd>
+        </div>
+        <div class="product-details__card">
+          <dt>{{ 'products.fields.imageUrl' | translate }}</dt>
+          <dd>{{ getDisplayValue(currentProduct.imageUrl) }}</dd>
+        </div>
+        <div class="product-details__card">
+          <dt>{{ 'products.image.source' | translate }}</dt>
+          <dd>{{ currentProduct.imageSource ? ('products.image.sources.' + currentProduct.imageSource | translate) : ('common.values.notSet' | translate) }}</dd>
+        </div>
+      </dl>
+
+      <div class="product-details__section">
+        <h4>{{ 'products.fields.description' | translate }}</h4>
+        <div class="product-details__content-block">
+          <p>{{ currentProduct.description || ('products.fallbacks.noDescription' | translate) }}</p>
+        </div>
+      </div>
+
+      <div class="product-details__section">
+        <h4>{{ 'products.fields.note' | translate }}</h4>
+        <div class="product-details__content-block">
+          <p>{{ currentProduct.note || ('products.fallbacks.noNote' | translate) }}</p>
+        </div>
+      </div>
+
+      <div class="product-details__section">
+        <div class="product-details__section-heading">
+          <h4>{{ 'products.detailsDialog.stockBreakdownTitle' | translate }}</h4>
+          <span>{{ 'products.detailsDialog.stockBreakdownSubtitle' | translate }}</span>
+        </div>
+
+        @if (stockBreakdown().length > 0) {
+          <div class="product-details__breakdown">
+            @for (stock of stockBreakdown(); track stock.id) {
+              <article class="product-details__breakdown-row">
+                <div class="product-details__breakdown-main">
+                  <strong>{{ stock.warehouseName || ('common.values.notSet' | translate) }}</strong>
+                  <small>{{ stock.warehouseCode || ('common.values.notSet' | translate) }}</small>
+                </div>
+
+                <dl class="product-details__breakdown-metrics">
+                  <div>
+                    <dt>{{ 'products.detailsDialog.availableStock' | translate }}</dt>
+                    <dd>{{ stock.availableQuantity | number:'1.0-0':currencyLocale() }}</dd>
+                  </div>
+                  <div>
+                    <dt>{{ 'products.detailsDialog.onHandStock' | translate }}</dt>
+                    <dd>{{ stock.quantityOnHand | number:'1.0-0':currencyLocale() }}</dd>
+                  </div>
+                  <div>
+                    <dt>{{ 'products.detailsDialog.reservedStock' | translate }}</dt>
+                    <dd>{{ stock.quantityReserved | number:'1.0-0':currencyLocale() }}</dd>
+                  </div>
+                  <div>
+                    <dt>{{ 'products.detailsDialog.lastCountedOn' | translate }}</dt>
+                    <dd>
+                      @if (stock.lastCountedOnUtc) {
+                        {{ stock.lastCountedOnUtc | localizedDate:'medium' }}
+                      } @else {
+                        {{ 'common.values.notSet' | translate }}
+                      }
+                    </dd>
+                  </div>
+                </dl>
+              </article>
+            }
+          </div>
+        } @else {
+          <div class="product-details__content-block">
+            <p>{{ 'products.detailsDialog.stockBreakdownEmpty' | translate }}</p>
+          </div>
+        }
+      </div>
+    </section>
+  }
+
+</p-dialog>

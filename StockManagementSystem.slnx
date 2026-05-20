@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="StockManagement.API/StockManagement.API.csproj" />
+  <Project Path="StockManagement.Application/StockManagement.Application.csproj" />
+  <Project Path="StockManagement.Domain/StockManagement.Domain.csproj" />
+  <Project Path="StockManagement.Infrastructure/StockManagement.Infrastructure.csproj" />
+</Solution>

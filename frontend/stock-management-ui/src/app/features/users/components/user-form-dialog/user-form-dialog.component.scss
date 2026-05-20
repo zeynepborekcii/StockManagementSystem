@@ -1,0 +1,70 @@
+:host ::ng-deep .p-dialog-content {
+  padding-top: 0.5rem;
+}
+
+.user-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.user-form__section-heading h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.user-form__section-heading p {
+  margin: 0.25rem 0 0;
+  color: var(--sm-text-muted);
+}
+
+.user-form__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.user-form__field {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.user-form__field span {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.user-form__field--span-2 {
+  grid-column: span 2;
+}
+
+.user-form__error {
+  color: var(--sm-danger);
+  font-size: 0.8rem;
+}
+
+.user-form__hint {
+  color: var(--sm-text-muted);
+  font-size: 0.8rem;
+}
+
+.user-form__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+:host ::ng-deep .user-form__password,
+:host ::ng-deep .user-form__password .p-password-input,
+:host ::ng-deep .p-multiselect {
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .user-form__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .user-form__field--span-2 {
+    grid-column: span 1;
+  }
+}

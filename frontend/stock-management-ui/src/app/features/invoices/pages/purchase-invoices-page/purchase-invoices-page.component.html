@@ -1,0 +1,163 @@
+<p-toast position="top-right" />
+
+<section class="sm-page-shell">
+  <header class="sm-page-header">
+    <div class="sm-page-heading">
+      <app-back-button [fallbackRoute]="['/dashboard']" />
+      <div>
+        <span class="sm-badge">{{ 'invoices.purchase.badge' | translate }}</span>
+        <h2 class="sm-page-title">{{ 'invoices.purchase.title' | translate }}</h2>
+        <p class="sm-page-subtitle">{{ 'invoices.purchase.subtitle' | translate }}</p>
+      </div>
+    </div>
+    <p-button
+      [label]="'common.buttons.refresh' | translate"
+      icon="pi pi-refresh"
+      severity="secondary"
+      [outlined]="true"
+      [loading]="isLoading()"
+      (onClick)="loadData()"
+    />
+  </header>
+
+  <section class="sm-card-grid">
+    <article class="sm-stat-card">
+      <span class="sm-stat-label">{{ 'invoices.stats.total' | translate }}</span>
+      <strong class="sm-stat-value">{{ invoices().length }}</strong>
+    </article>
+    <article class="sm-stat-card">
+      <span class="sm-stat-label">{{ 'invoices.stats.lines' | translate }}</span>
+      <strong class="sm-stat-value">{{ lineCount() }}</strong>
+    </article>
+    <article class="sm-stat-card">
+      <span class="sm-stat-label">{{ 'invoices.stats.vat' | translate }}</span>
+      <strong class="sm-stat-value">{{ totalVatAmount() | number:'1.2-2' }}</strong>
+    </article>
+    <article class="sm-stat-card">
+      <span class="sm-stat-label">{{ 'invoices.stats.grandTotal' | translate }}</span>
+      <strong class="sm-stat-value">{{ totalGrandAmount() | number:'1.2-2' }}</strong>
+    </article>
+  </section>
+
+  <article class="invoice-table-card">
+    <p-table
+      #invoicesTable
+      [value]="invoices()"
+      [loading]="isLoading()"
+      [paginator]="true"
+      [rows]="10"
+      [rowsPerPageOptions]="[10, 20, 50]"
+      [globalFilterFields]="['invoiceNumber', 'supplierName', 'warehouseName', 'warehouseCode']"
+      dataKey="id"
+      sortField="invoiceDate"
+      [sortOrder]="-1"
+      responsiveLayout="scroll"
+      [currentPageReportTemplate]="pageReportTemplate()"
+      [showCurrentPageReport]="true"
+    >
+      <ng-template pTemplate="caption">
+        <div class="invoice-table__toolbar">
+          <div class="invoice-table__toolbar-copy">
+            <div>
+              <h3>{{ 'invoices.purchase.tableTitle' | translate }}</h3>
+              <p>{{ 'invoices.table.summary' | translate:{ count: filteredCount(), total: invoices().length } }}</p>
+            </div>
+            <p-iconfield iconPosition="left" class="invoice-table__search">
+              <p-inputicon styleClass="pi pi-search" />
+              <input
+                pInputText
+                type="text"
+                [ngModel]="searchTerm()"
+                [placeholder]="'invoices.filters.searchPlaceholder' | translate"
+                (input)="applyGlobalFilter(invoicesTable, $event)"
+              />
+            </p-iconfield>
+          </div>
+          <p-button
+            [label]="'common.buttons.clear' | translate"
+            icon="pi pi-filter-slash"
+            severity="secondary"
+            [outlined]="true"
+            (onClick)="clearFilters(invoicesTable)"
+          />
+        </div>
+      </ng-template>
+
+      <ng-template pTemplate="header">
+        <tr>
+          <th pSortableColumn="invoiceNumber">{{ 'invoices.fields.invoiceNumber' | translate }} <p-sortIcon field="invoiceNumber" /></th>
+          <th>{{ 'invoices.fields.supplier' | translate }}</th>
+          <th>{{ 'common.table.warehouse' | translate }}</th>
+          <th>{{ 'invoices.fields.productSummary' | translate }}</th>
+          <th pSortableColumn="invoiceDate">{{ 'invoices.fields.date' | translate }} <p-sortIcon field="invoiceDate" /></th>
+          <th>{{ 'invoices.fields.lineCount' | translate }}</th>
+          <th>{{ 'invoices.fields.subtotal' | translate }}</th>
+          <th>{{ 'invoices.fields.vatTotal' | translate }}</th>
+          <th>{{ 'invoices.fields.grandTotal' | translate }}</th>
+          <th>{{ 'common.table.actions' | translate }}</th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-invoice>
+        <tr>
+          <td><strong>{{ invoice.invoiceNumber }}</strong></td>
+          <td>{{ invoice.supplierName || ('common.values.notSet' | translate) }}</td>
+          <td>{{ invoice.warehouseName || ('common.values.notSet' | translate) }}</td>
+          <td>
+            <div class="invoice-table__product-summary" [pTooltip]="getProductSummaryDetail(invoice)" tooltipPosition="top">
+              <strong>{{ getProductSummary(invoice) }}</strong>
+              <small>{{ invoice.lines[0]?.productSku || '-' }}</small>
+            </div>
+          </td>
+          <td>{{ invoice.invoiceDate | localizedDate:'medium' }}</td>
+          <td>{{ invoice.lines.length }}</td>
+          <td>{{ invoice.subtotal | number:'1.2-2' }}</td>
+          <td>{{ invoice.vatTotal | number:'1.2-2' }}</td>
+          <td><strong>{{ invoice.grandTotal | number:'1.2-2' }}</strong></td>
+          <td>
+            <div class="invoice-table__actions">
+              <p-button
+                icon="pi pi-eye"
+                severity="secondary"
+                [text]="true"
+                [pTooltip]="'invoices.actions.viewDetail' | translate"
+                tooltipPosition="top"
+                (onClick)="openDetail(invoice)"
+              />
+              <p-button
+                icon="pi pi-file-pdf"
+                severity="secondary"
+                [text]="true"
+                [pTooltip]="'invoices.actions.downloadPdf' | translate"
+                tooltipPosition="top"
+                [loading]="isPdfDownloading(invoice.id)"
+                [disabled]="isPdfDownloading(invoice.id)"
+                (onClick)="downloadPdf(invoice)"
+              />
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="10">
+            <div class="invoice-table__empty">
+              <i class="pi pi-receipt"></i>
+              <span>{{ 'invoices.purchase.empty' | translate }}</span>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </article>
+</section>
+
+<app-invoice-detail-dialog
+  [visible]="!!selectedInvoice()"
+  [invoice]="selectedInvoice()"
+  [isPdfDownloading]="selectedInvoice() ? isPdfDownloading(selectedInvoice()!.id) : false"
+  kind="purchase"
+  (closed)="closeDetail()"
+  (downloadPdf)="downloadPdf($event)"
+/>

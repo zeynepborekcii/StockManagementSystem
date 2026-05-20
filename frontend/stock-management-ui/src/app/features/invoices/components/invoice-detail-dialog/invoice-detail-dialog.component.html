@@ -1,0 +1,115 @@
+<p-dialog
+  [header]="'invoices.detail.title' | translate"
+  [closable]="true"
+  [closeOnEscape]="true"
+  [dismissableMask]="true"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [visible]="visible()"
+  [style]="{ width: 'min(64rem, 96vw)' }"
+  [contentStyle]="{ overflow: 'auto', 'max-height': '78vh' }"
+  (visibleChange)="handleVisibleChange($event)"
+>
+  <div class="sm-dialog-back-row">
+    <app-back-button mode="close" (back)="closed.emit()" />
+  </div>
+
+  @if (invoice(); as invoice) {
+    <section class="invoice-detail">
+      <header class="invoice-detail__header">
+        <div class="invoice-detail__brand">
+          <span class="sm-badge">{{ typeLabelKey | translate }}</span>
+          <h3>{{ 'invoices.detail.documentTitle' | translate }}</h3>
+          <p>{{ 'invoices.detail.documentSubtitle' | translate }}</p>
+        </div>
+        <div class="invoice-detail__summary">
+          <span>{{ 'invoices.fields.invoiceNumber' | translate }}</span>
+          <strong>{{ invoice.invoiceNumber }}</strong>
+          <small>{{ invoice.invoiceDate | localizedDate:'medium' }}</small>
+        </div>
+      </header>
+
+      <div class="invoice-detail__actions">
+        <p-button
+          [label]="'invoices.actions.downloadPdf' | translate"
+          icon="pi pi-file-pdf"
+          severity="secondary"
+          [outlined]="true"
+          [loading]="isPdfDownloading()"
+          [disabled]="isPdfDownloading()"
+          (onClick)="requestPdfDownload(invoice)"
+        />
+      </div>
+
+      <div class="invoice-detail__parties">
+        <section>
+          <span>{{ partyLabelKey | translate }}</span>
+          <strong>{{ partyName() || ('common.values.notSet' | translate) }}</strong>
+          <small>{{ kind() === 'sales' ? ('invoices.detail.billedTo' | translate) : ('invoices.detail.receivedFrom' | translate) }}</small>
+        </section>
+        <section>
+          <span>{{ 'common.table.warehouse' | translate }}</span>
+          <strong>{{ invoice.warehouseName || ('common.values.notSet' | translate) }}</strong>
+          <small>{{ invoice.warehouseCode || '-' }}</small>
+        </section>
+        <section>
+          <span>{{ 'invoices.fields.createdBy' | translate }}</span>
+          <strong>{{ invoice.createdByEmail || ('stockMovements.fallbacks.system' | translate) }}</strong>
+          <small>{{ invoice.createdOnUtc | localizedDate:'medium' }}</small>
+        </section>
+      </div>
+
+      <div class="invoice-detail__notes">
+        <span>{{ 'invoices.fields.notes' | translate }}</span>
+        <p>{{ invoice.notes || ('invoices.detail.noNotes' | translate) }}</p>
+      </div>
+
+      <p-table styleClass="invoice-detail__table" [value]="invoice.lines" responsiveLayout="scroll">
+        <ng-template pTemplate="header">
+          <tr>
+            <th>{{ 'common.table.product' | translate }}</th>
+            <th>{{ 'invoices.fields.quantity' | translate }}</th>
+            <th>{{ 'invoices.fields.unitPrice' | translate }}</th>
+            <th>{{ 'invoices.fields.vatRate' | translate }}</th>
+            <th>{{ 'invoices.fields.vatAmount' | translate }}</th>
+            <th>{{ 'invoices.fields.lineTotal' | translate }}</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-line>
+          <tr>
+            <td>
+              <div class="invoice-detail__product">
+                <strong>{{ line.productName || ('common.values.notSet' | translate) }}</strong>
+                <small>{{ line.productSku || '-' }}</small>
+              </div>
+            </td>
+            <td>{{ line.quantity | number:'1.0-2' }}</td>
+            <td>{{ line.unitPrice | number:'1.2-2' }}</td>
+            <td>{{ line.vatRate | number:'1.0-2' }}%</td>
+            <td>{{ line.vatAmount | number:'1.2-2' }}</td>
+            <td>{{ line.lineTotal | number:'1.2-2' }}</td>
+          </tr>
+        </ng-template>
+      </p-table>
+
+      <div class="invoice-detail__footer">
+        <p>{{ 'invoices.detail.footerNote' | translate }}</p>
+      <div class="invoice-detail__totals">
+        <div>
+          <span>{{ 'invoices.fields.subtotal' | translate }}</span>
+          <strong>{{ invoice.subtotal | number:'1.2-2' }}</strong>
+        </div>
+        <div>
+          <span>{{ 'invoices.fields.vatTotal' | translate }}</span>
+          <strong>{{ invoice.vatTotal | number:'1.2-2' }}</strong>
+        </div>
+        <div>
+          <span>{{ 'invoices.fields.grandTotal' | translate }}</span>
+          <strong>{{ invoice.grandTotal | number:'1.2-2' }}</strong>
+        </div>
+      </div>
+      </div>
+    </section>
+  }
+</p-dialog>

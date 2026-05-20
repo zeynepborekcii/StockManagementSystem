@@ -1,0 +1,95 @@
+<p-dialog
+  [header]="'users.form.createTitle' | translate"
+  [closable]="true"
+  [closeOnEscape]="true"
+  [dismissableMask]="true"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [visible]="visible()"
+  [style]="{ width: 'min(44rem, 96vw)' }"
+  [contentStyle]="{ overflow: 'auto', 'max-height': '75vh' }"
+  (visibleChange)="handleVisibleChange($event)"
+  (onHide)="handleHide()"
+>
+  <div class="sm-dialog-back-row">
+    <app-back-button mode="close" (back)="close()" />
+  </div>
+
+  <form class="user-form" [formGroup]="form">
+    <div class="user-form__section-heading">
+      <h3>{{ 'users.form.sections.core' | translate }}</h3>
+      <p>{{ 'users.form.sections.coreHint' | translate }}</p>
+    </div>
+
+    <div class="user-form__grid">
+      <label class="user-form__field">
+        <span>{{ 'users.fields.firstName' | translate }}</span>
+        <input pInputText formControlName="firstName" [placeholder]="'users.form.placeholders.firstName' | translate" />
+      </label>
+
+      <label class="user-form__field">
+        <span>{{ 'users.fields.lastName' | translate }}</span>
+        <input pInputText formControlName="lastName" [placeholder]="'users.form.placeholders.lastName' | translate" />
+      </label>
+
+      <label class="user-form__field">
+        <span>{{ 'users.fields.email' | translate }} *</span>
+        <input pInputText type="email" formControlName="email" [placeholder]="'users.form.placeholders.email' | translate" />
+        @if (form.controls.email.invalid && form.controls.email.touched) {
+          <small class="user-form__error">{{ 'users.validation.email' | translate }}</small>
+        }
+      </label>
+
+      <label class="user-form__field">
+        <span>{{ 'users.fields.role' | translate }} *</span>
+        <p-select
+          formControlName="role"
+          [options]="roleOptions()"
+          optionLabel="label"
+          optionValue="value"
+          [placeholder]="'users.form.placeholders.role' | translate"
+          appendTo="body"
+        />
+        @if (form.controls.role.invalid && form.controls.role.touched) {
+          <small class="user-form__error">{{ 'users.validation.role' | translate }}</small>
+        }
+      </label>
+
+      <label class="user-form__field user-form__field--span-2">
+        <span>{{ 'users.fields.password' | translate }} *</span>
+        <p-password
+          formControlName="password"
+          [feedback]="false"
+          [toggleMask]="true"
+          [placeholder]="'users.form.placeholders.password' | translate"
+          styleClass="user-form__password"
+          inputStyleClass="user-form__password-input"
+        />
+        @if (form.controls.password.invalid && form.controls.password.touched) {
+          <small class="user-form__error">{{ 'users.validation.password' | translate }}</small>
+        }
+      </label>
+
+      <label class="user-form__field user-form__field--span-2">
+        <span>{{ 'users.fields.assignedWarehouses' | translate }}</span>
+        <p-multiselect
+          formControlName="assignedWarehouseIds"
+          [options]="warehouseOptions()"
+          optionLabel="label"
+          optionValue="value"
+          [placeholder]="'users.form.placeholders.warehouses' | translate"
+          display="chip"
+          appendTo="body"
+        />
+        <small class="user-form__hint">{{ 'users.form.sections.assignmentHint' | translate }}</small>
+      </label>
+    </div>
+  </form>
+
+  <ng-template pTemplate="footer">
+    <div class="user-form__footer">
+      <p-button [label]="'users.actions.create' | translate" icon="pi pi-check" [loading]="saving()" (onClick)="save()" />
+    </div>
+  </ng-template>
+</p-dialog>

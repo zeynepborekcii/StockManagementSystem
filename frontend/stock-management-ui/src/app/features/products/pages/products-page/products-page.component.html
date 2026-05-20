@@ -1,0 +1,316 @@
+<p-toast position="top-right" />
+<p-confirmDialog />
+
+<section class="sm-page-shell">
+  <header class="sm-page-header">
+    <div class="sm-page-heading">
+      <app-back-button [fallbackRoute]="['/dashboard']" />
+      <div>
+        <span class="sm-badge">{{ 'products.badge' | translate }}</span>
+        <h2 class="sm-page-title">{{ 'products.title' | translate }}</h2>
+        <p class="sm-page-subtitle">{{ 'products.subtitle' | translate }}</p>
+      </div>
+    </div>
+
+    <div class="products-page__header-actions">
+      <p-button [label]="'common.buttons.refresh' | translate" icon="pi pi-refresh" severity="secondary" [outlined]="true" [loading]="isLoading()" (onClick)="loadData()" />
+      @if (canManageProductCatalog()) {
+        <p-button [label]="'products.actions.create' | translate" icon="pi pi-plus" (onClick)="openCreateDialog()" />
+      }
+    </div>
+  </header>
+
+  @if (isWarehouseAccessBlocked()) {
+    <app-warehouse-access-alert />
+  } @else {
+  <section class="sm-card-grid">
+    <article class="sm-stat-card">
+      <span class="sm-stat-label">{{ 'products.stats.totalProducts' | translate }}</span>
+      <strong class="sm-stat-value">{{ products().length }}</strong>
+    </article>
+    <article class="sm-stat-card">
+      <span class="sm-stat-label">{{ 'products.stats.activeProducts' | translate }}</span>
+      <strong class="sm-stat-value">{{ activeProductCount() }}</strong>
+    </article>
+    <article class="sm-stat-card">
+      <span class="sm-stat-label">{{ 'products.stats.criticalProducts' | translate }}</span>
+      <strong class="sm-stat-value">{{ criticalProductCount() }}</strong>
+    </article>
+    <article class="sm-stat-card">
+      <span class="sm-stat-label">{{ 'products.stats.availableCategories' | translate }}</span>
+      <strong class="sm-stat-value">{{ categories().length }}</strong>
+    </article>
+  </section>
+
+  <article class="products-table-card">
+    <div class="products-table__toolbar">
+      <div class="products-table__toolbar-copy">
+        <div>
+          <h3>{{ 'products.table.title' | translate }}</h3>
+          <p>{{ 'products.table.summary' | translate:{ count: filteredProductCount(), total: products().length } }}</p>
+        </div>
+
+        <p-iconfield iconPosition="left" class="products-table__search">
+          <p-inputicon styleClass="pi pi-search" />
+          <input
+            pInputText
+            type="text"
+            [ngModel]="searchTerm()"
+            [placeholder]="'products.filters.searchPlaceholder' | translate"
+            (input)="applyGlobalFilter($event)"
+          />
+        </p-iconfield>
+      </div>
+
+      <div class="products-table__filters">
+        <div class="products-view-toggle">
+          <p-button
+            [label]="'products.views.table' | translate"
+            icon="pi pi-table"
+            [severity]="viewMode() === 'table' ? 'primary' : 'secondary'"
+            [outlined]="viewMode() !== 'table'"
+            (onClick)="viewMode.set('table')"
+          />
+          <p-button
+            [label]="'products.views.grid' | translate"
+            icon="pi pi-th-large"
+            [severity]="viewMode() === 'grid' ? 'primary' : 'secondary'"
+            [outlined]="viewMode() !== 'grid'"
+            (onClick)="viewMode.set('grid')"
+          />
+        </div>
+        <p-select
+          [options]="categoryOptions()"
+          [ngModel]="categoryFilter()"
+          (ngModelChange)="categoryFilter.set($event)"
+          optionLabel="label"
+          optionValue="value"
+          [placeholder]="'products.filters.categoryPlaceholder' | translate"
+          appendTo="body"
+        />
+        <p-button
+          [label]="'common.buttons.clear' | translate"
+          icon="pi pi-filter-slash"
+          severity="secondary"
+          [outlined]="true"
+          (onClick)="clearFilters()"
+        />
+      </div>
+    </div>
+
+    @if (viewMode() === 'table') {
+      <p-table
+        [value]="filteredProducts()"
+        [loading]="isLoading()"
+        [paginator]="true"
+        [rows]="10"
+        [rowsPerPageOptions]="[10, 20, 50]"
+        dataKey="id"
+        sortField="name"
+        [sortOrder]="1"
+        responsiveLayout="scroll"
+        [currentPageReportTemplate]="pageReportTemplate()"
+        [showCurrentPageReport]="true"
+      >
+        <ng-template pTemplate="header">
+          <tr>
+            <th>{{ 'products.image.title' | translate }}</th>
+            <th pSortableColumn="name">{{ 'common.table.name' | translate }} <p-sortIcon field="name" /></th>
+            <th pSortableColumn="sku">SKU <p-sortIcon field="sku" /></th>
+            <th pSortableColumn="categoryName">{{ 'common.table.category' | translate }} <p-sortIcon field="categoryName" /></th>
+            <th pSortableColumn="unitPrice">{{ 'common.table.unitPrice' | translate }} <p-sortIcon field="unitPrice" /></th>
+            <th pSortableColumn="vatRate">{{ 'products.fields.categoryVatRate' | translate }} <p-sortIcon field="vatRate" /></th>
+            <th pSortableColumn="criticalStockLevel">{{ 'common.table.threshold' | translate }} <p-sortIcon field="criticalStockLevel" /></th>
+            <th pSortableColumn="totalAvailableQuantity">{{ 'products.table.stock' | translate }} <p-sortIcon field="totalAvailableQuantity" /></th>
+            <th>{{ 'common.table.status' | translate }}</th>
+            <th>{{ 'common.table.actions' | translate }}</th>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-product>
+          <tr>
+            <td>
+              <div class="products-table__thumbnail">
+                @if (product.imageUrl) {
+                  <img [src]="product.imageUrl" [alt]="product.name" />
+                } @else {
+                  <i class="pi pi-image"></i>
+                }
+              </div>
+            </td>
+            <td>
+              <div class="products-table__primary-cell">
+                <strong>{{ product.name }}</strong>
+                <small>{{ product.brand || ('products.fallbacks.noBrand' | translate) }}</small>
+              </div>
+            </td>
+            <td>{{ product.sku }}</td>
+            <td>{{ product.categoryName || ('products.fallbacks.uncategorized' | translate) }}</td>
+            <td>{{ product.unitPrice | currency:'TRY':'symbol':'1.2-2':currencyLocale() }}</td>
+            <td>{{ product.vatRate | number:'1.0-2':currencyLocale() }}%</td>
+            <td>{{ product.criticalStockLevel | number:'1.0-0':currencyLocale() }}</td>
+            <td>
+              <div class="products-table__stock">
+                <strong>{{ product.totalAvailableQuantity | number:'1.0-0':currencyLocale() }}</strong>
+                <small>{{ product.totalQuantityOnHand | number:'1.0-0':currencyLocale() }} {{ 'products.table.onHandSuffix' | translate }}</small>
+                @for (stockLine of getStockBreakdownPreview(product); track stockLine) {
+                  <small>{{ stockLine }}</small>
+                }
+                @if (product.stockBreakdownSummary.length > 2) {
+                  <small>
+                    {{ 'products.table.stockBreakdownMore' | translate:{ count: product.stockBreakdownSummary.length - 2 } }}
+                  </small>
+                }
+              </div>
+            </td>
+            <td>
+              <div class="products-table__status">
+                <p-tag
+                  [severity]="product.isCritical ? 'danger' : (product.isActive ? 'success' : 'secondary')"
+                  [value]="product.isCritical ? ('products.status.critical' | translate) : (product.isActive ? ('common.status.active' | translate) : ('common.status.inactive' | translate))"
+                />
+                <small>{{ 'products.table.warehouseCount' | translate:{ count: product.warehouseCount } }}</small>
+                <small>
+                  @if (product.criticalWarehouseCount > 0) {
+                    {{ 'products.table.criticalWarehouseCount' | translate:{ count: product.criticalWarehouseCount } }}
+                  } @else {
+                    {{ 'common.table.lowestQuantity' | translate }}: {{ product.lowestWarehouseQuantity ?? 0 | number:'1.0-0':currencyLocale() }}
+                  }
+                </small>
+              </div>
+            </td>
+            <td>
+              <div class="products-table__actions">
+                <div class="products-table__icon-actions">
+                  <p-button icon="pi pi-eye" severity="secondary" [text]="true" [pTooltip]="'common.actions.details' | translate" tooltipPosition="top" (onClick)="openDetails(product)" />
+                  @if (canManageProductCatalog()) {
+                    <p-button icon="pi pi-pencil" severity="secondary" [text]="true" [pTooltip]="'common.actions.edit' | translate" tooltipPosition="top" (onClick)="openEditDialog(product)" />
+                    <p-button icon="pi pi-trash" severity="danger" [text]="true" [pTooltip]="'common.actions.delete' | translate" tooltipPosition="top" (onClick)="confirmDelete(product)" />
+                  }
+                </div>
+
+                @if (product.isCritical && (canCreatePurchaseRequests() || canPerformDirectTransfers())) {
+                  <div class="products-table__quick-actions">
+                    @if (canCreatePurchaseRequests()) {
+                      <p-button
+                        icon="pi pi-shopping-cart"
+                        [label]="'products.actions.createPurchaseRequest' | translate"
+                        size="small"
+                        severity="contrast"
+                        [outlined]="true"
+                        (onClick)="openPurchaseRequest(product)"
+                      />
+                    }
+                    @if (canPerformDirectTransfers()) {
+                      <p-button
+                        icon="pi pi-send"
+                        [label]="'products.actions.createTransferRequest' | translate"
+                        size="small"
+                        severity="help"
+                        [outlined]="true"
+                        (onClick)="openTransferRequest(product)"
+                      />
+                    }
+                  </div>
+                }
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="10">
+              <div class="products-table__empty">
+                <i class="pi pi-box"></i>
+                <span>{{ 'products.table.empty' | translate }}</span>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    }
+
+    @if (viewMode() === 'grid') {
+      <div class="products-grid">
+        @for (product of filteredProducts(); track product.id) {
+          <article class="products-card" (click)="openDetails(product)">
+            <div class="products-card__image">
+              @if (product.imageUrl) {
+                <img [src]="product.imageUrl" [alt]="product.name" />
+              } @else {
+                <i class="pi pi-image"></i>
+              }
+            </div>
+            <div class="products-card__head">
+              <div class="products-card__title">
+                <strong>{{ product.name }}</strong>
+                <small>{{ product.categoryName || ('products.fallbacks.uncategorized' | translate) }}</small>
+              </div>
+              <p-tag
+                [severity]="product.isCritical ? 'danger' : (product.isActive ? 'success' : 'secondary')"
+                [value]="product.isCritical ? ('products.status.critical' | translate) : (product.isActive ? ('common.status.active' | translate) : ('common.status.inactive' | translate))"
+              />
+            </div>
+
+            <dl class="products-card__meta">
+              <div>
+                <dt>SKU</dt>
+                <dd>{{ product.sku }}</dd>
+              </div>
+              <div>
+                <dt>{{ 'common.table.unitPrice' | translate }}</dt>
+                <dd>{{ product.unitPrice | currency:'TRY':'symbol':'1.2-2':currencyLocale() }}</dd>
+              </div>
+              <div>
+                <dt>{{ 'products.fields.categoryVatRate' | translate }}</dt>
+                <dd>{{ product.vatRate | number:'1.0-2':currencyLocale() }}%</dd>
+              </div>
+              <div>
+                <dt>{{ 'products.table.stock' | translate }}</dt>
+                <dd>{{ product.totalAvailableQuantity | number:'1.0-0':currencyLocale() }}</dd>
+              </div>
+              <div>
+                <dt>{{ 'common.table.threshold' | translate }}</dt>
+                <dd>{{ product.criticalStockLevel | number:'1.0-0':currencyLocale() }}</dd>
+              </div>
+            </dl>
+
+            <div class="products-card__footer">
+              <small>{{ product.brand || ('products.fallbacks.noBrand' | translate) }}</small>
+              <div class="products-card__actions" (click)="$event.stopPropagation()">
+                <p-button icon="pi pi-eye" severity="secondary" [text]="true" (onClick)="openDetails(product)" />
+                @if (canManageProductCatalog()) {
+                  <p-button icon="pi pi-pencil" severity="secondary" [text]="true" (onClick)="openEditDialog(product)" />
+                  <p-button icon="pi pi-trash" severity="danger" [text]="true" (onClick)="confirmDelete(product)" />
+                }
+              </div>
+            </div>
+          </article>
+        } @empty {
+          <div class="products-table__empty products-table__empty--standalone">
+            <i class="pi pi-box"></i>
+            <span>{{ 'products.table.empty' | translate }}</span>
+          </div>
+        }
+      </div>
+    }
+  </article>
+  }
+</section>
+
+<app-product-form-dialog
+  [visible]="isFormVisible()"
+  [categories]="categories()"
+  [product]="selectedProduct()"
+  [saving]="isSaving()"
+  (closed)="closeFormDialog()"
+  (submitted)="saveProduct($event)"
+/>
+
+<app-product-details-dialog
+  [visible]="detailsProduct() !== null"
+  [product]="detailsProduct()"
+  [warehouseStocks]="warehouseStocks()"
+  (closed)="closeDetails()"
+/>

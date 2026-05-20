@@ -1,0 +1,175 @@
+<p-toast position="top-right" />
+
+<section class="sm-page-shell">
+  <header class="sm-page-header">
+    <div class="sm-page-heading">
+      <app-back-button [fallbackRoute]="['/dashboard']" />
+      <div>
+        <span class="sm-badge">{{ 'dashboard.badge' | translate }}</span>
+        <h2 class="sm-page-title">{{ 'dashboard.title' | translate }}</h2>
+        <p class="sm-page-subtitle">{{ 'dashboard.subtitle' | translate }}</p>
+      </div>
+    </div>
+
+    <p-button
+      [label]="'common.buttons.refresh' | translate"
+      icon="pi pi-refresh"
+      severity="secondary"
+      [outlined]="true"
+      [loading]="isLoading()"
+      (onClick)="loadSummary()"
+    />
+  </header>
+
+  @if (isWarehouseAccessBlocked()) {
+    <app-warehouse-access-alert />
+  } @else {
+  <section class="sm-card-grid">
+    @for (stat of stats(); track stat.labelKey) {
+      <article class="sm-stat-card">
+        <span class="sm-stat-label">{{ stat.labelKey | translate }}</span>
+        <strong class="sm-stat-value">{{ stat.value }}</strong>
+      </article>
+    }
+  </section>
+
+  <section class="dashboard-grid">
+    <p-card styleClass="dashboard-panel">
+      <ng-template pTemplate="header">
+        <div class="dashboard-panel__header">
+          <div>
+            <h3>{{ 'dashboard.panels.stockMovements.title' | translate }}</h3>
+            <p>{{ 'dashboard.panels.stockMovements.description' | translate }}</p>
+          </div>
+
+          <p-button
+            [label]="'dashboard.actions.viewAllMovements' | translate"
+            icon="pi pi-arrow-right"
+            severity="secondary"
+            [text]="true"
+            (onClick)="openStockMovementsPage()"
+          />
+        </div>
+      </ng-template>
+
+      <p-table [value]="recentStockMovements()" [loading]="isLoading()" responsiveLayout="scroll" styleClass="dashboard-table">
+        <ng-template pTemplate="header">
+          <tr>
+            <th>{{ 'dashboard.columns.product' | translate }}</th>
+            <th>{{ 'dashboard.columns.warehouse' | translate }}</th>
+            <th>{{ 'dashboard.columns.type' | translate }}</th>
+            <th>{{ 'dashboard.columns.quantity' | translate }}</th>
+            <th>{{ 'dashboard.columns.date' | translate }}</th>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-movement>
+          <tr>
+            <td>
+              <div class="dashboard-table__primary-cell">
+                <strong>{{ movement.productName || ('common.values.notSet' | translate) }}</strong>
+                <small>{{ movement.productSku || ('common.values.notSet' | translate) }}</small>
+              </div>
+            </td>
+            <td>
+              <div class="dashboard-table__primary-cell">
+                <strong>{{ movement.warehouseName || ('common.values.notSet' | translate) }}</strong>
+                <small>{{ movement.warehouseCode || ('common.values.notSet' | translate) }}</small>
+              </div>
+            </td>
+            <td>
+              <p-tag [severity]="getMovementTypeSeverity(movement)" [value]="getMovementTypeLabel(movement)" />
+            </td>
+            <td>{{ movement.quantity | number:'1.0-0' }}</td>
+            <td>{{ movement.timestampUtc | localizedDate:'medium' }}</td>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="5">
+              <div class="dashboard-table__empty">{{ 'dashboard.panels.stockMovements.empty' | translate }}</div>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </p-card>
+
+    <p-card styleClass="dashboard-panel">
+      <ng-template pTemplate="header">
+        <div class="dashboard-panel__header">
+          <div>
+            <h3>{{ 'dashboard.panels.notifications.title' | translate }}</h3>
+            <p>{{ 'dashboard.panels.notifications.description' | translate }}</p>
+          </div>
+
+          <p-button
+            [label]="'dashboard.actions.viewAllNotifications' | translate"
+            icon="pi pi-arrow-right"
+            severity="secondary"
+            [text]="true"
+            (onClick)="openNotificationsPage()"
+          />
+        </div>
+      </ng-template>
+
+      <p-table [value]="recentNotifications()" [loading]="isLoading()" responsiveLayout="scroll" styleClass="dashboard-table">
+        <ng-template pTemplate="header">
+          <tr>
+            <th>{{ 'notifications.columns.title' | translate }}</th>
+            <th>{{ 'dashboard.columns.type' | translate }}</th>
+            <th>{{ 'dashboard.columns.date' | translate }}</th>
+            <th>{{ 'notifications.columns.state' | translate }}</th>
+            <th>{{ 'common.table.actions' | translate }}</th>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-notification>
+          <tr
+            class="dashboard-notifications__row"
+            [class.dashboard-notifications__row--unread]="!notification.isRead"
+            (click)="openNotification(notification)"
+          >
+            <td>
+              <div class="dashboard-table__primary-cell">
+                <strong>{{ getNotificationDisplayTitle(notification) }}</strong>
+                <small>{{ getNotificationDisplayMessage(notification) }}</small>
+              </div>
+            </td>
+            <td>
+              <p-tag
+                [severity]="getNotificationTypeSeverity(notification)"
+                [value]="getNotificationTypeLabel(notification)"
+              />
+            </td>
+            <td>{{ notification.createdOnUtc | localizedDate:'medium' }}</td>
+            <td>
+              <p-tag
+                [severity]="notification.isRead ? 'secondary' : 'info'"
+                [value]="notification.isRead ? ('notifications.state.read' | translate) : ('notifications.state.unread' | translate)"
+              />
+            </td>
+            <td>
+              <p-button
+                icon="pi pi-arrow-right"
+                [label]="'notifications.actions.open' | translate"
+                size="small"
+                [text]="true"
+                (onClick)="openNotification(notification); $event.stopPropagation()"
+              />
+            </td>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="5">
+              <div class="dashboard-table__empty">{{ 'dashboard.panels.notifications.empty' | translate }}</div>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </p-card>
+  </section>
+  }
+</section>

@@ -1,0 +1,106 @@
+.stock-movements-page__header-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.stock-movements-table-card {
+  border: 1px solid var(--sm-border);
+  border-radius: var(--sm-radius-xl);
+  background: var(--sm-surface);
+  box-shadow: var(--sm-shadow);
+  overflow: hidden;
+}
+
+.stock-movements-table__toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.stock-movements-table__toolbar-copy {
+  display: grid;
+  gap: 0.75rem;
+  flex: 1 1 32rem;
+}
+
+.stock-movements-table__toolbar-copy h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.stock-movements-table__toolbar-copy p {
+  margin: 0.3rem 0 0;
+  color: var(--sm-text-muted);
+}
+
+.stock-movements-table__search {
+  min-width: min(32rem, 100%);
+}
+
+:host ::ng-deep .stock-movements-table__search .p-inputtext {
+  width: 100%;
+}
+
+.stock-movements-table__filters {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+:host ::ng-deep .stock-movements-table__filters .p-select {
+  min-width: 13rem;
+}
+
+.stock-movements-table__primary-cell {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.stock-movements-table__primary-cell small,
+.stock-movements-table__description {
+  color: var(--sm-text-muted);
+}
+
+.stock-movements-table__description {
+  min-width: min(22rem, 100%);
+  white-space: normal;
+}
+
+.stock-movements-table__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 10rem;
+  color: var(--sm-text-muted);
+}
+
+:host ::ng-deep .p-datatable-thead > tr > th {
+  white-space: nowrap;
+}
+
+:host ::ng-deep .p-datatable-tbody > tr > td {
+  vertical-align: top;
+}
+
+@media (max-width: 960px) {
+  .stock-movements-table__toolbar {
+    align-items: stretch;
+  }
+
+  .stock-movements-table__toolbar-copy {
+    flex-basis: 100%;
+  }
+
+  .stock-movements-table__search {
+    min-width: 100%;
+  }
+
+  :host ::ng-deep .stock-movements-table__filters .p-select {
+    min-width: 100%;
+  }
+}

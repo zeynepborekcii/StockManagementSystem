@@ -1,0 +1,217 @@
+:host ::ng-deep .product-form-dialog {
+  width: min(58rem, 96vw);
+}
+
+:host ::ng-deep .product-form-dialog .p-dialog-content {
+  padding-top: 0.75rem;
+  max-height: min(78vh, 52rem);
+  overflow: auto;
+}
+
+:host ::ng-deep .product-form-dialog .p-dialog-header,
+:host ::ng-deep .product-form-dialog .p-dialog-footer {
+  flex-shrink: 0;
+}
+
+:host ::ng-deep .product-form-dialog .p-inputtext,
+:host ::ng-deep .product-form-dialog .p-select,
+:host ::ng-deep .product-form-dialog .p-inputnumber,
+:host ::ng-deep .product-form-dialog .p-inputnumber-input,
+:host ::ng-deep .product-form-dialog textarea {
+  width: 100%;
+  min-width: 0;
+}
+
+.product-form {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.product-form__section {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid color-mix(in srgb, var(--sm-border, #d6dbe3) 85%, white);
+  border-radius: 1rem;
+  background: linear-gradient(180deg, color-mix(in srgb, white 90%, var(--sm-surface, #f8fafc)) 100%, white 100%);
+  box-shadow: 0 0.5rem 1.5rem rgba(15, 23, 42, 0.04);
+}
+
+.product-form__section--required {
+  border-color: color-mix(in srgb, var(--primary-color, #2563eb) 25%, var(--sm-border, #d6dbe3));
+}
+
+.product-form__section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.product-form__section-heading h3,
+.product-form__section-heading p {
+  overflow-wrap: anywhere;
+}
+
+.product-form__section-heading h3 {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.product-form__section-heading p {
+  margin: 0.3rem 0 0;
+  color: var(--sm-text-muted);
+  line-height: 1.5;
+}
+
+.product-form__section-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--primary-color, #2563eb) 12%, white);
+  color: var(--primary-color, #2563eb);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.product-form__section-badge--muted {
+  background: color-mix(in srgb, var(--sm-text-muted, #64748b) 10%, white);
+  color: var(--sm-text-muted, #64748b);
+}
+
+.product-form__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.product-form__field {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.product-form__field span {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.product-form__field--span-2 {
+  grid-column: span 2;
+}
+
+.product-form__field--toggle {
+  align-content: start;
+  padding: 0.9rem 1rem;
+  border-radius: 0.85rem;
+  background: color-mix(in srgb, var(--sm-surface, #f8fafc) 88%, white);
+  border: 1px solid color-mix(in srgb, var(--sm-border, #d6dbe3) 80%, white);
+}
+
+.product-form__image-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(14rem, 0.85fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.product-form__image-controls {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.product-form__image-preview {
+  display: grid;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.product-form__image-preview > span {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.product-form__image-preview img,
+.product-form__image-empty {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--sm-border);
+  border-radius: var(--sm-radius-md);
+  background: var(--sm-surface-muted);
+}
+
+.product-form__image-preview img {
+  display: block;
+  object-fit: cover;
+}
+
+.product-form__image-empty {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 0.5rem;
+  color: var(--sm-text-muted);
+}
+
+.product-form__help {
+  color: var(--sm-text-muted);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.product-form__error {
+  color: var(--sm-danger);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.product-form__footer {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (max-width: 768px) {
+  :host ::ng-deep .product-form-dialog .p-dialog-content {
+    max-height: 72vh;
+  }
+
+  .product-form__section {
+    padding: 0.9rem;
+  }
+
+  .product-form__section-heading {
+    flex-direction: column;
+  }
+
+  .product-form__section-badge {
+    white-space: normal;
+  }
+
+  .product-form__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-form__image-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-form__field--span-2 {
+    grid-column: span 1;
+  }
+}

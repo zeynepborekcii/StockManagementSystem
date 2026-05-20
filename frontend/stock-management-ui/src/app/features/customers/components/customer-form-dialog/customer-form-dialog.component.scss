@@ -1,0 +1,55 @@
+.partner-form {
+  display: block;
+}
+
+.partner-form__back-row {
+  margin-bottom: 1rem;
+}
+
+.partner-form__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.partner-form__field {
+  display: grid;
+  gap: 0.45rem;
+  align-content: start;
+}
+
+.partner-form__field span {
+  color: var(--text-color-secondary);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.partner-form__field small {
+  color: var(--red-500);
+}
+
+.partner-form__field input[pInputText] {
+  width: 100%;
+  height: 2.75rem;
+  min-height: 2.75rem;
+  resize: none;
+}
+
+.partner-form__field--span-2 {
+  grid-column: 1 / -1;
+}
+
+.partner-form__field--toggle {
+  align-content: start;
+}
+
+.partner-form__footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 700px) {
+  .partner-form__grid {
+    grid-template-columns: 1fr;
+  }
+}

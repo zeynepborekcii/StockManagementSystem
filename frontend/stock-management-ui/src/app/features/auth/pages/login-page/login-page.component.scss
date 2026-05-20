@@ -1,0 +1,165 @@
+.login-page {
+  display: block;
+  min-height: 100vh;
+  padding: 0;
+  overflow: hidden;
+}
+
+.login-page__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 62%) minmax(24rem, 38%);
+  min-height: 100vh;
+  width: 100%;
+}
+
+.login-page__visual {
+  min-width: 0;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.login-page__visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  object-fit: cover;
+  object-position: center;
+}
+
+.login-page__form-column {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 100vh;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  background:
+    radial-gradient(circle at 18% 18%, rgba(241, 237, 255, 0.95), transparent 18rem),
+    radial-gradient(circle at 90% 76%, rgba(233, 249, 242, 0.8), transparent 16rem),
+    linear-gradient(180deg, rgba(250, 252, 255, 0.96), rgba(241, 246, 252, 0.92));
+}
+
+:host ::ng-deep .login-page__panel {
+  width: min(500px, 100%);
+  border: 1px solid rgba(255, 255, 255, 0.76);
+  border-radius: var(--sm-radius-xl);
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.82)),
+    linear-gradient(135deg, rgba(241, 237, 255, 0.68), rgba(234, 243, 255, 0.46) 60%);
+  backdrop-filter: blur(26px);
+  box-shadow: var(--sm-shadow);
+}
+
+:host ::ng-deep .login-page__panel .p-card-body {
+  padding: 0;
+}
+
+.login-page__header {
+  padding: clamp(1.5rem, 4vw, 2.25rem) clamp(1.25rem, 4vw, 2.25rem) 0;
+}
+
+.login-page__header h1 {
+  margin: 1rem 0 0.75rem;
+  color: var(--sm-heading);
+  font-size: clamp(2.2rem, 4vw, 3.45rem);
+  line-height: 1.05;
+  letter-spacing: 0;
+  font-weight: 900;
+}
+
+.login-page__header p {
+  margin: 0;
+  color: var(--sm-text-muted);
+  line-height: 1.7;
+}
+
+.login-form {
+  display: grid;
+  gap: 1.05rem;
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+.login-form__field {
+  display: grid;
+  gap: 0.55rem;
+  color: var(--sm-text);
+  font-weight: 850;
+}
+
+.login-form__field span {
+  font-size: 0.95rem;
+}
+
+.login-form__label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.login-form__label-row a {
+  color: var(--sm-primary);
+  font-size: 0.85rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.login-form__label-row a:hover {
+  text-decoration: underline;
+}
+
+:host ::ng-deep .login-form__password,
+:host ::ng-deep .login-form__password-input,
+:host ::ng-deep .p-inputtext {
+  width: 100%;
+}
+
+.login-form__error {
+  color: var(--sm-danger);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.login-form__alert {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--sm-radius-md);
+  background: rgba(214, 69, 69, 0.08);
+  color: var(--sm-danger);
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .login-page {
+    overflow: visible;
+  }
+
+  .login-page__layout {
+    grid-template-columns: 1fr;
+    min-height: 100vh;
+  }
+
+  .login-page__visual {
+    min-height: 36vh;
+    height: 36vh;
+  }
+
+  .login-page__visual img {
+    min-height: 0;
+    height: 100%;
+  }
+
+  .login-page__form-column {
+    min-height: auto;
+    padding: 1.25rem;
+  }
+}
+
+@media (max-width: 520px) {
+  :host ::ng-deep .login-page__panel {
+    border-radius: var(--sm-radius-lg);
+  }
+}

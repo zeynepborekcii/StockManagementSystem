@@ -1,0 +1,131 @@
+<header class="topbar">
+  <div class="topbar__brand">
+    <button
+      type="button"
+      class="topbar__menu-toggle"
+      (click)="toggleSidebar()"
+      [attr.aria-label]="'topbar.navigation.toggle' | translate"
+    >
+      <i class="pi pi-bars"></i>
+    </button>
+
+    <div>
+      <p class="topbar__eyebrow">{{ 'topbar.eyebrow' | translate }}</p>
+      <h1 class="topbar__title">{{ 'topbar.title' | translate }}</h1>
+    </div>
+  </div>
+
+  <div class="topbar__actions">
+    <div class="topbar__language-switcher" [attr.aria-label]="'topbar.language.label' | translate">
+      @for (language of availableLanguages; track language) {
+        <button
+          type="button"
+          class="topbar__language-button"
+          [class.topbar__language-button--active]="currentLanguage() === language"
+          (click)="switchLanguage(language)"
+        >
+          {{ ('topbar.language.' + language) | translate }}
+        </button>
+      }
+    </div>
+
+    <p-popover
+      #notificationsPopover
+      appendTo="body"
+      styleClass="topbar__notifications-popover"
+      [baseZIndex]="1650"
+      (onShow)="handleNotificationsPanelShow()"
+      (onHide)="handleNotificationsPanelHide()"
+    >
+      <div class="topbar__notifications-panel">
+        <div class="topbar__notifications-panel-header">
+          <div>
+            <strong>{{ 'topbar.notifications' | translate }}</strong>
+            <small>{{ 'topbar.notificationsPanel.subtitle' | translate }}</small>
+          </div>
+          <p-button
+            [label]="'topbar.notificationsPanel.viewAll' | translate"
+            size="small"
+            [text]="true"
+            (onClick)="openAllNotifications(notificationsPopover)"
+          />
+        </div>
+
+        <div class="topbar__notifications-list">
+          @for (notification of notifications(); track notification.id) {
+            <button
+              type="button"
+              class="topbar__notification-item"
+              [class.topbar__notification-item--unread]="!notification.isRead"
+              (click)="openNotification(notification.id, notification.isRead, notificationsPopover)"
+            >
+              <div class="topbar__notification-item-head">
+                <strong>{{ notification.displayTitle }}</strong>
+                @if (!notification.isRead) {
+                  <span class="topbar__notification-item-dot"></span>
+                }
+              </div>
+              <p>{{ notification.displayMessage }}</p>
+              <small>{{ notification.createdOnUtc | localizedDate:'short' }}</small>
+            </button>
+          } @empty {
+            <div class="topbar__notifications-empty">
+              <i class="pi pi-bell-slash"></i>
+              <span>{{ 'topbar.notificationsPanel.empty' | translate }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    </p-popover>
+
+    <button
+      type="button"
+      class="topbar__action"
+      [attr.aria-expanded]="notificationsPanelOpen()"
+      (click)="toggleNotificationsPanel($event, notificationsPopover)"
+    >
+      <span class="topbar__action-icon">
+        <i class="pi pi-bell"></i>
+        @if (unreadNotificationsCount() > 0) {
+          <span class="topbar__notification-badge">{{ unreadNotificationsCount() }}</span>
+        }
+      </span>
+      <span>{{ 'topbar.notifications' | translate }}</span>
+    </button>
+
+    <a class="topbar__profile" routerLink="/profile">
+      @if (currentUser()?.avatarUrl; as avatarUrl) {
+        <img class="topbar__avatar-image" [src]="avatarUrl" [alt]="displayName()" />
+      } @else {
+        <span class="topbar__avatar">{{ avatarInitials() }}</span>
+      }
+      <span>
+        <strong>{{ displayName() }}</strong>
+        <small>{{ ('roles.' + currentRole()) | translate }}</small>
+      </span>
+    </a>
+
+    <div class="topbar__user-menu">
+      <p-menu
+        #userMenu
+        [popup]="true"
+        [model]="userMenuItems()"
+        appendTo="body"
+        styleClass="topbar__overlay-menu"
+        [baseZIndex]="1600"
+        (onShow)="handleUserMenuShow()"
+        (onHide)="handleUserMenuHide()"
+      />
+
+      <button
+        type="button"
+        class="topbar__user-menu-trigger"
+        [attr.aria-expanded]="userMenuOpen()"
+        [attr.aria-label]="'topbar.userMenu.toggle' | translate"
+        (click)="toggleUserMenu($event, userMenu)"
+      >
+        <i class="pi" [class.pi-chevron-down]="!userMenuOpen()" [class.pi-chevron-up]="userMenuOpen()"></i>
+      </button>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,174 @@
+<p-toast position="top-right" />
+
+<section class="sm-page-shell">
+  <header class="sm-page-header">
+    <div class="sm-page-heading">
+      <app-back-button [fallbackRoute]="['/dashboard']" />
+      <div>
+        <span class="sm-badge">{{ 'customers.badge' | translate }}</span>
+        <h2 class="sm-page-title">{{ 'customers.title' | translate }}</h2>
+        <p class="sm-page-subtitle">{{ 'customers.subtitle' | translate }}</p>
+      </div>
+    </div>
+
+    <div class="partner-page__header-actions">
+      <p-button
+        [label]="'common.buttons.refresh' | translate"
+        icon="pi pi-refresh"
+        severity="secondary"
+        [outlined]="true"
+        [loading]="isLoading()"
+        (onClick)="loadData()"
+      />
+      @if (canManage()) {
+        <p-button [label]="'customers.actions.create' | translate" icon="pi pi-plus" (onClick)="openCreateDialog()" />
+      }
+    </div>
+  </header>
+
+  <section class="sm-card-grid">
+    <article class="sm-stat-card">
+      <span class="sm-stat-label">{{ 'customers.stats.total' | translate }}</span>
+      <strong class="sm-stat-value">{{ customers().length }}</strong>
+    </article>
+    <article class="sm-stat-card">
+      <span class="sm-stat-label">{{ 'customers.stats.active' | translate }}</span>
+      <strong class="sm-stat-value">{{ activeCount() }}</strong>
+    </article>
+    <article class="sm-stat-card">
+      <span class="sm-stat-label">{{ 'customers.stats.passive' | translate }}</span>
+      <strong class="sm-stat-value">{{ passiveCount() }}</strong>
+    </article>
+    <article class="sm-stat-card">
+      <span class="sm-stat-label">{{ 'customers.stats.filtered' | translate }}</span>
+      <strong class="sm-stat-value">{{ filteredCount() }}</strong>
+    </article>
+  </section>
+
+  <article class="partner-table-card">
+    <p-table
+      #customersTable
+      [value]="customersView()"
+      [loading]="isLoading()"
+      [paginator]="true"
+      [rows]="10"
+      [rowsPerPageOptions]="[10, 20, 50]"
+      [globalFilterFields]="['name', 'contactPerson', 'phone', 'email', 'taxNumber', 'address', 'notes']"
+      dataKey="id"
+      sortField="name"
+      [sortOrder]="1"
+      responsiveLayout="scroll"
+      [currentPageReportTemplate]="pageReportTemplate()"
+      [showCurrentPageReport]="true"
+    >
+      <ng-template pTemplate="caption">
+        <div class="partner-table__toolbar">
+          <div class="partner-table__toolbar-copy">
+            <div>
+              <h3>{{ 'customers.table.title' | translate }}</h3>
+              <p>{{ 'customers.table.summary' | translate:{ count: filteredCount(), total: customers().length } }}</p>
+            </div>
+            <p-iconfield iconPosition="left" class="partner-table__search">
+              <p-inputicon styleClass="pi pi-search" />
+              <input
+                pInputText
+                type="text"
+                [ngModel]="searchTerm()"
+                [placeholder]="'customers.filters.searchPlaceholder' | translate"
+                (input)="applyGlobalFilter(customersTable, $event)"
+              />
+            </p-iconfield>
+          </div>
+
+          <div class="partner-table__filters">
+            <p-select
+              [options]="statusOptions()"
+              [ngModel]="statusFilter()"
+              (ngModelChange)="statusFilter.set($event)"
+              optionLabel="label"
+              optionValue="value"
+              appendTo="body"
+            />
+            <p-button
+              [label]="'common.buttons.clear' | translate"
+              icon="pi pi-filter-slash"
+              severity="secondary"
+              [outlined]="true"
+              (onClick)="clearFilters(customersTable)"
+            />
+          </div>
+        </div>
+      </ng-template>
+
+      <ng-template pTemplate="header">
+        <tr>
+          <th pSortableColumn="name">{{ 'common.table.name' | translate }} <p-sortIcon field="name" /></th>
+          <th>{{ 'customers.fields.contactPerson' | translate }}</th>
+          <th>{{ 'customers.fields.phone' | translate }}</th>
+          <th>{{ 'customers.fields.email' | translate }}</th>
+          <th>{{ 'customers.fields.taxNumber' | translate }}</th>
+          <th pSortableColumn="isActive">{{ 'common.table.status' | translate }} <p-sortIcon field="isActive" /></th>
+          <th>{{ 'common.table.actions' | translate }}</th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-customer>
+        <tr>
+          <td><strong>{{ customer.name }}</strong></td>
+          <td>{{ customer.contactPerson || '-' }}</td>
+          <td>{{ customer.phone || '-' }}</td>
+          <td>{{ customer.email || '-' }}</td>
+          <td>{{ customer.taxNumber || '-' }}</td>
+          <td>
+            <p-tag
+              [severity]="customer.isActive ? 'success' : 'secondary'"
+              [value]="customer.isActive ? ('common.status.active' | translate) : ('common.status.inactive' | translate)"
+            />
+          </td>
+          <td>
+            @if (canManage()) {
+              <div class="partner-table__actions">
+                <p-button
+                  [icon]="customer.isActive ? 'pi pi-ban' : 'pi pi-check-circle'"
+                  [severity]="customer.isActive ? 'warn' : 'success'"
+                  [text]="true"
+                  [pTooltip]="(customer.isActive ? 'customers.actions.deactivate' : 'customers.actions.activate') | translate"
+                  tooltipPosition="top"
+                  [loading]="isSaving()"
+                  (onClick)="toggleCustomerStatus(customer)"
+                />
+                <p-button
+                  icon="pi pi-pencil"
+                  severity="secondary"
+                  [text]="true"
+                  [pTooltip]="'common.actions.edit' | translate"
+                  tooltipPosition="top"
+                  (onClick)="openEditDialog(customer)"
+                />
+              </div>
+            }
+          </td>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="7">
+            <div class="partner-table__empty">
+              <i class="pi pi-address-book"></i>
+              <span>{{ 'customers.table.empty' | translate }}</span>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </article>
+</section>
+
+<app-customer-form-dialog
+  [visible]="isFormVisible()"
+  [customer]="selectedCustomer()"
+  [saving]="isSaving()"
+  (closed)="closeFormDialog()"
+  (submitted)="saveCustomer($event)"
+/>

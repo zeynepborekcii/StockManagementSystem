@@ -1,0 +1,52 @@
+<aside class="sidebar">
+  <div class="sidebar__header">
+    <a class="brand" routerLink="/dashboard" (click)="handleNavigation()">
+      <span class="brand__eyebrow">{{ 'sidebar.brand.eyebrow' | translate }}</span>
+      <strong class="brand__title">{{ 'sidebar.brand.title' | translate }}</strong>
+    </a>
+
+    @if (isMobile()) {
+      <button type="button" class="sidebar__close" (click)="close()" [attr.aria-label]="'common.buttons.close' | translate">
+        <i class="pi pi-times"></i>
+      </button>
+    }
+  </div>
+
+  <nav class="sidebar__nav" [attr.aria-label]="'sidebar.aria.mainNavigation' | translate">
+    @for (item of navigationItems(); track item.labelKey || item.route) {
+      @if (item.children?.length) {
+        <div class="sidebar__group">
+          <div class="sidebar__group-label">
+            <i [class]="item.icon"></i>
+            <span>{{ item.labelKey ? (item.labelKey | translate) : item.label }}</span>
+          </div>
+          <div class="sidebar__subnav">
+            @for (child of item.children; track child.route) {
+              <a
+                class="sidebar__link sidebar__link--child"
+                [routerLink]="child.route"
+                routerLinkActive="sidebar__link--active"
+                [routerLinkActiveOptions]="{ exact: true }"
+                (click)="handleNavigation()"
+              >
+                <i [class]="child.icon"></i>
+                <span>{{ child.labelKey ? (child.labelKey | translate) : child.label }}</span>
+              </a>
+            }
+          </div>
+        </div>
+      } @else {
+        <a
+          class="sidebar__link"
+          [routerLink]="item.route"
+          routerLinkActive="sidebar__link--active"
+          [routerLinkActiveOptions]="{ exact: item.route === '/dashboard' }"
+          (click)="handleNavigation()"
+        >
+          <i [class]="item.icon"></i>
+          <span>{{ item.labelKey ? (item.labelKey | translate) : item.label }}</span>
+        </a>
+      }
+    }
+  </nav>
+</aside>

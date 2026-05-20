@@ -1,0 +1,179 @@
+<p-dialog
+  [header]="titleKey | translate"
+  [closable]="true"
+  [closeOnEscape]="true"
+  [dismissableMask]="true"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [visible]="visible()"
+  [style]="{ width: 'min(82rem, 96vw)' }"
+  [contentStyle]="{ overflow: 'auto', 'max-height': '75vh' }"
+  (visibleChange)="handleVisibleChange($event)"
+  (onHide)="handleHide()"
+>
+  <div class="sm-dialog-back-row">
+    <app-back-button mode="close" (back)="close()" />
+  </div>
+
+  <form class="stock-operation-form" [formGroup]="form">
+    <section class="stock-operation-panel">
+      <div class="stock-operation-form__section-heading">
+        <h3>{{ 'stockMovements.dialog.sectionTitle' | translate }}</h3>
+        <p>{{ 'stockMovements.dialog.sectionHint' | translate }}</p>
+      </div>
+
+      <div class="stock-operation-form__grid">
+      @if (isPurchase()) {
+        <label class="stock-operation-form__field">
+          <span>{{ 'stockMovements.dialog.fields.supplier' | translate }} *</span>
+          <p-select
+            formControlName="supplierId"
+            [options]="activeSuppliers()"
+            optionLabel="name"
+            optionValue="id"
+            [placeholder]="'stockMovements.dialog.placeholders.supplier' | translate"
+            [emptyMessage]="'common.primeng.emptyMessage' | translate"
+            [emptyFilterMessage]="'common.primeng.emptyFilterMessage' | translate"
+            appendTo="body"
+          />
+          @if (form.controls.supplierId.invalid && form.controls.supplierId.touched) {
+            <small class="stock-operation-form__error">{{ 'stockMovements.validation.supplier' | translate }}</small>
+          }
+        </label>
+      }
+
+      @if (isSales()) {
+        <label class="stock-operation-form__field">
+          <span>{{ 'stockMovements.dialog.fields.customer' | translate }} *</span>
+          <p-select
+            formControlName="customerId"
+            [options]="activeCustomers()"
+            optionLabel="name"
+            optionValue="id"
+            [placeholder]="'stockMovements.dialog.placeholders.customer' | translate"
+            [emptyMessage]="'common.primeng.emptyMessage' | translate"
+            [emptyFilterMessage]="'common.primeng.emptyFilterMessage' | translate"
+            appendTo="body"
+          />
+          @if (form.controls.customerId.invalid && form.controls.customerId.touched) {
+            <small class="stock-operation-form__error">{{ 'stockMovements.validation.customer' | translate }}</small>
+          }
+        </label>
+      }
+
+      <label class="stock-operation-form__field stock-operation-form__field--span-2">
+        <span>{{ 'stockMovements.columns.description' | translate }}</span>
+        <textarea
+          pTextarea
+          formControlName="description"
+          rows="4"
+          [placeholder]="'stockMovements.dialog.placeholders.description' | translate"
+        ></textarea>
+        @if (form.controls.description.invalid && form.controls.description.touched) {
+          <small class="stock-operation-form__error">{{ 'stockMovements.validation.description' | translate }}</small>
+        }
+      </label>
+      </div>
+    </section>
+
+    <section class="stock-operation-panel stock-operation-lines">
+      <div class="stock-operation-lines__header">
+        <div>
+          <h3>{{ 'stockMovements.dialog.lines.title' | translate }}</h3>
+          <p>{{ 'stockMovements.dialog.lines.hint' | translate }}</p>
+        </div>
+        <p-button
+          [label]="'stockMovements.dialog.lines.add' | translate"
+          icon="pi pi-plus"
+          severity="secondary"
+          [outlined]="true"
+          (onClick)="addLine()"
+        />
+      </div>
+
+      <div class="stock-operation-lines__table" formArrayName="lines">
+        <div class="stock-operation-lines__row stock-operation-lines__row--head">
+          <span>{{ 'common.table.warehouse' | translate }}</span>
+          <span>{{ 'common.table.product' | translate }}</span>
+          <span>{{ 'stockMovements.columns.quantity' | translate }}</span>
+          <span>{{ 'invoices.fields.unitPrice' | translate }}</span>
+          <span>{{ 'products.fields.categoryVatRate' | translate }}</span>
+          <span>{{ 'invoices.fields.lineTotal' | translate }}</span>
+          <span>{{ 'common.table.actions' | translate }}</span>
+        </div>
+
+        @for (line of lines.controls; track $index; let index = $index) {
+          <div class="stock-operation-lines__row" [formGroupName]="index">
+            <div>
+              <p-select
+                formControlName="warehouseId"
+                [options]="activeWarehouses()"
+                optionLabel="name"
+                optionValue="id"
+                [placeholder]="'stockMovements.dialog.placeholders.warehouse' | translate"
+                [emptyMessage]="'common.primeng.emptyMessage' | translate"
+                [emptyFilterMessage]="'common.primeng.emptyFilterMessage' | translate"
+                appendTo="body"
+              />
+              @if (line.controls.warehouseId.invalid && line.controls.warehouseId.touched) {
+                <small class="stock-operation-form__error">{{ 'stockMovements.validation.warehouse' | translate }}</small>
+              }
+            </div>
+            <div>
+              <p-select
+                formControlName="productId"
+                [options]="activeProducts()"
+                optionLabel="name"
+                optionValue="id"
+                [placeholder]="'stockMovements.dialog.placeholders.product' | translate"
+                [emptyMessage]="'common.primeng.emptyMessage' | translate"
+                [emptyFilterMessage]="'common.primeng.emptyFilterMessage' | translate"
+                appendTo="body"
+              />
+              @if (line.controls.productId.invalid && line.controls.productId.touched) {
+                <small class="stock-operation-form__error">{{ 'stockMovements.validation.product' | translate }}</small>
+              }
+            </div>
+            <div>
+              <p-inputnumber formControlName="quantity" [min]="0.01" mode="decimal" [minFractionDigits]="0" [maxFractionDigits]="2" />
+              @if (line.controls.quantity.invalid && line.controls.quantity.touched) {
+                <small class="stock-operation-form__error">{{ 'stockMovements.validation.quantity' | translate }}</small>
+              }
+            </div>
+            <strong class="stock-operation-lines__amount">{{ getLineUnitPrice(index) | number:'1.2-2' }}</strong>
+            <strong class="stock-operation-lines__amount">{{ getLineVatRate(index) | number:'1.0-2' }}%</strong>
+            <strong class="stock-operation-lines__amount">{{ getLineTotal(index) | number:'1.2-2' }}</strong>
+            <p-button
+              icon="pi pi-trash"
+              severity="danger"
+              [text]="true"
+              (onClick)="removeLine(index)"
+            />
+          </div>
+        }
+      </div>
+    </section>
+
+    <section class="stock-operation-panel stock-operation-totals">
+      <div>
+        <span>{{ 'invoices.fields.subtotal' | translate }}</span>
+        <strong>{{ getSubtotal() | number:'1.2-2' }}</strong>
+      </div>
+      <div>
+        <span>{{ 'invoices.fields.vatTotal' | translate }}</span>
+        <strong>{{ getVatTotal() | number:'1.2-2' }}</strong>
+      </div>
+      <div>
+        <span>{{ 'invoices.fields.grandTotal' | translate }}</span>
+        <strong>{{ getGrandTotal() | number:'1.2-2' }}</strong>
+      </div>
+    </section>
+  </form>
+
+  <ng-template pTemplate="footer">
+    <div class="stock-operation-form__footer">
+      <p-button [label]="submitKey | translate" icon="pi pi-check" [loading]="saving()" (onClick)="save()" />
+    </div>
+  </ng-template>
+</p-dialog>

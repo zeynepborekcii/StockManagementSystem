@@ -1,0 +1,63 @@
+<section class="login-page">
+  <div class="login-page__layout">
+    <aside class="login-page__visual" aria-hidden="true">
+      <img src="assets/images/login-illustration.png" alt="" />
+    </aside>
+
+    <div class="login-page__form-column">
+      <p-card class="login-page__panel">
+        <ng-template pTemplate="header">
+          <div class="login-page__header">
+            <span class="sm-badge">{{ 'login.badge' | translate }}</span>
+            <h1>{{ 'login.title' | translate }}</h1>
+            <p>{{ 'login.subtitle' | translate }}</p>
+          </div>
+        </ng-template>
+
+        <form class="login-form" [formGroup]="loginForm" (ngSubmit)="submit()">
+          <label class="login-form__field">
+            <span>{{ 'login.form.email' | translate }}</span>
+            <input pInputText type="email" formControlName="email" [placeholder]="'login.form.emailPlaceholder' | translate" />
+            @if (loginForm.controls.email.invalid && loginForm.controls.email.touched) {
+              <small class="login-form__error">{{ 'login.validation.email' | translate }}</small>
+            }
+          </label>
+
+          <label class="login-form__field">
+            <span class="login-form__label-row">
+              <span>{{ 'login.form.password' | translate }}</span>
+              <a routerLink="/auth/forgot-password">{{ 'login.form.forgotPassword' | translate }}</a>
+            </span>
+            <p-password
+              formControlName="password"
+              [feedback]="false"
+              [toggleMask]="true"
+              [placeholder]="'login.form.passwordPlaceholder' | translate"
+              styleClass="login-form__password"
+              inputStyleClass="login-form__password-input"
+            />
+            @if (loginForm.controls.password.invalid && loginForm.controls.password.touched) {
+              <small class="login-form__error">{{ 'login.validation.password' | translate }}</small>
+            }
+          </label>
+
+          @if (errorMessage) {
+            <div class="login-form__alert">
+              <i class="pi pi-exclamation-circle"></i>
+              <span>{{ errorMessage }}</span>
+            </div>
+          }
+
+          <p-button
+            type="submit"
+            [label]="'login.form.submit' | translate"
+            icon="pi pi-sign-in"
+            [loading]="isSubmitting"
+            [disabled]="isAuthenticating"
+            [fluid]="true"
+          />
+        </form>
+      </p-card>
+    </div>
+  </div>
+</section>

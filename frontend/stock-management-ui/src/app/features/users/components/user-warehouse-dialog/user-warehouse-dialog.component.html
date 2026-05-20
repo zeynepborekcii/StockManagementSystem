@@ -1,0 +1,46 @@
+<p-dialog
+  [header]="'users.assignmentDialog.title' | translate"
+  [closable]="true"
+  [closeOnEscape]="true"
+  [dismissableMask]="true"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [visible]="visible()"
+  [style]="{ width: 'min(40rem, 96vw)' }"
+  (visibleChange)="handleVisibleChange($event)"
+  (onHide)="handleHide()"
+>
+  <div class="sm-dialog-back-row">
+    <app-back-button mode="close" (back)="close()" />
+  </div>
+
+  @if (user(); as currentUser) {
+    <div class="user-warehouse-dialog">
+      <div class="user-warehouse-dialog__header">
+        <strong>{{ currentUser.firstName || currentUser.lastName ? ((currentUser.firstName ?? '') + ' ' + (currentUser.lastName ?? '')).trim() : currentUser.email }}</strong>
+        <small>{{ currentUser.email }}</small>
+      </div>
+
+      <div class="user-warehouse-dialog__field" [formGroup]="form">
+        <span>{{ 'users.fields.assignedWarehouses' | translate }}</span>
+        <p-multiselect
+          formControlName="assignedWarehouseIds"
+          [options]="warehouseOptions()"
+          optionLabel="label"
+          optionValue="value"
+          [placeholder]="'users.assignmentDialog.placeholder' | translate"
+          display="chip"
+          appendTo="body"
+        />
+        <small>{{ 'users.assignmentDialog.hint' | translate }}</small>
+      </div>
+    </div>
+  }
+
+  <ng-template pTemplate="footer">
+    <div class="user-warehouse-dialog__footer">
+      <p-button [label]="'users.assignmentDialog.save' | translate" icon="pi pi-check" [loading]="saving()" (onClick)="save()" />
+    </div>
+  </ng-template>
+</p-dialog>

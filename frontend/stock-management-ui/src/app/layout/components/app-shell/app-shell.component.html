@@ -1,0 +1,21 @@
+<div class="shell">
+  <button
+    type="button"
+    class="shell__sidebar-backdrop"
+    [class.shell__sidebar-backdrop--visible]="mobileSidebarOpen()"
+    (click)="closeSidebar()"
+    [attr.aria-hidden]="!mobileSidebarOpen()"
+  ></button>
+
+  <div class="shell__sidebar" [class.shell__sidebar--open]="showSidebar()" [class.shell__sidebar--mobile]="isMobileLayout()">
+    <app-sidebar [isMobile]="isMobileLayout()" (closed)="closeSidebar()" />
+  </div>
+
+  <div class="shell__content">
+    <app-topbar (sidebarToggle)="openSidebar()" />
+
+    <main class="shell__main">
+      <router-outlet />
+    </main>
+  </div>
+</div>

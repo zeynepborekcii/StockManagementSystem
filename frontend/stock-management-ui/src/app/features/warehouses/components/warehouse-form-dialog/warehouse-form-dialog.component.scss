@@ -1,0 +1,63 @@
+:host ::ng-deep .p-dialog-content {
+  padding-top: 0.5rem;
+}
+
+.warehouse-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.warehouse-form__section-heading h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.warehouse-form__section-heading p {
+  margin: 0.25rem 0 0;
+  color: var(--sm-text-muted);
+}
+
+.warehouse-form__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.warehouse-form__field {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.warehouse-form__field span {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.warehouse-form__field--span-2 {
+  grid-column: span 2;
+}
+
+.warehouse-form__field--toggle {
+  align-content: end;
+}
+
+.warehouse-form__error {
+  color: var(--sm-danger);
+  font-size: 0.8rem;
+}
+
+.warehouse-form__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+@media (max-width: 768px) {
+  .warehouse-form__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .warehouse-form__field--span-2 {
+    grid-column: span 1;
+  }
+}

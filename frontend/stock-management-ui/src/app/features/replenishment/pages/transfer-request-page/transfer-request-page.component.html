@@ -1,0 +1,227 @@
+<p-toast position="top-right" />
+
+<section class="sm-page-shell">
+  <header class="sm-page-header">
+    <div class="sm-page-heading">
+      <app-back-button [fallbackRoute]="['/replenishment']" />
+      <div>
+        <span class="sm-badge">{{ 'replenishment.transfer.badge' | translate }}</span>
+        <h2 class="sm-page-title">{{ 'replenishment.transfer.title' | translate }}</h2>
+        <p class="sm-page-subtitle">{{ 'replenishment.transfer.subtitle' | translate }}</p>
+      </div>
+    </div>
+
+    <div class="transfer-request-page__header-actions">
+      <p-button
+        [label]="'common.buttons.refresh' | translate"
+        icon="pi pi-refresh"
+        severity="secondary"
+        [outlined]="true"
+        [loading]="isLoading()"
+        (onClick)="loadData()"
+      />
+    </div>
+  </header>
+
+  @if (isWarehouseAccessBlocked()) {
+    <app-warehouse-access-alert />
+  } @else {
+  <section class="sm-card-grid">
+    <article class="sm-stat-card">
+      <span class="sm-stat-label">{{ 'replenishment.transfer.context.product' | translate }}</span>
+      <strong class="sm-stat-value">{{ selectedProduct()?.name || ('common.values.notSet' | translate) }}</strong>
+    </article>
+    <article class="sm-stat-card">
+      <span class="sm-stat-label">{{ 'replenishment.transfer.context.targetWarehouse' | translate }}</span>
+      <strong class="sm-stat-value">{{ selectedTargetWarehouse()?.name || ('common.values.notSet' | translate) }}</strong>
+    </article>
+    <article class="sm-stat-card">
+      <span class="sm-stat-label">{{ 'replenishment.transfer.context.sourceWarehouse' | translate }}</span>
+      <strong class="sm-stat-value">{{ selectedSourceWarehouse()?.name || ('common.values.notSet' | translate) }}</strong>
+    </article>
+    <article class="sm-stat-card">
+      <span class="sm-stat-label">{{ 'replenishment.transfer.context.criticalThreshold' | translate }}</span>
+      <strong class="sm-stat-value">{{ resolvedCriticalThreshold() ?? 0 | number:'1.0-0' }}</strong>
+    </article>
+  </section>
+
+  <section class="transfer-request-grid">
+    <p-card styleClass="transfer-request-panel">
+      <ng-template pTemplate="header">
+        <div class="transfer-request-panel__header">
+          <div>
+            <h3>{{ 'replenishment.transfer.panels.formTitle' | translate }}</h3>
+            <p>{{ 'replenishment.transfer.panels.formSubtitle' | translate }}</p>
+          </div>
+        </div>
+      </ng-template>
+
+      <form class="transfer-request-form" [formGroup]="form">
+        <label class="transfer-request-form__field">
+          <span>{{ 'replenishment.transfer.fields.product' | translate }} *</span>
+          <p-select
+            formControlName="productId"
+            [options]="productOptions()"
+            optionLabel="label"
+            optionValue="value"
+            [placeholder]="'replenishment.transfer.placeholders.product' | translate"
+            appendTo="body"
+          />
+          @if (form.controls.productId.invalid && form.controls.productId.touched) {
+            <small class="transfer-request-form__error">{{ 'replenishment.transfer.validation.product' | translate }}</small>
+          }
+        </label>
+
+        <label class="transfer-request-form__field">
+          <span>{{ 'replenishment.transfer.fields.targetWarehouse' | translate }} *</span>
+          <p-select
+            formControlName="targetWarehouseId"
+            [options]="targetWarehouseOptions()"
+            optionLabel="label"
+            optionValue="value"
+            [placeholder]="'replenishment.transfer.placeholders.targetWarehouse' | translate"
+            appendTo="body"
+          />
+          @if (form.controls.targetWarehouseId.invalid && form.controls.targetWarehouseId.touched) {
+            <small class="transfer-request-form__error">{{ 'replenishment.transfer.validation.targetWarehouse' | translate }}</small>
+          }
+        </label>
+
+        <label class="transfer-request-form__field transfer-request-form__field--span-2">
+          <span>{{ 'replenishment.transfer.fields.sourceWarehouse' | translate }} *</span>
+          <p-select
+            formControlName="sourceWarehouseId"
+            [options]="sourceWarehouseOptions()"
+            optionLabel="label"
+            optionValue="value"
+            [placeholder]="'replenishment.transfer.placeholders.sourceWarehouse' | translate"
+            appendTo="body"
+          />
+          <small class="transfer-request-form__hint">{{ 'replenishment.transfer.hints.sourceWarehouse' | translate }}</small>
+          @if (form.controls.sourceWarehouseId.invalid && form.controls.sourceWarehouseId.touched) {
+            <small class="transfer-request-form__error">{{ 'replenishment.transfer.validation.sourceWarehouse' | translate }}</small>
+          }
+        </label>
+
+        <label class="transfer-request-form__field">
+          <span>{{ 'replenishment.transfer.fields.requestedQuantity' | translate }} *</span>
+          <p-inputnumber
+            formControlName="requestedQuantity"
+            mode="decimal"
+            [min]="0.01"
+            [minFractionDigits]="0"
+            [maxFractionDigits]="2"
+          />
+          @if (form.controls.requestedQuantity.invalid && form.controls.requestedQuantity.touched) {
+            <small class="transfer-request-form__error">{{ 'replenishment.transfer.validation.requestedQuantity' | translate }}</small>
+          }
+        </label>
+
+        <label class="transfer-request-form__field transfer-request-form__field--span-2">
+          <span>{{ 'replenishment.transfer.fields.note' | translate }}</span>
+          <textarea
+            pTextarea
+            formControlName="note"
+            rows="4"
+            [placeholder]="'replenishment.transfer.placeholders.note' | translate"
+          ></textarea>
+        </label>
+      </form>
+
+      <div class="transfer-request-form__footer">
+        <p-button
+          [label]="'replenishment.transfer.actions.submit' | translate"
+          icon="pi pi-check"
+          [loading]="isSaving()"
+          [disabled]="isLoading() || form.invalid"
+          (onClick)="submit()"
+        />
+      </div>
+    </p-card>
+
+    <div class="transfer-request-grid__side">
+      <p-card styleClass="transfer-request-panel">
+        <ng-template pTemplate="header">
+          <div class="transfer-request-panel__header">
+            <div>
+              <h3>{{ 'replenishment.transfer.panels.contextTitle' | translate }}</h3>
+              <p>{{ 'replenishment.transfer.panels.contextSubtitle' | translate }}</p>
+            </div>
+          </div>
+        </ng-template>
+
+        <dl class="transfer-request-context">
+          <div>
+            <dt>{{ 'replenishment.transfer.context.product' | translate }}</dt>
+            <dd>{{ selectedProduct()?.name || ('common.values.notSet' | translate) }}</dd>
+          </div>
+          <div>
+            <dt>SKU</dt>
+            <dd>{{ selectedProduct()?.sku || ('common.values.notSet' | translate) }}</dd>
+          </div>
+          <div>
+            <dt>{{ 'replenishment.transfer.context.targetWarehouse' | translate }}</dt>
+            <dd>{{ selectedTargetWarehouse()?.name || ('common.values.notSet' | translate) }}</dd>
+          </div>
+          <div>
+            <dt>{{ 'replenishment.transfer.context.currentTargetStock' | translate }}</dt>
+            <dd>{{ resolvedTargetQuantityOnHand() ?? 0 | number:'1.0-0' }}</dd>
+          </div>
+          <div>
+            <dt>{{ 'replenishment.transfer.context.currentSourceStock' | translate }}</dt>
+            <dd>{{ resolvedSourceQuantityOnHand() ?? 0 | number:'1.0-0' }}</dd>
+          </div>
+          <div>
+            <dt>{{ 'replenishment.transfer.context.criticalThreshold' | translate }}</dt>
+            <dd>{{ resolvedCriticalThreshold() ?? 0 | number:'1.0-0' }}</dd>
+          </div>
+        </dl>
+      </p-card>
+
+      <p-card styleClass="transfer-request-panel">
+        <ng-template pTemplate="header">
+          <div class="transfer-request-panel__header">
+            <div>
+              <h3>{{ 'replenishment.transfer.panels.sourceOptionsTitle' | translate }}</h3>
+              <p>{{ 'replenishment.transfer.panels.sourceOptionsSubtitle' | translate }}</p>
+            </div>
+          </div>
+        </ng-template>
+
+        <div class="transfer-request-sources">
+          @for (candidate of sourceWarehouseCandidates(); track candidate.warehouseId) {
+            <article
+              class="transfer-request-sources__item"
+              [class.transfer-request-sources__item--selected]="form.controls.sourceWarehouseId.value === candidate.warehouseId"
+            >
+              <strong>{{ candidate.warehouseName }}</strong>
+              <small>{{ candidate.warehouseCode }}</small>
+              <span>{{ 'replenishment.transfer.context.availableStock' | translate }}: {{ candidate.availableQuantity | number:'1.0-0' }}</span>
+              <span>{{ 'replenishment.transfer.context.currentSourceStock' | translate }}: {{ candidate.quantityOnHand | number:'1.0-0' }}</span>
+              <span>
+                {{
+                  candidate.canFulfillRequestedQuantity
+                    ? ('replenishment.transfer.messages.sourceReady' | translate)
+                    : ('replenishment.transfer.messages.sourceInsufficient' | translate)
+                }}
+              </span>
+              <p-button
+                [label]="'common.actions.select' | translate"
+                icon="pi pi-check"
+                size="small"
+                severity="secondary"
+                [outlined]="form.controls.sourceWarehouseId.value !== candidate.warehouseId"
+                (onClick)="selectSourceWarehouse(candidate.warehouseId)"
+              />
+            </article>
+          } @empty {
+            <div class="transfer-request-sources__empty">
+              {{ 'replenishment.transfer.panels.sourceOptionsEmpty' | translate }}
+            </div>
+          }
+        </div>
+      </p-card>
+    </div>
+  </section>
+  }
+</section>

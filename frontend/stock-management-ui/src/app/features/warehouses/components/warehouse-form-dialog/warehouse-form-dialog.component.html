@@ -1,0 +1,84 @@
+<p-dialog
+  [header]="title | translate"
+  [modal]="true"
+  [closable]="true"
+  [closeOnEscape]="true"
+  [dismissableMask]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [visible]="visible()"
+  [style]="{ width: 'min(44rem, 96vw)' }"
+  [contentStyle]="{ overflow: 'auto', 'max-height': '75vh' }"
+  (visibleChange)="handleVisibleChange($event)"
+  (onHide)="handleHide()"
+>
+  <div class="sm-dialog-back-row">
+    <app-back-button mode="close" (back)="close()" />
+  </div>
+
+  <form class="warehouse-form" [formGroup]="form">
+    <div class="warehouse-form__section-heading">
+      <h3>{{ 'warehouses.form.sections.core' | translate }}</h3>
+      <p>{{ 'warehouses.form.sections.coreHint' | translate }}</p>
+    </div>
+
+    <div class="warehouse-form__grid">
+      <label class="warehouse-form__field">
+        <span>{{ 'common.table.name' | translate }} *</span>
+        <input pInputText formControlName="name" [placeholder]="'warehouses.form.placeholders.name' | translate" />
+        @if (form.controls.name.invalid && form.controls.name.touched) {
+          <small class="warehouse-form__error">
+            {{ form.controls.name.hasError('duplicate') ? ('warehouses.validation.duplicateName' | translate) : ('warehouses.validation.name' | translate) }}
+          </small>
+        }
+      </label>
+
+      <label class="warehouse-form__field">
+        <span>{{ 'warehouses.fields.code' | translate }} *</span>
+        <input pInputText formControlName="code" [placeholder]="'warehouses.form.placeholders.code' | translate" />
+        @if (form.controls.code.invalid && form.controls.code.touched) {
+          <small class="warehouse-form__error">
+            {{ form.controls.code.hasError('duplicate') ? ('warehouses.validation.duplicateCode' | translate) : ('warehouses.validation.code' | translate) }}
+          </small>
+        }
+      </label>
+
+      <label class="warehouse-form__field warehouse-form__field--span-2">
+        <span>{{ 'warehouses.fields.address' | translate }}</span>
+        <textarea
+          pTextarea
+          formControlName="address"
+          rows="3"
+          [placeholder]="'warehouses.form.placeholders.address' | translate"
+        ></textarea>
+        @if (form.controls.address.invalid && form.controls.address.touched) {
+          <small class="warehouse-form__error">{{ 'warehouses.validation.address' | translate }}</small>
+        }
+      </label>
+
+      <label class="warehouse-form__field warehouse-form__field--span-2">
+        <span>{{ 'warehouses.fields.description' | translate }}</span>
+        <textarea
+          pTextarea
+          formControlName="description"
+          rows="4"
+          [placeholder]="'warehouses.form.placeholders.description' | translate"
+        ></textarea>
+        @if (form.controls.description.invalid && form.controls.description.touched) {
+          <small class="warehouse-form__error">{{ 'warehouses.validation.description' | translate }}</small>
+        }
+      </label>
+
+      <label class="warehouse-form__field warehouse-form__field--toggle">
+        <span>{{ 'warehouses.fields.activeWarehouse' | translate }}</span>
+        <p-toggleswitch formControlName="isActive" />
+      </label>
+    </div>
+  </form>
+
+  <ng-template pTemplate="footer">
+    <div class="warehouse-form__footer">
+      <p-button [label]="'warehouses.actions.save' | translate" icon="pi pi-check" [loading]="saving()" (onClick)="save()" />
+    </div>
+  </ng-template>
+</p-dialog>

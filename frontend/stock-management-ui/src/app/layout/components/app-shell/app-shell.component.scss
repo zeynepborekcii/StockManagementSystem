@@ -1,0 +1,76 @@
+.shell {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  height: 100vh;
+  min-height: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+.shell__sidebar-backdrop {
+  display: none;
+}
+
+.shell__sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.shell__content {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 1.35rem;
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(1rem, 2vw, 1.6rem);
+  overflow: hidden;
+}
+
+.shell__main {
+  min-width: 0;
+  min-height: 0;
+  padding: 0 0 2rem;
+  overflow-y: auto;
+}
+
+@media (max-width: 1100px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+
+  .shell__sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 29;
+    display: block;
+    border: 0;
+    background: rgba(8, 15, 29, 0.36);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .shell__sidebar-backdrop--visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .shell__sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 30;
+    width: min(20rem, 86vw);
+    height: 100vh;
+    min-height: 0;
+    transform: translateX(-100%);
+    transition: transform 0.24s ease;
+  }
+
+  .shell__sidebar--open {
+    transform: translateX(0);
+  }
+}
